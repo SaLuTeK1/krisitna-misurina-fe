@@ -1,17 +1,13 @@
-import { NextIntlClientProvider } from 'next-intl'
-
 import './globals.css'
 
 type Props = {
-	children: React.ReactNode
+        children: React.ReactNode
 }
 
-export default async function RootLayout({ children }: Props) {
-	return (
-		<html>
-			<body>
-				<NextIntlClientProvider>{children}</NextIntlClientProvider>
-			</body>
-		</html>
-	)
+export default function RootLayout({ children }: Props) {
+        return (
+                <html lang='uk'>
+                        <body className='min-h-screen bg-gray-50 text-gray-900'>{children}</body>
+                </html>
+        )
 }

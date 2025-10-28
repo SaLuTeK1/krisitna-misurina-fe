@@ -1,4 +1,4 @@
 {
-  "Home": { "title": "Hello, world!" },
+  "Home": { "title": "Hello, world!", "cta": "Get a consultation" },
   "About": { "text": "This is the About page." }
 }
