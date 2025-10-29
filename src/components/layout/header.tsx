@@ -1,12 +1,19 @@
+'use client'
+
 import LocaleSwitcher from './locale-switcher'
+import { cn } from '@/lib/utils'
 
 export default function Header() {
-        return (
-                <header className='flex items-center justify-between border-b border-black/10 bg-white px-6 py-4'>
-                        <span className='text-lg font-semibold uppercase tracking-widest text-gray-900'>
-                                KRISTINA MISURINA
-                        </span>
-                        <LocaleSwitcher />
-                </header>
-        )
+	return (
+		<header
+			className={cn(
+				'flex items-center justify-between fixed w-full px-6 py-9 z-20'
+			)}
+		>
+			<span className='text-[22px] font-semibold font-second-family uppercase italic tracking-widest text-white'>
+				KHRYSTYNA MISURAHINA
+			</span>
+			<LocaleSwitcher />
+		</header>
+	)
 }

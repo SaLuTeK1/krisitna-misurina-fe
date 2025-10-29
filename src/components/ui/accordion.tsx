@@ -1,7 +1,7 @@
 'use client'
 
 import * as AccordionPrimitive from '@radix-ui/react-accordion'
-import { ChevronDownIcon, MoveRight } from 'lucide-react'
+import { MoveRight } from 'lucide-react'
 import * as React from 'react'
 
 import { cn } from '@/lib/utils'
@@ -35,7 +35,7 @@ function AccordionTrigger({
 			<AccordionPrimitive.Trigger
 				data-slot='accordion-trigger'
 				className={cn(
-					'flex flex-1 px-5 py-8 [data-state=open]:pb-0 items-start justify-between text-left text-[22px] transition-all  disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-90',
+					'flex flex-1 px-5 py-8 font-bold font-second-family [data-state=open]:pb-0 items-start justify-between text-left text-[22px] transition-all  disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-90',
 					className
 				)}
 				{...props}
@@ -57,7 +57,7 @@ function AccordionContent({
 			data-slot='accordion-content'
 			className={cn(
 				'data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-sm',
-				'text-[20px] font-semibold leading-8'
+				'text-[20px] font-medium leading-8 font-second-family text-primary-grey'
 			)}
 			{...props}
 		>

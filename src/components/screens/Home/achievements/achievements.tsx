@@ -1,7 +1,7 @@
-import Image from 'next/image'
 import React from 'react'
 
-import AchievementCard from '@/components/achievements/achievement-card'
+import AchievementCard from '@/components/screens/Home/achievements/achievement-card'
+import ComponentArticle from '@/components/shared/component-article'
 
 const items = [
 	// Вигаданий контент — заміни своїм
@@ -65,45 +65,51 @@ const items = [
 
 const Achievements = () => {
 	return (
-		<div
-			className='
-        grid grid-cols-3 grid-rows-4 gap-5
-        max-w-[1348px] mx-auto max-h-[806px]
+		<div className={'mt-[100px]'}>
+			<ComponentArticle
+				description={
+					'Some textSome textSome textSome textSome textSome textSome textSome textSome textSome textSome textSome text'
+				}
+				title={'Achievements'}
+			/>
+			<div
+				className='grid grid-cols-3 grid-rows-4 gap-5 max-w-[1348px] mx-auto max-h-[806px]
       '
-		>
-			{/* 1 */}
-			<div className='col-start-1 col-end-3 row-start-1 row-end-2'>
-				<AchievementCard {...items[0]} />
-			</div>
+			>
+				{/* 1 */}
+				<div className='col-start-1 col-end-3 row-start-1 row-end-2'>
+					<AchievementCard {...items[0]} />
+				</div>
 
-			{/* 2 */}
-			<div className='col-start-2 col-end-4 row-start-4 row-end-5'>
-				<AchievementCard {...items[1]} />
-			</div>
+				{/* 2 */}
+				<div className='col-start-2 col-end-4 row-start-4 row-end-5'>
+					<AchievementCard {...items[1]} />
+				</div>
 
-			{/* 5 */}
-			<div className='col-start-1 col-end-2 row-start-2 row-end-3'>
-				<AchievementCard {...items[4]} />
-			</div>
+				{/* 5 */}
+				<div className='col-start-1 col-end-2 row-start-2 row-end-3'>
+					<AchievementCard {...items[4]} />
+				</div>
 
-			{/* 6 */}
-			<div className='col-start-1 col-end-2 row-start-3 row-end-5'>
-				<AchievementCard {...items[5]} />
-			</div>
+				{/* 6 */}
+				<div className='col-start-1 col-end-2 row-start-3 row-end-5'>
+					<AchievementCard {...items[5]} />
+				</div>
 
-			{/* 3 */}
-			<div className='col-start-2 col-end-3 row-start-2 row-end-4'>
-				<AchievementCard {...items[2]} />
-			</div>
+				{/* 3 */}
+				<div className='col-start-2 col-end-3 row-start-2 row-end-4'>
+					<AchievementCard {...items[2]} />
+				</div>
 
-			{/* 4 */}
-			<div className='col-start-3 col-end-4 row-start-3 row-end-4'>
-				<AchievementCard {...items[3]} />
-			</div>
+				{/* 4 */}
+				<div className='col-start-3 col-end-4 row-start-3 row-end-4'>
+					<AchievementCard {...items[3]} />
+				</div>
 
-			{/* 7 */}
-			<div className='col-start-3 col-end-4 row-start-1 row-end-3'>
-				<AchievementCard {...items[6]} />
+				{/* 7 */}
+				<div className='col-start-3 col-end-4 row-start-1 row-end-3'>
+					<AchievementCard {...items[6]} />
+				</div>
 			</div>
 		</div>
 	)
