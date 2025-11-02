@@ -24,11 +24,8 @@ const AchievementCard = ({ variant, image, title, description }: IProps) => {
 	return (
 		<Card
 			className={cn(
-				// контейнер
-				'h-full w-full bg-white rounded-xl border shadow-[0_18px_17px_0_rgba(0,0,0,0.08)]',
-				// базовий стек
+				'h-full w-full bg-white rounded-xl border ',
 				'flex p-[20px]',
-				// під варіанти
 				variant === 'top' && 'flex-col gap-5 ',
 				variant === 'left' && 'flex-row gap-5 ',
 				variant === 'bottom' && 'flex-col-reverse justify-between'

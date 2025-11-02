@@ -2,7 +2,7 @@ import React from 'react'
 
 interface IProps {
 	title: string
-	description: string
+	description?: string
 }
 
 const ComponentArticle = ({ description, title }: IProps) => {
@@ -17,13 +17,15 @@ const ComponentArticle = ({ description, title }: IProps) => {
 			>
 				{title}
 			</h3>
-			<p
-				className={
-					'text-center text-primary-grey text-[22px] italic w-1/2'
-				}
-			>
-				{description}
-			</p>
+			{description && (
+				<p
+					className={
+						'text-center text-primary-grey text-[22px] italic w-1/2'
+					}
+				>
+					{description}
+				</p>
+			)}
 		</article>
 	)
 }

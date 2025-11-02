@@ -8,7 +8,7 @@
 @theme inline {
   --font-second-family: var(--second-family);
   --font-font3: var(--font3);
-  --shadow-base: 0 18px 17px 0 rgba(0, 0, 0, 0.15);
+  --shadow-base: 0 18px 17px 0 rgba(63, 132, 0, 0.15);
   --spacing-wrap: var(--wrap) ;
 
   --color-background: var(--background);

@@ -15,7 +15,7 @@ const MyProcess = () => {
 			/>
 			<div
 				className={
-					'w-wrap mx-auto p-[50px] grid grid-cols-[428px_702px] justify-between'
+					'w-wrap mx-auto bg-white border rounded-[10px] p-[50px] grid grid-cols-[31.75%_52.08%] justify-between'
 				}
 			>
 				<AsideInfo />
