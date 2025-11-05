@@ -1,5 +1,6 @@
 import React from 'react'
 
+import BlogCard from '@/components/screens/Home/blog/blog-card'
 import { Card, CardContent } from '@/components/ui/card'
 import {
 	Carousel,
@@ -9,34 +10,23 @@ import {
 	CarouselPrevious
 } from '@/components/ui/carousel'
 
+import { IBlog } from '@/shared/interfaces/blog.interface'
+
 interface IProps {
 	blogs: IBlog[]
-}
-
-interface IBlog {
-	id: number
-	title: string
-	snippet: string
-	imageUrl: string
 }
 
 const BlogCarousel = ({ blogs }: IProps) => {
 	return (
 		<Carousel opts={{ loop: true }} className='w-full '>
 			<CarouselContent className='-ml-1'>
-				{blogs.map((_, index) => (
+				{blogs.map((blog, index) => (
 					<CarouselItem
 						key={index}
-						className='pl-1 md:basis-1/2 lg:basis-1/3'
+						className='pl-5 md:basis-1/2 lg:basis-1/3'
 					>
-						<div className='p-1'>
-							<Card>
-								<CardContent className='flex aspect-square items-center justify-center p-6'>
-									<span className='text-2xl font-semibold'>
-										{index + 1}
-									</span>
-								</CardContent>
-							</Card>
+						<div className='h-full'>
+							<BlogCard blog={blog} />
 						</div>
 					</CarouselItem>
 				))}

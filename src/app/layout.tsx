@@ -6,7 +6,7 @@ type Props = {
 
 export default function RootLayout({ children }: Props) {
 	return (
-		<html lang='uk'>
+		<html lang='uk' className={'scroll-smooth'}>
 			<body className='min-h-screen bg-[#f7f7f7]'>{children}</body>
 		</html>
 	)

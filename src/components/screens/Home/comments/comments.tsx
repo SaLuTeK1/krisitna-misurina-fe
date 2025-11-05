@@ -57,7 +57,7 @@ const commentsData = [
 
 const Comments = () => {
 	return (
-		<div className='mt-[100px]'>
+		<div className='mt-[100px]' id={'comments'}>
 			<ComponentArticle title='Comments' />
 
 			{/* masonry-like дві колонки */}

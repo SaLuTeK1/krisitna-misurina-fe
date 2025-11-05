@@ -6,7 +6,7 @@ import ComponentArticle from '@/components/shared/component-article'
 
 const MyProcess = () => {
 	return (
-		<div className={'mt-[100px]'}>
+		<div className={'mt-[100px]'} id={'process'}>
 			<ComponentArticle
 				description={
 					'A clear, step-by-step journey that takes you from style confusion to effortless confidence — designed to make the process simple, personal, and inspiring.'

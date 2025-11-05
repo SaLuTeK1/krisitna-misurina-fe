@@ -42,43 +42,63 @@ const MyServices = () => {
 	const services = [
 		{
 			title: 'The Style Compass1',
-			image: '/images/carousel/carousel-1.png'
+			image: '/images/carousel/carousel-1.png',
+			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
+			price: '99.24'
 		},
 		{
 			title: 'The Style Compass2',
-			image: '/images/carousel/carousel-1.png'
+			image: '/images/carousel/carousel-1.png',
+			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
+			price: '99.24'
 		},
 		{
 			title: 'The Style Compass3',
-			image: '/images/carousel/carousel-1.png'
+			image: '/images/carousel/carousel-1.png',
+			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
+			price: '99.24'
 		},
 		{
 			title: 'The Style Compass4',
-			image: '/images/carousel/carousel-1.png'
+			image: '/images/carousel/carousel-1.png',
+			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
+			price: '99.24'
 		},
 		{
 			title: 'The Style Compass5',
-			image: '/images/carousel/carousel-1.png'
+			image: '/images/carousel/carousel-1.png',
+			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
+			price: '99.24'
 		},
 		{
 			title: 'The Style Compass1',
-			image: '/images/carousel/carousel-1.png'
+			image: '/images/carousel/carousel-1.png',
+			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
+			price: '99.24'
 		},
 		{
 			title: 'The Style Compass2',
-			image: '/images/carousel/carousel-1.png'
+			image: '/images/carousel/carousel-1.png',
+			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
+			price: '99.24'
 		},
 		{
 			title: 'The Style Compass3',
-			image: '/images/carousel/carousel-1.png'
+			image: '/images/carousel/carousel-1.png',
+			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
+			price: '99.24'
 		},
 		{
 			title: 'The Style Compass4',
-			image: '/images/carousel/carousel-1.png'
+			image: '/images/carousel/carousel-1.png',
+			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
+			price: '99.24'
 		},
 		{
 			title: 'The Style Compass5',
-			image: '/images/carousel/carousel-1.png'
+			image: '/images/carousel/carousel-1.png',
+			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
+			price: '99.24'
 		}
 	]
 
@@ -98,7 +118,7 @@ const MyServices = () => {
 	}, [api])
 
 	return (
-		<div className={'relative mt-[100px]'}>
+		<div className={'relative mt-[100px]'} id={'services'}>
 			<div className='relative z-10 w-wrap h-[929px] mx-auto flex items-center justify-center'>
 				<Carousel
 					opts={{

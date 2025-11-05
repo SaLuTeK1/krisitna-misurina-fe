@@ -11,7 +11,9 @@ const buttonVariants = cva(
 			variant: {
 				default:
 					'bg-primary-green text-primary-foreground hover:bg-primary-green/90',
-				secondary: 'text-secondary-green bg-white'
+				secondary: 'text-secondary-green bg-white',
+				outline:
+					'bg-white text-secondary-green ring-1 ring-secondary-green'
 			},
 			size: {
 				default: 'px-8 py-2.5 has-[>svg]:px-3'

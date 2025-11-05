@@ -1,6 +1,7 @@
 import Achievements from '@/components/screens/Home/achievements/achievements'
 import Blog from '@/components/screens/Home/blog/blog'
 import Comments from '@/components/screens/Home/comments/comments'
+import Consultation from '@/components/screens/Home/consultation/consultation'
 import DailyQuote from '@/components/screens/Home/daily-quote/daily-quote'
 import Introduction from '@/components/screens/Home/introduction'
 import MyProcess from '@/components/screens/Home/my-process/my-process'
@@ -16,6 +17,7 @@ export default async function HomePage() {
 			<Comments />
 			<DailyQuote />
 			<Blog />
+			<Consultation />
 		</div>
 	)
 }

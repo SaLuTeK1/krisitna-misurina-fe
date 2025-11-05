@@ -65,7 +65,7 @@ const items = [
 
 const Achievements = () => {
 	return (
-		<div className={'mt-[100px]'}>
+		<div className={'mt-[100px]'} id={'achievements'}>
 			<ComponentArticle
 				description={
 					'Some textSome textSome textSome textSome textSome textSome textSome textSome textSome textSome textSome text'

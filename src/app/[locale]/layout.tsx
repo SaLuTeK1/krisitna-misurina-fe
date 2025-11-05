@@ -3,6 +3,7 @@ import { getMessages, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 
+import Footer from '@/components/layout/footer/footer'
 import Header from '@/components/layout/header'
 
 import { locales } from '@/i18n'
@@ -34,6 +35,7 @@ export default async function LocaleLayout({
 		<NextIntlClientProvider locale={locale} messages={messages}>
 			<Header />
 			<main className={''}>{children}</main>
+			<Footer />
 		</NextIntlClientProvider>
 	)
 }
