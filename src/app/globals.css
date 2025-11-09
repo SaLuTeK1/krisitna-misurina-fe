@@ -5,6 +5,10 @@
 
 /*@custom-variant dark (&:is(.dark *));*/
 
+.image-border {
+  border: 9px solid #e8f6e5
+}
+
 @theme inline {
   --font-second-family: var(--second-family);
   --font-font3: var(--font3);

@@ -1,13 +1,10 @@
 import React from 'react'
 
 import BlogCard from '@/components/screens/Home/blog/blog-card'
-import { Card, CardContent } from '@/components/ui/card'
 import {
 	Carousel,
 	CarouselContent,
-	CarouselItem,
-	CarouselNext,
-	CarouselPrevious
+	CarouselItem
 } from '@/components/ui/carousel'
 
 import { IBlog } from '@/shared/interfaces/blog.interface'
@@ -31,8 +28,8 @@ const BlogCarousel = ({ blogs }: IProps) => {
 					</CarouselItem>
 				))}
 			</CarouselContent>
-			<CarouselPrevious />
-			<CarouselNext />
+			{/*<CarouselPrevious />*/}
+			{/*<CarouselNext />*/}
 		</Carousel>
 	)
 }
