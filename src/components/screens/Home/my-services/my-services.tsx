@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/carousel'
 
 import { cn, levelByDistance } from '@/lib/utils'
+import { serviceTypeEnums } from '@/shared/interfaces/service.interface'
 
 // приклад — підкрути під свій дизайн
 export const LEVEL_STYLES = [
@@ -44,61 +45,132 @@ const MyServices = () => {
 			title: 'The Style Compass1',
 			image: '/images/carousel/carousel-1.png',
 			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24'
+			price: '99.24',
+			duration: '20 Days',
+			supportAfter: '2 Weeks',
+			type: serviceTypeEnums.both,
+			includes: [
+				'lol',
+				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
+			]
 		},
 		{
 			title: 'The Style Compass2',
 			image: '/images/carousel/carousel-1.png',
 			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24'
+			price: '99.24',
+			duration: '20 Days',
+			supportAfter: '2 Weeks',
+			type: serviceTypeEnums.both,
+			includes: [
+				'lol',
+				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
+			]
 		},
 		{
 			title: 'The Style Compass3',
 			image: '/images/carousel/carousel-1.png',
 			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24'
+			price: '99.24',
+			duration: '20 Days',
+			supportAfter: '2 Weeks',
+			type: serviceTypeEnums.both,
+			includes: [
+				'lol',
+				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
+			]
 		},
 		{
 			title: 'The Style Compass4',
 			image: '/images/carousel/carousel-1.png',
 			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24'
+			price: '99.24',
+			duration: '20 Days',
+			supportAfter: '2 Weeks',
+			type: serviceTypeEnums.both,
+			includes: [
+				'lol',
+				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
+			]
 		},
 		{
 			title: 'The Style Compass5',
 			image: '/images/carousel/carousel-1.png',
 			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24'
+			price: '99.24',
+			duration: '20 Days',
+			supportAfter: '2 Weeks',
+			type: serviceTypeEnums.both,
+			includes: [
+				'lol',
+				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
+			]
 		},
 		{
 			title: 'The Style Compass1',
 			image: '/images/carousel/carousel-1.png',
-			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24'
+			description:
+				'Clear understanding of your personal style, silhouettes that flatter your figure, visual outfit examples, confident shopping guidance, and a strong foundation for your capsule wardrobe.',
+			price: '99.24',
+			duration: '20 Days',
+			supportAfter: '2 Weeks',
+			type: serviceTypeEnums.both,
+			includes: [
+				'lol',
+				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
+			]
 		},
 		{
 			title: 'The Style Compass2',
 			image: '/images/carousel/carousel-1.png',
 			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24'
+			price: '99.24',
+			duration: '20 Days',
+			supportAfter: '2 Weeks',
+			type: serviceTypeEnums.both,
+			includes: [
+				'lol',
+				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
+			]
 		},
 		{
 			title: 'The Style Compass3',
 			image: '/images/carousel/carousel-1.png',
 			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24'
+			price: '99.24',
+			duration: '20 Days',
+			supportAfter: '2 Weeks',
+			type: serviceTypeEnums.both,
+			includes: [
+				'lol',
+				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
+			]
 		},
 		{
 			title: 'The Style Compass4',
 			image: '/images/carousel/carousel-1.png',
 			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24'
+			price: '99.24',
+			duration: '20 Days',
+			supportAfter: '2 Weeks',
+			type: serviceTypeEnums.both,
+			includes: [
+				'lol',
+				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
+			]
 		},
 		{
 			title: 'The Style Compass5',
 			image: '/images/carousel/carousel-1.png',
 			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24'
+			price: '99.24',
+			duration: '20 Days',
+			supportAfter: '2 Weeks',
+			type: serviceTypeEnums.both,
+			includes: [
+				'lol',
+				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
+			]
 		}
 	]
 
@@ -119,6 +191,14 @@ const MyServices = () => {
 
 	return (
 		<div className={'relative mt-[100px]'} id={'services'}>
+			<p
+				className={
+					'z-10 absolute mx-auto font-font3 text-[70px] font-semibold text-center w-full mt-[50px] text-white'
+				}
+			>
+				SERVICES
+			</p>
+
 			<div className='relative z-10 w-wrap h-[929px] mx-auto flex items-center justify-center'>
 				<Carousel
 					opts={{
@@ -126,7 +206,7 @@ const MyServices = () => {
 						align: 'center'
 					}}
 					setApi={setApi}
-					className='w-full'
+					className='w-full  mt-[40px]'
 				>
 					<CarouselContent className={'h-[593px]'}>
 						{services.map((service, index) => {

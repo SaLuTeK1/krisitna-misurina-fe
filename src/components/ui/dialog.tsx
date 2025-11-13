@@ -69,7 +69,10 @@ function DialogContent({
 				{showCloseButton && (
 					<DialogPrimitive.Close
 						data-slot='dialog-close'
-						className="ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+						style={{
+							background: ' #fff, rgba(195, 195, 195, 0.2)'
+						}}
+						className="data-[state=open]:bg-accent shadow-square cursor-pointer hover:shadow-square-hover rounded-[10px] p-2 data-[state=open]:text-primary-green absolute top-4 right-4 transition focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
 					>
 						<XIcon />
 						<span className='sr-only'>Close</span>

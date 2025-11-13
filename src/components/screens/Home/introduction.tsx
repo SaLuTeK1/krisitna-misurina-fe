@@ -38,16 +38,12 @@ const Introduction = () => {
 				<div className={'w-full flex flex-col gap-4'}>
 					<span
 						className={
-							'font-semibold text-[150px] font-font3 uppercase italic leading-[150px] tracking-widest text-white'
+							'font-semibold text-[100px] font-font8 uppercase leading-[100px] tracking-widest text-white'
 						}
 					>
 						Khrystyna Misurahina
 					</span>
-					<span
-						className={
-							'flex font-second-family italic tracking-wider text-[22px] font-medium text-white w-1/3'
-						}
-					>
+					<span className='flex font-second italic tracking-wider text-[22px] text-white w-1/3'>
 						Personal stylist with a modern and minimalist approach
 						to fashion
 					</span>

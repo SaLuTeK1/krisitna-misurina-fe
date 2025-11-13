@@ -9,7 +9,7 @@ export default function Header() {
 			<div
 				className={'w-wrap mx-auto flex items-center justify-between '}
 			>
-				<span className='text-[22px] font-semibold font-second-family uppercase italic tracking-widest text-white'>
+				<span className='text-[22px] font-semibold font-second uppercase italic tracking-widest text-white'>
 					KHRYSTYNA MISURAHINA
 				</span>
 				<LocaleSwitcher />

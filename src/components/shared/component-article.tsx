@@ -8,11 +8,13 @@ interface IProps {
 const ComponentArticle = ({ description, title }: IProps) => {
 	return (
 		<article
-			className={'flex flex-col items-center justify-center gap-5 mb-6'}
+			className={
+				'flex flex-col items-center justify-center gap-5 mb-[50px]'
+			}
 		>
 			<h3
 				className={
-					'uppercase text-[60px] font-semibold tracking-wider text-center font-font3'
+					'uppercase text-[60px] font-semibold tracking-wider text-center font3'
 				}
 			>
 				{title}

@@ -68,7 +68,11 @@ export const socials = [
 const AsideInfo = () => {
 	return (
 		<aside className={'flex flex-col gap-7'}>
-			<div className={'relative aspect-[428/471]'}>
+			<div
+				className={
+					'relative aspect-[428/471] image-border rounded-[20px]'
+				}
+			>
 				<Image
 					src={'/images/aside-process.png'}
 					alt={'Woman photo'}
@@ -77,7 +81,7 @@ const AsideInfo = () => {
 			</div>
 			<p
 				className={
-					'font-second-family text-[20px] font-medium text-primary-grey'
+					'font-second text-[20px] font-medium text-primary-grey'
 				}
 			>
 				Discover the key reasons why personal styling is one of the most
@@ -97,11 +101,7 @@ const AsideInfo = () => {
 						}
 					>
 						{social.icon}
-						<span
-							className={
-								'text-[18px] font-medium font-second-family'
-							}
-						>
+						<span className={'text-[18px] font-medium font-second'}>
 							{social.value}
 						</span>
 					</div>

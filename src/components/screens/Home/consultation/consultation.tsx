@@ -15,7 +15,7 @@ const Consultation = () => {
 				</h3>
 				<p
 					className={
-						'italic text-[22px] font-second-family text-primary-grey w-1/2'
+						'italic text-[22px] font-second text-primary-grey w-1/2'
 					}
 				>
 					During the call, we’ll discuss your lifestyle, goals, and

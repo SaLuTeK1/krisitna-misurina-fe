@@ -21,7 +21,7 @@ const DailyQuote = () => {
 			</div>
 			<blockquote
 				className={
-					'text-white mb-[50px] text-[35px] italic font-second-family'
+					'text-white mb-[50px] text-[35px] italic font-second'
 				}
 			>
 				&#34;My approach to style is not about trends, but about the

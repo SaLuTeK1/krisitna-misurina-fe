@@ -90,10 +90,10 @@ const AchievementCard = ({
 							: 'flex-col gap-2'
 					)}
 				>
-					<h3 className='font-second-family text-[18px] md:text-[22px] font-bold leading-snug text-black truncate'>
+					<h3 className='font-second text-[18px] md:text-[22px] font-bold leading-snug text-black truncate'>
 						{title}
 					</h3>
-					<p className='font-second-family text-[14px] md:text-[18px] tracking-normal font-medium leading-[27px] text-primary-grey line-clamp-4'>
+					<p className='font-second text-[14px] md:text-[18px] tracking-normal font-medium leading-[27px] text-primary-grey line-clamp-4'>
 						{description}
 					</p>
 				</div>

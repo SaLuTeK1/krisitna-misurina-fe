@@ -24,11 +24,11 @@ const AchievementsDialog = ({ children, achievement }: IProps) => {
 			<DialogContent className='w-max grid grid-cols-[678px_520px] gap-[50px] '>
 				<article className={'flex flex-col gap-[50px] '}>
 					<DialogTitle
-						className={'font-second-family text-[35px] font-normal'}
+						className={'font-second text-[35px] font-normal'}
 					>
 						{title}
 					</DialogTitle>
-					<p className={'font-second-family text-[20px] font-medium'}>
+					<p className={'font-second text-[20px] font-medium'}>
 						{description}
 					</p>
 					<Button asChild className={'shadow-base'}>
