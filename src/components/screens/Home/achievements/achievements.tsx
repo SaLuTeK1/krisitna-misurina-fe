@@ -113,44 +113,47 @@ const items = [
 
 const Achievements = () => {
 	return (
-		<div className={'mt-[100px]'} id={'achievements'}>
+		<div
+			className={'mt-[50px] md:mt-[100px] px-4 md:px-0'}
+			id={'achievements'}
+		>
 			<ComponentArticle title={'Achievements'} />
 			<div
-				className='grid grid-cols-3 grid-rows-4 gap-5 max-w-[1348px] mx-auto max-h-[806px]
+				className='grid grid-cols-1 md:grid-cols-3 md:grid-rows-4 gap-5 md:max-w-[1348px] md:mx-auto md:max-h-[806px]
       '
 			>
 				{/* 1 */}
-				<div className='col-start-1 col-end-3 row-start-1 row-end-2'>
+				<div className='md:col-start-1 md:col-end-3 md:row-start-1 md:row-end-2'>
 					<AchievementCard {...items[0]} />
 				</div>
 
 				{/* 2 */}
-				<div className='col-start-2 col-end-4 row-start-4 row-end-5'>
+				<div className='md:col-start-2 md:col-end-4 md:row-start-4 md:row-end-5'>
 					<AchievementCard {...items[1]} />
 				</div>
 
 				{/* 5 */}
-				<div className='col-start-1 col-end-2 row-start-2 row-end-3'>
+				<div className='md:col-start-1 md:col-end-2 md:row-start-2 md:row-end-3'>
 					<AchievementCard {...items[4]} />
 				</div>
 
 				{/* 6 */}
-				<div className='col-start-1 col-end-2 row-start-3 row-end-5'>
+				<div className='md:col-start-1 md:col-end-2 md:row-start-3 md:row-end-5'>
 					<AchievementCard {...items[5]} />
 				</div>
 
 				{/* 3 */}
-				<div className='col-start-2 col-end-3 row-start-2 row-end-4'>
+				<div className='md:col-start-2 md:col-end-3 md:row-start-2 md:row-end-4'>
 					<AchievementCard {...items[2]} />
 				</div>
 
 				{/* 4 */}
-				<div className='col-start-3 col-end-4 row-start-3 row-end-4'>
+				<div className='md:col-start-3 md:col-end-4 md:row-start-3 md:row-end-4'>
 					<AchievementCard {...items[3]} />
 				</div>
 
 				{/* 7 */}
-				<div className='col-start-3 col-end-4 row-start-1 row-end-3'>
+				<div className='md:col-start-3 md:col-end-4 md:row-start-1 md:row-end-3'>
 					<AchievementCard {...items[6]} />
 				</div>
 			</div>

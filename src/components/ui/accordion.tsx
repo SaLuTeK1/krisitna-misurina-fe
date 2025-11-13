@@ -35,13 +35,23 @@ function AccordionTrigger({
 			<AccordionPrimitive.Trigger
 				data-slot='accordion-trigger'
 				className={cn(
-					'flex flex-1 px-5 py-8 font-bold font-second [data-state=open]:pb-0 items-start justify-between text-left text-[22px] transition-all  disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-90',
+					'flex flex-1 md:px-5 py-7 md:py-8 md:font-bold font-second [data-state=open]:pb-0 items-center md:items-start justify-between text-left text-[14px] md:text-[22px] transition-all  disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-90',
 					className
 				)}
 				{...props}
 			>
 				{children}
-				<MoveRight className='text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200' />
+				<div
+					className={
+						'md:hidden grid place-content-center bg-[#f9f9f9] p-3.5 rounded-full'
+					}
+				>
+					<MoveRight
+						size={16}
+						className='text-muted-foreground pointer-events-none shrink-0 translate-y-0.5 transition-transform duration-200'
+					/>
+				</div>
+				<MoveRight className='hidden md:block text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200' />
 			</AccordionPrimitive.Trigger>
 		</AccordionPrimitive.Header>
 	)
@@ -57,7 +67,7 @@ function AccordionContent({
 			data-slot='accordion-content'
 			className={cn(
 				'data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-sm',
-				'text-[20px] font-medium leading-8 font-second text-primary-grey'
+				'text-[13px] md:text-[20px] md:font-medium leading-[150%]  md:leading-8 font-second text-primary-grey'
 			)}
 			{...props}
 		>

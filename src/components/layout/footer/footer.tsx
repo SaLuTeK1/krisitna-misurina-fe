@@ -28,26 +28,34 @@ const Footer = () => {
 	]
 
 	return (
-		<footer className={'mt-[100px] bg-white border-t border-primary-grey'}>
+		<footer
+			className={
+				'mt-[75px] md:mt-[100px] bg-white border-t border-primary-grey'
+			}
+		>
 			<nav
 				className={
-					'py-[50px] w-wrap mx-auto flex items-center gap-[95px]'
+					'py-[50px] w-wrap mx-auto flex md:items-center flex-col md:flex-row gap-6 md:gap-[95px]'
 				}
 			>
 				<span
 					className={
-						'text-[22px] font-semibold font-second uppercase italic tracking-widest text-black'
+						'text-[24px] md:text-[22px] font-bold md:font-semibold font-second uppercase md:italic tracking-widest text-black'
 					}
 				>
 					KHRYSTYNA MISURAHINA
 				</span>
-				<div className={'flex items-center gap-[50px]'}>
+				<div
+					className={
+						'flex md:items-center flex-col md:flex-row gap-6 md:gap-[50px]'
+					}
+				>
 					{navItems.map((item, i) => (
 						<Link
 							key={i}
 							href={item.href}
 							className={
-								'text-black text-[18px] font-medium hover:underline underline-offset-4'
+								'text-black text-[16px] md:text-[18px] md:font-medium hover:underline underline-offset-4'
 							}
 						>
 							{item.label}
@@ -58,17 +66,21 @@ const Footer = () => {
 			<aside className={'border-t border-primary-grey'}>
 				<div
 					className={
-						'gap-[50px] py-7 w-wrap mx-auto flex items-center justify-between'
+						'gap-6 md:gap-[50px] py-[50px] px-4 md:px-0 md:py-7 md:w-wrap md:mx-auto flex flex-col md:flex-row md:items-center justify-between'
 					}
 				>
 					<span
 						className={
-							'text-primary-grey font-second text-[18px] font-medium'
+							'text-primary-grey font-second text-[16px] md:text-[18px] font-medium'
 						}
 					>
 						© 2025 All rights Reserved
 					</span>
-					<div className={'flex items-center gap-6'}>
+					<div
+						className={
+							'flex md:items-center flex-col md:flex-row gap-6'
+						}
+					>
 						{socials.map((social, index) => (
 							<div
 								key={social.value + index}
@@ -77,7 +89,7 @@ const Footer = () => {
 								{social.icon}
 								<span
 									className={
-										'text-[18px] font-medium font-second'
+										'md:text-[18px] text-[16px] font-medium font-second'
 									}
 								>
 									{social.value}

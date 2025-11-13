@@ -67,7 +67,7 @@ export const socials = [
 
 const AsideInfo = () => {
 	return (
-		<aside className={'flex flex-col gap-7'}>
+		<aside className={'hidden md:flex flex-col gap-7'}>
 			<div
 				className={
 					'relative aspect-[428/471] image-border rounded-[20px]'

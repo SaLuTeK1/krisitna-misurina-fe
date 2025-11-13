@@ -19,22 +19,22 @@ import { serviceTypeEnums } from '@/shared/interfaces/service.interface'
 export const LEVEL_STYLES = [
 	{
 		// 0 — центр
-		card: 'w-[407px] h-[593px] scale-100 opacity-100',
+		card: 'aspect-[242/350] md:aspect-[407/593] h-[350px] md:h-[593px] scale-100 opacity-100',
 		item: 'z-30'
 	},
 	{
 		// 1 — сусіди
-		card: 'w-[407px] h-[400px] scale-95 ',
+		card: 'aspect-[256/296] md:aspect-[407/400] h-[296px] md:h-[400px] scale-95 ',
 		item: 'z-20'
 	},
 	{
 		// 2 — дальні
-		card: 'w-[349px] h-[343px] scale-90 ',
+		card: 'aspect-[349/343] h-[250px] md:h-[343px] scale-90 ',
 		item: 'z-10'
 	},
 	{
 		// 3 — ще дальші
-		card: 'w-[320px] h-[300px] scale-90 opacity-0',
+		card: 'aspect-[320/300] h-[200px] md:h-[300px] scale-90 opacity-0',
 		item: 'z-0'
 	}
 ] as const
@@ -190,23 +190,23 @@ const MyServices = () => {
 	}, [api])
 
 	return (
-		<div className={'relative mt-[100px]'} id={'services'}>
+		<div className={'relative mt-[50px] md:mt-[100px]'} id={'services'}>
 			<p
 				className={
-					'z-10 absolute mx-auto font-font3 text-[70px] font-semibold text-center w-full mt-[50px] text-white'
+					'z-10 absolute mx-auto font-font3 text-[36px] md:text-[70px] font-medium md:font-semibold text-center w-full mt-[50px] text-white'
 				}
 			>
 				SERVICES
 			</p>
 
-			<div className='relative z-10 w-wrap h-[929px] mx-auto flex items-center justify-center'>
+			<div className='relative z-10 w-wrap h-screen md:h-[929px] mx-auto flex items-center justify-center'>
 				<Carousel
 					opts={{
 						loop: true,
 						align: 'center'
 					}}
 					setApi={setApi}
-					className='w-full  mt-[40px]'
+					className='w-full  md:mt-[40px]'
 				>
 					<CarouselContent className={'h-[593px]'}>
 						{services.map((service, index) => {
@@ -247,6 +247,7 @@ const MyServices = () => {
 				src={'/images/carousel/bg.png'}
 				alt={'section-background'}
 				fill
+				objectFit={'cover'}
 			/>
 		</div>
 	)

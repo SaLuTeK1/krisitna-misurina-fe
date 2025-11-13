@@ -1,5 +1,14 @@
+'use client'
+
+import gsap from 'gsap'
 import Image from 'next/image'
-import React, { useState } from 'react'
+import React, {
+	useEffect,
+	useLayoutEffect,
+	useMemo,
+	useRef,
+	useState
+} from 'react'
 
 import { LEVEL_STYLES } from '@/components/screens/Home/my-services/my-services'
 import ServiceDialog from '@/components/screens/Home/my-services/service-dialog'
@@ -16,11 +25,110 @@ interface IProps {
 export default function MyServiceCard({ service, level }: IProps) {
 	const [dialogOpen, setDialogOpen] = useState(false)
 
+	const cardRef = useRef<HTMLDivElement | null>(null)
+	const panelRef = useRef<HTMLDivElement | null>(null)
+	const titleBarRef = useRef<HTMLDivElement | null>(null)
+	const badgeRef = useRef<HTMLDivElement | null>(null)
+
+	const tl = useMemo(
+		() =>
+			gsap.timeline({
+				paused: true,
+				defaults: { duration: 0.4, ease: 'power2.out' }
+			}),
+		[]
+	)
+
+	useLayoutEffect(() => {
+		if (level !== 0) return
+
+		// стартові позиції
+		gsap.set(panelRef.current, { yPercent: 100, opacity: 0 })
+		gsap.set(titleBarRef.current, { yPercent: 0 })
+		gsap.set(badgeRef.current, {
+			y: 8,
+			opacity: 0,
+			// початково ПРОЗОРИЙ зелений
+			backgroundColor: 'rgba(90, 111, 71, 0.2)'
+		})
+
+		tl.clear()
+			.to(panelRef.current, { yPercent: 0, opacity: 1 }, 0)
+			.to(titleBarRef.current, { yPercent: -100 }, 0)
+			.to(badgeRef.current, { y: 0, opacity: 1 }, 0)
+
+		const el = cardRef.current
+		const onEnter = () => {
+			if (!dialogOpen) tl.play()
+		}
+		const onLeave = () => {
+			if (!dialogOpen) tl.reverse()
+		}
+
+		el?.addEventListener('mouseenter', onEnter)
+		el?.addEventListener('mouseleave', onLeave)
+
+		return () => {
+			el?.removeEventListener('mouseenter', onEnter)
+			el?.removeEventListener('mouseleave', onLeave)
+			tl.kill()
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [level])
+
+	useEffect(() => {
+		if (level !== 0) return
+		const btn =
+			panelRef.current?.querySelector<HTMLButtonElement>('[data-cta]')
+		if (!btn || !badgeRef.current) return
+
+		const toSolid = () =>
+			gsap.to(badgeRef.current!, {
+				backgroundColor: '#3a5910',
+				duration: 0.2,
+				ease: 'power2.out'
+			})
+		const toTransparent = () =>
+			gsap.to(badgeRef.current!, {
+				backgroundColor: 'rgba(63,132,0,0.30)',
+				duration: 0.25,
+				ease: 'power2.out'
+			})
+
+		btn.addEventListener('mouseenter', toSolid)
+		btn.addEventListener('mouseleave', toTransparent)
+		btn.addEventListener('focus', toSolid)
+		btn.addEventListener('blur', toTransparent)
+
+		return () => {
+			btn.removeEventListener('mouseenter', toSolid)
+			btn.removeEventListener('mouseleave', toTransparent)
+			btn.removeEventListener('focus', toSolid)
+			btn.removeEventListener('blur', toTransparent)
+		}
+	}, [level])
+
+	// при відкритті діалогу — скидаємо все в старт
+	useEffect(() => {
+		if (level !== 0) return
+		if (dialogOpen) {
+			tl.pause(0)
+			gsap.set(panelRef.current, { yPercent: 100, opacity: 0 })
+			gsap.set(titleBarRef.current, { yPercent: 0 })
+			gsap.set(badgeRef.current, {
+				y: 8,
+				opacity: 0,
+				backgroundColor: 'rgba(63,132,0,0.30)'
+			})
+		}
+	}, [dialogOpen, level, tl])
+
 	return (
-		<div className='relative mx-auto group' data-dialog-open={dialogOpen}>
+		<div className='relative mx-auto' data-dialog-open={dialogOpen}>
 			<div
+				ref={cardRef}
 				className={cn(
-					'relative overflow-hidden rounded-xl transition-all duration-500 ease-in-out will-change-transform ',
+					'relative overflow-hidden rounded-[10px] transition-all duration-500 ease-in-out will-change-transform ',
 					LEVEL_STYLES[level].card
 				)}
 			>
@@ -33,12 +141,10 @@ export default function MyServiceCard({ service, level }: IProps) {
 					priority
 				/>
 
-				{/*<div className='pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/10' />*/}
-
 				{level !== 0 && (
 					<div
 						className={cn(
-							'absolute w-full h-full  z-[99]',
+							'absolute inset-0 z-[2]',
 							level === 1
 								? 'bg-primary-grey/40'
 								: 'bg-primary-grey/80'
@@ -46,13 +152,12 @@ export default function MyServiceCard({ service, level }: IProps) {
 					/>
 				)}
 
+				{/* панель знизу */}
 				<div
+					ref={panelRef}
 					className={cn(
-						'absolute inset-x-0 bottom-0 z-10 translate-y-full opacity-0 transition duration-500 ease-out',
-						level === 0 &&
-							'group-hover:translate-y-0 group-hover:opacity-100',
-						dialogOpen &&
-							'translate-y-full opacity-0 hidden pointer-events-none'
+						'absolute inset-x-0 bottom-0 z-10',
+						level !== 0 && 'hidden'
 					)}
 				>
 					<div className='bg-white backdrop-blur p-5 md:p-6'>
@@ -61,53 +166,43 @@ export default function MyServiceCard({ service, level }: IProps) {
 						</h3>
 
 						{service.description && (
-							<p className='mt-2 text-[14px] md:text-[15px] text-zinc-700 line-clamp-3'>
+							<p className='mt-2 text-[14px] md:text-[15px] text-zinc-700'>
 								{service.smallDescription}
 							</p>
 						)}
 
-						<div className='mt-4 flex justify-center'>
-							<ServiceDialog
-								service={service}
-								onOpenChange={setDialogOpen}
+						<ServiceDialog
+							service={service}
+							onOpenChange={setDialogOpen}
+						>
+							<Button
+								variant='outline'
+								className='w-full hover:bg-primary-green hover:text-primary-foreground hover:ring-0'
+								data-cta
 							>
-								<Button
-									variant='outline'
-									className={cn(
-										'hover:bg-primary-green hover:text-primary-foreground hover:ring-0 w-full'
-									)}
-									data-cta
-								>
-									Learn Details
-								</Button>
-							</ServiceDialog>
-						</div>
+								Learn Details
+							</Button>
+						</ServiceDialog>
 					</div>
 				</div>
 
+				{/* верхній бар */}
 				<div
-					className={cn(
-						'absolute inset-0 flex items-center justify-center ml-[1px] transition-transform duration-500 ease-out',
-						level === 0 && 'group-hover:translate-y-full '
-					)}
+					ref={titleBarRef}
+					className='absolute inset-0 ml-[1px] flex items-center justify-center'
 				>
-					<div className='w-full py-[26px] bg-black/20 backdrop-blur-[23px] text-white'>
-						<h3 className='text-[22px] text-center italic font-bold font-second'>
+					<div className='w-full py-3.5 md:py-[26px] bg-black/20 backdrop-blur-[23px] text-white'>
+						<h3 className='md:text-[22px] text-[13px] text-center md:italic md:font-bold font-second'>
 							{service.title}
 						</h3>
 					</div>
 				</div>
 
-				{/* бейдж із ціною: від напівпрозорого до 100% при hover на кнопці */}
+				{/* бейдж ціни */}
 				{level === 0 && (
 					<div
-						className='
-            absolute right-3 top-3 z-20 rounded-[10px] px-3.5 py-1 text-[14px] font-bold leading-[27px] text-white shadow
-            transition-all duration-300
-            opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0
-            bg-primary-green/30
-            group-has-[button[data-cta]:hover]:bg-primary-green
-          '
+						ref={badgeRef}
+						className='absolute right-3 top-3 z-20 rounded-[10px] px-3.5 py-1 text-[14px] font-bold leading-[27px] text-white shadow'
 					>
 						{service.price}
 					</div>

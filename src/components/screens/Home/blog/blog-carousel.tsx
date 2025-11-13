@@ -20,7 +20,7 @@ const BlogCarousel = ({ blogs }: IProps) => {
 				{blogs.map((blog, index) => (
 					<CarouselItem
 						key={index}
-						className='pl-5 md:basis-1/2 lg:basis-1/3'
+						className='pr-4 md:pr-0 md:pl-5 basis-[81.845%] md:basis-1/2 lg:basis-1/3'
 					>
 						<div className='h-full'>
 							<BlogCard blog={blog} />

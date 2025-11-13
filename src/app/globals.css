@@ -13,7 +13,7 @@
   --font-second: var(--second-family);
   --font-font3: var(--font3);
   --font-font8: var(--font8);
-  --shadow-base: 0 18px 17px 0 rgba(63, 132, 0, 0.15);
+  --shadow-base: var(--shadow-base);
   --shadow-square: 0 0 16px 0 rgba(63, 132, 0, 0.15);
   --shadow-square-hover: 0 0 16px 0 rgba(61, 126, 1, 0.55);
   --spacing-wrap: var(--wrap) ;
@@ -77,6 +77,7 @@
 :root {
   --primary-green: #3a5910;
   --secondary-green: #5a6f47;
+  --shadow-base: 0 18px 17px 0 rgba(63, 132, 0, 0.15);
   --dark-green: #303b26;
   --wrap: 93.61vw;
   --primary-grey: #808080;
@@ -156,6 +157,12 @@
 @media (min-width: 1800px) {
   :root {
     --wrap: 72vw;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --shadow-base: 0 4px 17px 0 rgba(63, 132, 0, 0.15);
   }
 }
 

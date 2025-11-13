@@ -36,9 +36,9 @@ const blogData = [
 
 const Blog = () => {
 	return (
-		<div className={'mt-[100px]'} id={'blog'}>
+		<div className={'mt-[50px] md:mt-[100px]'} id={'blog'}>
 			<ComponentArticle title='Blog' />
-			<div className={'w-wrap mx-auto'}>
+			<div className={'md:w-wrap md:mx-auto'}>
 				<BlogCarousel blogs={blogData} />
 			</div>
 		</div>
