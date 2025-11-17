@@ -39,6 +39,8 @@ export default function LocaleSwitcher() {
 		})
 	}
 
+	const isBlack = pathname.includes('blogs')
+
 	return (
 		<div className='flex items-center gap-6'>
 			{locales.map(code => (
@@ -49,7 +51,11 @@ export default function LocaleSwitcher() {
 					disabled={isPending || code === locale}
 					className={cn(
 						'text-[18px] font-second font-medium uppercase transition-colors',
-						code === locale ? 'text-white' : 'text-[#c3c3c3]'
+						code === locale
+							? isBlack
+								? 'text-black'
+								: 'text-white'
+							: 'text-[#c3c3c3]'
 					)}
 				>
 					{LABELS[code]}

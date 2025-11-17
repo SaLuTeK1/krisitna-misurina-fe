@@ -10,7 +10,7 @@ const items = [
 		title: 'Featured by Harper’s Bazaar',
 		description:
 			'Olive green takes centre stage this season — Khrytsyna Mysurahina redefines the trend with timeless elegance, modern sophistication, and bold creative confidence that continues to inspire globally…',
-		image: '/images/achievements/NFW.png',
+		image: '/images/achievements/bazar.png',
 		popInfo: {
 			title: 'Olive green takes centre stage — Khrytsyna Mysurahina translates the trend into modern elegance…',
 			description:
@@ -22,10 +22,10 @@ const items = [
 	{
 		id: '2',
 		variant: 'left' as const,
-		title: 'Featured by Vogue México',
+		title: 'Featured by Harper’s Bazaar',
 		description:
 			'Skirts become the holiday star — Khrytsyna Mysurahina transforms seasonal style into a refined celebration filled with elegance, texture, timeless sophistication, and festive allure…',
-		image: '/images/achievements/NFW.png',
+		image: '/images/achievements/bazar.png',
 		popInfo: {
 			title: 'Vogue México spotlights Khrytsyna Mysurahina’s festive skirt styling expertise',
 			description:
@@ -37,10 +37,10 @@ const items = [
 	{
 		id: '3',
 		variant: 'bottom' as const,
-		title: 'Awarded by Vogue',
+		title: 'Certified by MODEISME',
 		description:
-			'As seasons change, Vogue spotlights Khrytsyna Mysurahina — a designer whose elegance, vision, and artistry redefine contemporary fashion and inspire global recognition…',
-		image: '/images/achievements/editor-picks.png',
+			'A milestone in professional excellence, marking growth, mastery, and dedication to shaping modern style through knowledge, and authentic self-expression that inspires confidence and individuality worldwide…',
+		image: '/images/achievements/certificate.png',
 		popInfo: {
 			title: 'Vogue highlights Khrytsyna Mysurahina’s timeless and visionary creative vision',
 			description:
@@ -52,10 +52,10 @@ const items = [
 	{
 		id: '4',
 		variant: 'left' as const,
-		title: 'Harper’s Bazaar Spain',
+		title: 'Awarded by Vogue',
 		description:
-			'Red coats define the season — Khrytsyna Mysurahina brings confidence and grace…',
-		image: '/images/achievements/NFW.png',
+			'Vogue highlights a designer whose vision redefine modern fashion…',
+		image: '/images/achievements/vogue.png',
 		popInfo: {
 			title: 'Harper’s Bazaar Spain spotlights Khrytsyna Mysurahina’s bold red-coat statement',
 			description:
@@ -67,9 +67,9 @@ const items = [
 	{
 		id: '5',
 		variant: 'left' as const,
-		title: 'Featured by ELLE Italia',
+		title: 'ELLE Italia spotlights',
 		description:
-			'Urban attitude meets elegance — Khrytsyna Mysurahina redefines leather style…',
+			'As street-style cameras capture the pulse of the season during New York Fashion Week...',
 		image: '/images/achievements/NFW.png',
 		popInfo: {
 			title: 'ELLE Italia spotlights Khrytsyna Mysurahina’s leather jacket street-style influence',
@@ -119,7 +119,7 @@ const Achievements = () => {
 		>
 			<ComponentArticle title={'Achievements'} />
 			<div
-				className='grid grid-cols-1 md:grid-cols-3 md:grid-rows-4 gap-5 md:max-w-[1348px] md:mx-auto md:max-h-[806px]
+				className='grid grid-cols-1 md:grid-cols-3 md:grid-rows-4 gap-5 md:max-w-[1348px] md:mx-auto md:max-h-[806px] md:h-[calc(100vh-150px)]
       '
 			>
 				{/* 1 */}

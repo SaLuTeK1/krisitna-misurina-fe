@@ -21,28 +21,45 @@ const AchievementsDialog = ({ children, achievement }: IProps) => {
 	return (
 		<Dialog>
 			<DialogTrigger asChild>{children}</DialogTrigger>
-			<DialogContent className='w-max grid grid-cols-[678px_520px] gap-[50px] '>
-				<article className={'flex flex-col gap-[50px] '}>
+
+			<DialogContent
+				className='
+      w-[min(100vw-2rem,1200px)]
+      max-h-[90vh] overflow-auto
+      grid grid-cols-1 md:grid-cols-[678px_520px]
+      gap-6 md:gap-[50px]
+      p-4 md:p-[50px] pt-[60px]
+    '
+			>
+				<article className='flex flex-col gap-5 md:gap-[50px] break-words hyphens-auto'>
 					<DialogTitle
-						className={'font-second text-[35px] font-normal'}
+						className='
+          font-second
+          text-[18px] md:text-[35px] font-normal
+          leading-snug text-balance
+        '
 					>
 						{title}
 					</DialogTitle>
-					<p className={'font-second text-[20px] font-medium'}>
+
+					<p className='font-second text-[14px] md:text-[20px] md:font-medium leading-relaxed break-words hyphens-auto'>
 						{description}
 					</p>
-					<Button asChild className={'shadow-base'}>
-						<Link href={url} target={'_blank'}>
+
+					<Button asChild className='shadow-base'>
+						<Link href={url} target='_blank'>
 							Check out Full Article
 						</Link>
 					</Button>
 				</article>
-				<div
-					className={
-						'relative aspect-[520/714] rounded-[10px] overflow-hidden image-border'
-					}
-				>
-					<Image src={image} alt={'asd'} fill />
+
+				<div className='relative aspect-[520/714] rounded-[10px] overflow-hidden image-border order-first md:order-none'>
+					<Image
+						src={image}
+						alt={title}
+						fill
+						className='object-cover'
+					/>
 				</div>
 			</DialogContent>
 		</Dialog>

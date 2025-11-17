@@ -17,6 +17,7 @@
   --shadow-square: 0 0 16px 0 rgba(63, 132, 0, 0.15);
   --shadow-square-hover: 0 0 16px 0 rgba(61, 126, 1, 0.55);
   --spacing-wrap: var(--wrap) ;
+  --radius-main: 20px;
 
   --color-background: var(--background);
   --color-primary-green: var(--primary-green);

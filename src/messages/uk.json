@@ -1,4 +1,13 @@
 {
   "Home": { "title": "Привіт, світе!", "cta": "Отримати консультацію" },
-  "About": { "text": "Це сторінка Про нас." }
+  "About": { "text": "Це сторінка Про нас." },
+  "Introduction": {
+    "lines": [
+      { "label": "Працювала в", "value": "Inditex (Zara, Oysho)" },
+      { "label": "Участь у", "value": "New York Fashion Week" },
+      { "label": "Мої роботи були опубліковані в", "value": "Vogue, ELLE, Cosmopolitan" }
+    ],
+    "title": "ХРИСТИНА МІСУРАГІНА",
+    "subtitle": "Персональний стиліст з сучасним та мінімалістичним підходом до моди"
+  }
 }

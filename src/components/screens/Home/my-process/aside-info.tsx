@@ -70,7 +70,7 @@ const AsideInfo = () => {
 		<aside className={'hidden md:flex flex-col gap-7'}>
 			<div
 				className={
-					'relative aspect-[428/471] image-border rounded-[20px]'
+					'relative aspect-[428/471] image-border rounded-main'
 				}
 			>
 				<Image

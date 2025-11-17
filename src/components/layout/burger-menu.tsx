@@ -2,23 +2,41 @@
 
 import { Menu, X } from 'lucide-react'
 import Link from 'next/link'
-import React, { useEffect } from 'react'
-
-import { Button } from '@/components/ui/button'
+import { usePathname } from 'next/navigation'
+import React, { useEffect, useState } from 'react'
 
 import LocaleSwitcher from './locale-switcher'
 import { cn } from '@/lib/utils'
 
 export default function BurgerMenu() {
-	const [open, setOpen] = React.useState(false)
+	const [open, setOpen] = useState(false)
+	const [active, setActive] = useState<string>('')
+	const pathname = usePathname()
+	const isBlack = pathname.includes('blogs')
 
+	// Блокуємо скрол бекграунда
 	useEffect(() => {
-		// Prevent background scroll when menu is open
 		document.documentElement.style.overflow = open ? 'hidden' : ''
 		return () => {
 			document.documentElement.style.overflow = ''
 		}
 	}, [open])
+
+	// Ініціалізація активного пункту та реакція на hashchange
+	useEffect(() => {
+		const setFromHash = () => setActive(window.location.hash || '')
+		setFromHash()
+		window.addEventListener('hashchange', setFromHash)
+		return () => window.removeEventListener('hashchange', setFromHash)
+	}, [])
+
+	// Хелпер для класів
+	const itemClass = (href: string) =>
+		cn(
+			'w-full max-w-[320px] text-center py-3 rounded-[10px] font-semibold font-second transition-colors',
+			'text-white/90',
+			active === href && 'bg-white text-secondary-green'
+		)
 
 	return (
 		<div className='md:hidden'>
@@ -29,83 +47,53 @@ export default function BurgerMenu() {
 				className='p-2'
 			>
 				{open ? (
-					<X size={20} className='text-white' />
+					<X
+						size={20}
+						className={cn(isBlack ? 'text-black' : 'text-white')}
+					/>
 				) : (
-					<Menu size={20} className='text-white' />
+					<Menu
+						size={20}
+						className={cn(isBlack ? 'text-black' : 'text-white')}
+					/>
 				)}
 			</button>
 
 			{open && (
-				<div className='fixed inset-0 z-50 overflow-auto bg-black/60 backdrop-blur-md transition-opacity duration-300'>
-					<div className='min-h-screen px-6 py-8 flex flex-col'>
-						<div className='flex items-center justify-between'>
-							<span className='text-[18px] font-semibold font-second uppercase tracking-widest text-white'>
-								KHRYSTYNA MISURAHINA
-							</span>
-							<button
-								onClick={() => setOpen(false)}
-								aria-label='Close menu'
-								className='p-1 text-white'
-							>
-								<X size={20} />
-							</button>
-						</div>
-
-						<nav className='mt-10 flex-1 flex flex-col items-center justify-start gap-6'>
-							<Link
-								href='/'
-								onClick={() => setOpen(false)}
-								className='w-full max-w-[320px] text-center py-3 rounded-md bg-white text-primary-green font-semibold'
-							>
-								Home
-							</Link>
-							<Link
-								href='/achievements'
-								onClick={() => setOpen(false)}
-								className='w-full max-w-[320px] text-center py-3 text-white/90'
-							>
-								Achievements
-							</Link>
-							<Link
-								href='/services'
-								onClick={() => setOpen(false)}
-								className='w-full max-w-[320px] text-center py-3 text-white/90'
-							>
-								Services
-							</Link>
-							<Link
-								href='/blog'
-								onClick={() => setOpen(false)}
-								className='w-full max-w-[320px] text-center py-3 text-white/90'
-							>
-								Blog
-							</Link>
-							<Link
-								href='/process'
-								onClick={() => setOpen(false)}
-								className='w-full max-w-[320px] text-center py-3 text-white/90'
-							>
-								Process
-							</Link>
-							<Link
-								href='/consultation'
-								onClick={() => setOpen(false)}
-								className='w-full max-w-[320px] text-center py-3 text-white/90'
-							>
-								Get Consultation
-							</Link>
+				<div
+					className='
+            fixed inset-0 h-max z-50 overflow-auto
+            backdrop-blur-[12.5px]
+            bg-[linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),linear-gradient(rgba(255,255,255,0.1),rgba(255,255,255,0.1))]
+            transition-opacity duration-300 mx-4 rounded-main mt-[72px]
+          '
+				>
+					<div className='min-h-[50vh] p-5 flex flex-col z-50'>
+						<nav className='flex-1 flex flex-col items-center justify-start gap-6'>
+							{[
+								['#introduction', 'Home'],
+								['#achievements', 'Achievements'],
+								['#services', 'Services'],
+								['#blog', 'Blog'],
+								['#process', 'Process'],
+								['#consultation', 'Get Consultation']
+							].map(([href, label]) => (
+								<Link
+									key={href}
+									href={href}
+									onClick={() => {
+										setActive(href)
+										setOpen(false)
+									}}
+									className={itemClass(href)}
+								>
+									{label}
+								</Link>
+							))}
 						</nav>
 
 						<div className='mt-6 flex items-center justify-between'>
 							<LocaleSwitcher />
-							<div className='mx-auto' />
-							<div className='flex gap-3'>
-								<Button className='px-6 py-2'>UA</Button>
-								<Button className='px-6 py-2 bg-white text-primary-green'>
-									EN
-								</Button>
-								<Button className='px-6 py-2'>RU</Button>
-							</div>
 						</div>
 					</div>
 				</div>

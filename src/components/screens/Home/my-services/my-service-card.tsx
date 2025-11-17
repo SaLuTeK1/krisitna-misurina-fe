@@ -128,8 +128,9 @@ export default function MyServiceCard({ service, level }: IProps) {
 			<div
 				ref={cardRef}
 				className={cn(
-					'relative overflow-hidden rounded-[10px] transition-all duration-500 ease-in-out will-change-transform ',
-					LEVEL_STYLES[level].card
+					'relative overflow-hidden  transition-all duration-500 ease-in-out will-change-transform ',
+					LEVEL_STYLES[level].card,
+					'rounded-main'
 				)}
 			>
 				<Image
@@ -165,8 +166,8 @@ export default function MyServiceCard({ service, level }: IProps) {
 							{service.title}
 						</h3>
 
-						{service.description && (
-							<p className='mt-2 text-[14px] md:text-[15px] text-zinc-700'>
+						{service.smallDescription && (
+							<p className='font-second my-5 text-[14px] md:text-[18px] font-medium text-zinc-700'>
 								{service.smallDescription}
 							</p>
 						)}

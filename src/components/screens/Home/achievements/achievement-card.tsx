@@ -34,16 +34,17 @@ const AchievementCard = ({
 		<AchievementsDialog achievement={popInfo}>
 			<Card
 				className={cn(
-					'h-full w-full bg-white rounded-xl border cursor-pointer',
+					'h-full w-full bg-white border cursor-pointer',
 					'flex p-[20px]',
 					variant === 'top' && 'flex-col gap-5 ',
-					variant === 'left' && 'flex-row gap-5 ',
-					variant === 'bottom' && 'flex-col-reverse justify-between'
+					variant === 'left' && 'flex-col md:flex-row gap-5 ',
+					variant === 'bottom' &&
+						'flex-col md:flex-col-reverse justify-between'
 				)}
 			>
 				{/* MEDIA */}
 				{variant === 'top' && (
-					<div className='relative w-full aspect-[393/150] rounded-lg overflow-hidden mb-3 image-border'>
+					<div className='relative w-full aspect-[393/150] rounded-main overflow-hidden mb-3 image-border'>
 						<Image
 							src={image}
 							alt='image'
@@ -56,7 +57,7 @@ const AchievementCard = ({
 				)}
 
 				{variant === 'left' && (
-					<div className='relative shrink-0 aspect-[95/139] min-h-[139px] rounded-md overflow-hidden'>
+					<div className='relative aspect-[393/150] md:shrink-0 md:aspect-[95/139] rounded-main overflow-hidden'>
 						<Image
 							src={image}
 							alt='image'
@@ -68,7 +69,7 @@ const AchievementCard = ({
 				)}
 
 				{variant === 'bottom' && (
-					<div className='relative w-full aspect-[393/150] rounded-lg overflow-hidden mb-3 image-border'>
+					<div className='relative w-full aspect-[393/150] rounded-main overflow-hidden mb-3 image-border'>
 						<Image
 							src={image}
 							alt='image'

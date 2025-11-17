@@ -31,92 +31,78 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 	return (
 		<Dialog onOpenChange={onOpenChange}>
 			<DialogTrigger asChild>{children}</DialogTrigger>
-			<DialogContent className='w-max  gap-[50px] max-h-[860px] overflow-y-auto'>
-				<div className={'flex justify-between items-center'}>
+
+			<DialogContent
+				className='max-w-[92vw] md:max-w-auto
+      max-h-[90vh] overflow-auto
+      gap-6 md:gap-[50px]
+      p-4 md:p-[50px]
+    '
+			>
+				{/* заголовок + ціна */}
+				<div className='flex flex-col md:flex-row md:items-center md:justify-between gap-3'>
 					<DialogTitle
-						className={
-							'font-font3 text-[50px] font-semibold uppercase leading-[100%]'
-						}
+						className='
+          font-font3 uppercase leading-[1.05]
+          text-[36px] md:text-[50px] font-medium md:font-semibold
+          break-words hyphens-auto text-balance
+        '
 					>
 						{title}
 					</DialogTitle>
-					<span
-						className={
-							'text-[22px] font-bold font-second leading-[150%] text-primary-grey'
-						}
-					>
+
+					<span className='hidden md:flex text-[18px] md:text-[22px] font-bold font-second leading-[150%] text-primary-grey'>
 						€{price}
 					</span>
 				</div>
-				<div className={'grid grid-cols-[468px_729px] gap-[50px]'}>
-					<div
-						className={
-							'relative aspect-[468/657] rounded-[20px] overflow-hidden image-border'
-						}
-					>
+
+				{/* контент: на мобілці одна колонка, зображення зверху */}
+				<div
+					className='
+        grid grid-cols-1 md:grid-cols-[468px_729px]
+        gap-6 md:gap-[50px]
+      '
+				>
+					<div className='relative aspect-[468/657] rounded-[20px] overflow-hidden image-border order-first md:order-none'>
 						<Image
 							src={image}
 							alt={title}
 							fill
-							objectFit={'cover'}
+							className='object-cover'
 						/>
 					</div>
 
-					<div>
-						<div className={'flex items-center gap-5'}>
-							<span
-								className={
-									'px-5 py-2.5 font-medium text-[20px] leading-[150%] border text-primary-green shadow-base border-primary-green rounded-[10px] bg-[#3F8400]/10'
-								}
-							>
-								Duration:{duration}
+					<div className='min-w-0'>
+						{' '}
+						{/* запобігає виходу контенту */}
+						<div className='flex flex-wrap md:flex-nowrap items-center gap-3 md:gap-5'>
+							<span className='px-4 md:px-5 py-2.5 text-[16px] md:text-[20px] leading-[150%] border text-primary-green shadow-base border-primary-green rounded-[10px] bg-[#3F8400]/10'>
+								Duration: {duration}
 							</span>
-							<span
-								className={
-									'px-5 py-2.5 font-medium text-[20px] leading-[150%] border text-primary-green shadow-base border-primary-green rounded-[10px] bg-[#3F8400]/10'
-								}
-							>
+							<span className='px-4 md:px-5 py-2.5 text-[16px] md:text-[20px] leading-[150%] border text-primary-green shadow-base border-primary-green rounded-[10px] bg-[#3F8400]/10'>
 								{type}
 							</span>
-							<span
-								className={
-									'px-5 py-2.5 font-medium text-[20px] leading-[150%] border text-primary-green shadow-base border-primary-green rounded-[10px] bg-[#3F8400]/10'
-								}
-							>
-								Support after:{supportAfter}
+							<span className='px-4 md:px-5 py-2.5 text-[16px] md:text-[20px] leading-[150%] border text-primary-green shadow-base border-primary-green rounded-[10px] bg-[#3F8400]/10'>
+								Support after: {supportAfter}
 							</span>
 						</div>
 						<div>
-							<span
-								className={
-									'block py-[25px] font-second text-[35px] leading-[130%]'
-								}
-							>
+							<span className='block py-4 md:py-[25px] font-second text-[22px] md:text-[35px] leading-[130%]'>
 								You will gain
 							</span>
-							<p
-								className={
-									'font-second font-medium text-[18px] text-[#555] leading-[150%]'
-								}
-							>
+							<p className='font-second font-medium text-[16px] md:text-[18px] text-[#555] leading-[150%] break-words hyphens-auto'>
 								{description}
 							</p>
 						</div>
 						<div>
-							<span
-								className={
-									'block py-[25px] font-second text-[35px] leading-[130%]'
-								}
-							>
+							<span className='block py-4 md:py-[25px] font-second text-[22px] md:text-[35px] leading-[130%]'>
 								Service Includes
 							</span>
-							<ul className={'pl-2'}>
+							<ul className='pl-4 md:pl-2'>
 								{includes.map(include => (
 									<li
 										key={include}
-										className={
-											'font-second font-medium text-[18px] text-[#555] leading-[150%] list-disc ml-5 mb-3'
-										}
+										className='font-second font-medium text-[16px] md:text-[18px] text-[#555] leading-[150%] list-disc ml-4 md:ml-5 break-words'
 									>
 										{include}
 									</li>
@@ -126,12 +112,8 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 					</div>
 				</div>
 
-				<div className={'flex flex-col gap-[25px]'}>
-					<span
-						className={
-							'font-second text-[35px] text-dark-green leading-[130%]'
-						}
-					>
+				<div className='flex flex-col gap-4 md:gap-[25px]'>
+					<span className='font-second text-[22px] md:text-[35px] text-dark-green leading-[130%]'>
 						Get a Consultation
 					</span>
 					<ConsultationForm />

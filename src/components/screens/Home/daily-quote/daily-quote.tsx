@@ -52,7 +52,7 @@ const DailyQuote = () => {
 				</div>
 				<span
 					className={
-						'font-font3 text-[16px] md:text-[28px] text-white font-semibold uppercase'
+						'font-font3 text-[16px] md:text-[22px] text-white font-semibold uppercase'
 					}
 				>
 					Khrystyna Misurahina

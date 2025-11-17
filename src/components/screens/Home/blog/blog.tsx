@@ -3,7 +3,7 @@ import React from 'react'
 import BlogCarousel from '@/components/screens/Home/blog/blog-carousel'
 import ComponentArticle from '@/components/shared/component-article'
 
-const blogData = [
+export const blogData = [
 	{
 		id: 1,
 		title: 'How to relax in your favorite outfit',

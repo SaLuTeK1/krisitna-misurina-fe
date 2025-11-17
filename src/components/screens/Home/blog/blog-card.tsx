@@ -13,12 +13,13 @@ const BlogCard = ({ blog }: IProps) => {
 
 	return (
 		<div className='flex h-full flex-col gap-[22px] md:gap-8'>
-			<div className='relative aspect-[263/464] md:aspect-[436/678] w-full overflow-hidden rounded-xl shadow-base'>
+			<div className='relative aspect-[263/464] md:aspect-[436/428] w-full rounded-main overflow-hidden  shadow-base'>
 				<Image
 					src={imageUrl}
 					alt={title}
 					fill
-					className='object-cover'
+					objectFit={'cover'}
+					className='image-border rounded-main'
 				/>
 			</div>
 

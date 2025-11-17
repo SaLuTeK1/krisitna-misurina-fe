@@ -1,4 +1,13 @@
 {
   "Home": { "title": "Hello, world!", "cta": "Get a consultation" },
-  "About": { "text": "This is the About page." }
+  "About": { "text": "This is the About page." },
+  "Introduction": {
+    "lines": [
+      { "label": "Worked at", "value": "Inditex (Zara, Oysho)" },
+      { "label": "Participated in", "value": "New York Fashion Week" },
+      { "label": "My work was published in", "value": "Vogue, ELLE, Cosmopolitan" }
+    ],
+    "title": "Khrystyna Misurahina",
+    "subtitle": "Personal stylist with a modern and minimalist approach to fashion"
+  }
 }

@@ -42,16 +42,23 @@ export const LEVEL_STYLES = [
 const MyServices = () => {
 	const services = [
 		{
-			title: 'The Style Compass1',
+			title: 'The Style Compass',
 			image: '/images/carousel/carousel-1.png',
-			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
+			description:
+				'Clear understanding of your personal style, silhouettes that flatter your figure, visual outfit examples, confident shopping guidance, and a strong foundation for your capsule wardrobe.',
 			price: '99.24',
-			duration: '20 Days',
+			duration: '7 Days',
 			supportAfter: '2 Weeks',
+			smallDescription:
+				'You’ll gain a clear understanding of your personal style, discover silhouettes that flatter your figure, get visual outfit examples, shop with confidence...',
 			type: serviceTypeEnums.both,
 			includes: [
-				'lol',
-				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
+				'Questionnaire – You share your lifestyle, rhythm, and preferences.',
+				'Consultation – We discuss your goals, style, and wardrobe.',
+				'Appearance analysis – Body proportions, colors, and silhouettes.',
+				'Style direction – Recommendations and an aesthetic tailored to you.',
+				'PDF Guide – A personalized file with analysis, silhouettes, models, and visual examples.',
+				'Follow-up discussion – I answer all your questions and refine details.'
 			]
 		},
 		{
@@ -190,7 +197,10 @@ const MyServices = () => {
 	}, [api])
 
 	return (
-		<div className={'relative mt-[50px] md:mt-[100px]'} id={'services'}>
+		<div
+			className={'relative mt-[50px] md:mt-[100px] h-screen'}
+			id={'services'}
+		>
 			<p
 				className={
 					'z-10 absolute mx-auto font-font3 text-[36px] md:text-[70px] font-medium md:font-semibold text-center w-full mt-[50px] text-white'
@@ -199,7 +209,7 @@ const MyServices = () => {
 				SERVICES
 			</p>
 
-			<div className='relative z-10 w-wrap h-screen md:h-[929px] mx-auto flex items-center justify-center'>
+			<div className='relative z-10 w-wrap h-screen mx-auto flex items-center justify-center'>
 				<Carousel
 					opts={{
 						loop: true,
