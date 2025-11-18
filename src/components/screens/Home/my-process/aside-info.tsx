@@ -70,12 +70,13 @@ const AsideInfo = () => {
 		<aside className={'hidden md:flex flex-col gap-7'}>
 			<div
 				className={
-					'relative aspect-[428/471] image-border rounded-main'
+					'relative aspect-[428/471] image-border rounded-main overflow-hidden'
 				}
 			>
 				<Image
 					src={'/images/aside-process.png'}
 					alt={'Woman photo'}
+					className={'rounded-main'}
 					fill
 				/>
 			</div>

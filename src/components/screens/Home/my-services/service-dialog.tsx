@@ -59,7 +59,7 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 				{/* контент: на мобілці одна колонка, зображення зверху */}
 				<div
 					className='
-        grid grid-cols-1 md:grid-cols-[468px_729px]
+        grid grid-cols-1 md:grid-cols-[32.5vw_48.63vw]
         gap-6 md:gap-[50px]
       '
 				>

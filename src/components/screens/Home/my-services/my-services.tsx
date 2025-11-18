@@ -19,22 +19,22 @@ import { serviceTypeEnums } from '@/shared/interfaces/service.interface'
 export const LEVEL_STYLES = [
 	{
 		// 0 — центр
-		card: 'aspect-[242/350] md:aspect-[407/593] h-[350px] md:h-[593px] scale-100 opacity-100',
+		card: 'aspect-[242/350] md:aspect-[407/593] h-[350px] md:h-[573px] scale-100 opacity-100',
 		item: 'z-30'
 	},
 	{
 		// 1 — сусіди
-		card: 'aspect-[256/296] md:aspect-[407/400] h-[296px] md:h-[400px] scale-95 ',
+		card: 'aspect-[256/296] md:aspect-[407/400] h-[296px] md:h-[380px] scale-95 ',
 		item: 'z-20'
 	},
 	{
 		// 2 — дальні
-		card: 'aspect-[349/343] h-[250px] md:h-[343px] scale-90 ',
+		card: 'aspect-[349/343] h-[250px] md:h-[323px] scale-90 ',
 		item: 'z-10'
 	},
 	{
 		// 3 — ще дальші
-		card: 'aspect-[320/300] h-[200px] md:h-[300px] scale-90 opacity-0',
+		card: 'aspect-[320/300] h-[200px] md:h-[280px] scale-90 opacity-0',
 		item: 'z-0'
 	}
 ] as const
@@ -216,7 +216,7 @@ const MyServices = () => {
 						align: 'center'
 					}}
 					setApi={setApi}
-					className='w-full  md:mt-[40px]'
+					className='w-full  md:mt-[60px]'
 				>
 					<CarouselContent className={'h-[593px]'}>
 						{services.map((service, index) => {
