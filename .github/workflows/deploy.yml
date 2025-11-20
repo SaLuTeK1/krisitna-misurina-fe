@@ -1,0 +1,57 @@
+name: Deploy Frontend (DockerHub + Self-hosted)
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            --build-arg NODE_ENV=${{ secrets.NODE_ENV }} \
+            -t ${{ secrets.DOCKER_USERNAME }}/misura-frontend:latest .
+
+      - name: Login to Docker Hub
+        run: echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+
+      - name: Push Docker image to Docker Hub
+        run: docker push ${{ secrets.DOCKER_USERNAME }}/misura-frontend:latest
+
+  deploy:
+    needs: build
+    runs-on: front-end
+    steps:
+      - name: Stop and remove old container
+        run: |
+          docker stop misura-container-frontend || true
+          docker rm misura-container-frontend || true
+
+      - name: Clean up Docker cache
+        run: |
+          docker system prune -a -f
+          docker volume prune -f
+          docker builder prune -a -f
+
+      - name: Login to Docker Hub
+        run: echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+
+      - name: Pull latest Docker image
+        run: docker pull ${{ secrets.DOCKER_USERNAME }}/misura-frontend:latest
+
+      - name: Create .env file
+        run: |
+          echo "NODE_ENV=${{ secrets.NODE_ENV }}" >> .env
+
+      - name: Deploy new container
+        run: |
+          docker run -d \
+            --name misura-container-frontend \
+            --env-file .env \
+            -p 3000:3000 \
+            ${{ secrets.DOCKER_USERNAME }}/misura-frontend:latest

@@ -65,7 +65,7 @@ export default function BurgerMenu() {
             fixed inset-0 h-max z-50 overflow-auto
             backdrop-blur-[12.5px]
             bg-[linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),linear-gradient(rgba(255,255,255,0.1),rgba(255,255,255,0.1))]
-            transition-opacity duration-300 mx-4 rounded-main mt-[72px]
+            transition-opacity duration-300 mx-4 rounded-main mt-[90px]
           '
 				>
 					<div className='min-h-[50vh] p-5 flex flex-col z-50'>

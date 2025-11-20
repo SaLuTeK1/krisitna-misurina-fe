@@ -11,7 +11,11 @@ export default function Header() {
 	const isBlack = pathname.includes('blogs')
 
 	return (
-		<header className={cn('fixed w-full py-6 md:py-9 z-20')}>
+		<header
+			className={cn(
+				'fixed w-full py-6 md:py-5 z-20 bg-[linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),linear-gradient(rgba(255,255,255,0.1),rgba(255,255,255,0.1))] backdrop-blur-[12.5px]'
+			)}
+		>
 			<div
 				className={
 					'px-4 md:w-wrap md:px-0 md:mx-auto flex items-center justify-between '
