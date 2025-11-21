@@ -41,21 +41,21 @@ export default function MyServiceCard({ service, level }: IProps) {
 	)
 
 	useLayoutEffect(() => {
+		console.log('useLayoutEffect')
 		if (level !== 0) return
 
 		// стартові позиції
-		gsap.set(panelRef.current, { yPercent: 100, opacity: 0 })
+		gsap.set(panelRef.current, { yPercent: -100, opacity: 0 })
 		gsap.set(titleBarRef.current, { yPercent: 0 })
 		gsap.set(badgeRef.current, {
 			y: 8,
 			opacity: 0,
-			// початково ПРОЗОРИЙ зелений
 			backgroundColor: 'rgba(90, 111, 71, 0.2)'
 		})
 
 		tl.clear()
 			.to(panelRef.current, { yPercent: 0, opacity: 1 }, 0)
-			.to(titleBarRef.current, { yPercent: -100 }, 0)
+			.to(titleBarRef.current, { yPercent: 100 }, 0)
 			.to(badgeRef.current, { y: 0, opacity: 1 }, 0)
 
 		const el = cardRef.current
@@ -80,6 +80,7 @@ export default function MyServiceCard({ service, level }: IProps) {
 	}, [level])
 
 	useEffect(() => {
+		console.log('useEffect-2')
 		if (level !== 0) return
 		const btn =
 			panelRef.current?.querySelector<HTMLButtonElement>('[data-cta]')
@@ -111,24 +112,19 @@ export default function MyServiceCard({ service, level }: IProps) {
 		}
 	}, [level])
 
-	// при відкритті діалогу — скидаємо все в старт
 	useEffect(() => {
+		console.log('useEffect-3')
 		if (level !== 0) return
 		if (dialogOpen) {
-			tl.pause(0)
-			gsap.set(panelRef.current, { yPercent: 100, opacity: 0 })
-			gsap.set(titleBarRef.current, { yPercent: 0 })
-			gsap.set(badgeRef.current, {
-				y: 8,
-				opacity: 0,
-				backgroundColor: 'rgba(63,132,0,0.30)'
-			})
-			return
+			console.log('open-reverse')
+			tl.reverse()
 		}
 
 		if (isHovered) {
+			console.log('play')
 			tl.play()
 		} else {
+			console.log('reverse')
 			tl.reverse()
 		}
 	}, [dialogOpen, isHovered, level, tl])
@@ -140,7 +136,8 @@ export default function MyServiceCard({ service, level }: IProps) {
 				className={cn(
 					'relative overflow-hidden  transition-all duration-500 ease-in-out will-change-transform ',
 					LEVEL_STYLES[level].card,
-					'rounded-main'
+					'rounded-main',
+					'flex items-end'
 				)}
 			>
 				<Image
@@ -166,10 +163,7 @@ export default function MyServiceCard({ service, level }: IProps) {
 				{/* панель знизу */}
 				<div
 					ref={panelRef}
-					className={cn(
-						'absolute inset-x-0 bottom-0 z-10',
-						level !== 0 && 'hidden'
-					)}
+					className={cn(' bottom-0 z-10', level !== 0 && 'hidden')}
 				>
 					<div className='bg-white backdrop-blur p-5 md:p-6'>
 						<h3 className='font-second text-[20px] md:text-[22px] font-bold'>
