@@ -1,50 +1,59 @@
 'use client'
 
-import { useLayoutEffect, useRef } from 'react'
-
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
+import { useLayoutEffect, useRef } from 'react'
 
 export const useOppositeCarouselScroll = () => {
-        const containerRef = useRef<HTMLDivElement | null>(null)
-        const leftCarouselRef = useRef<HTMLDivElement | null>(null)
-        const rightCarouselRef = useRef<HTMLDivElement | null>(null)
+	const containerRef = useRef<HTMLDivElement | null>(null)
+	const leftCarouselRef = useRef<HTMLDivElement | null>(null)
+	const rightCarouselRef = useRef<HTMLDivElement | null>(null)
 
-        useLayoutEffect(() => {
-                if (!containerRef.current || !leftCarouselRef.current || !rightCarouselRef.current) return
+	useLayoutEffect(() => {
+		// Only initialize the scroll-triggered animation on desktop
+		if (
+			!containerRef.current ||
+			!leftCarouselRef.current ||
+			!rightCarouselRef.current
+		)
+			return
 
-                gsap.registerPlugin(ScrollTrigger)
+		if (typeof window === 'undefined') return
 
-                const ctx = gsap.context(() => {
-                        gsap.timeline({
-                                scrollTrigger: {
-                                        trigger: containerRef.current,
-                                        start: 'top bottom',
-                                        end: 'bottom top',
-                                        scrub: true
-                                }
-                        })
-                                .fromTo(
-                                        leftCarouselRef.current,
-                                        { y: 120 },
-                                        {
-                                                y: -120,
-                                                ease: 'none'
-                                        }
-                                )
-                                .fromTo(
-                                        rightCarouselRef.current,
-                                        { y: -120 },
-                                        {
-                                                y: 120,
-                                                ease: 'none'
-                                        },
-                                        0
-                                )
-                }, containerRef)
+		const isDesktop = window.matchMedia('(min-width: 768px)').matches
+		if (!isDesktop) return
+		gsap.registerPlugin(ScrollTrigger)
 
-                return () => ctx.revert()
-        }, [])
+		const ctx = gsap.context(() => {
+			gsap.timeline({
+				scrollTrigger: {
+					trigger: containerRef.current,
+					start: 'top bottom',
+					end: 'bottom top',
+					scrub: true
+				}
+			})
+				.fromTo(
+					leftCarouselRef.current,
+					{ y: 120 },
+					{
+						y: -120,
+						ease: 'none'
+					}
+				)
+				.fromTo(
+					rightCarouselRef.current,
+					{ y: -120 },
+					{
+						y: 120,
+						ease: 'none'
+					},
+					0
+				)
+		}, containerRef)
 
-        return { containerRef, leftCarouselRef, rightCarouselRef }
+		return () => ctx.revert()
+	}, [])
+
+	return { containerRef, leftCarouselRef, rightCarouselRef }
 }
