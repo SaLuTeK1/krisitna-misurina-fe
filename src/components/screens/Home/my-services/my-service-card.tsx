@@ -24,6 +24,7 @@ interface IProps {
 
 export default function MyServiceCard({ service, level }: IProps) {
 	const [dialogOpen, setDialogOpen] = useState(false)
+	const [isHovered, setIsHovered] = useState(false)
 
 	const cardRef = useRef<HTMLDivElement | null>(null)
 	const panelRef = useRef<HTMLDivElement | null>(null)
@@ -59,9 +60,11 @@ export default function MyServiceCard({ service, level }: IProps) {
 
 		const el = cardRef.current
 		const onEnter = () => {
+			setIsHovered(true)
 			if (!dialogOpen) tl.play()
 		}
 		const onLeave = () => {
+			setIsHovered(false)
 			if (!dialogOpen) tl.reverse()
 		}
 
@@ -120,8 +123,15 @@ export default function MyServiceCard({ service, level }: IProps) {
 				opacity: 0,
 				backgroundColor: 'rgba(63,132,0,0.30)'
 			})
+			return
 		}
-	}, [dialogOpen, level, tl])
+
+		if (isHovered) {
+			tl.play()
+		} else {
+			tl.reverse()
+		}
+	}, [dialogOpen, isHovered, level, tl])
 
 	return (
 		<div className='relative mx-auto' data-dialog-open={dialogOpen}>

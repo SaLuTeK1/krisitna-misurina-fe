@@ -13,10 +13,10 @@ const buttonVariants = cva(
 					'bg-primary-green text-primary-foreground hover:bg-primary-green/90',
 				secondary: 'text-secondary-green bg-white',
 				outline:
-					'bg-white text-secondary-green ring-1 ring-secondary-green'
+					'bg-white text-secondary-green ring-1 ring-secondary-green hover:bg-[#e6eae5]'
 			},
 			size: {
-				default: 'px-8 py-2.5 has-[>svg]:px-3'
+				default: 'px-8 py-2.5'
 			}
 		},
 		defaultVariants: {
