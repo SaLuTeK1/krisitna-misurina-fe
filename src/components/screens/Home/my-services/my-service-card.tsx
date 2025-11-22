@@ -44,7 +44,6 @@ export default function MyServiceCard({ service, level }: IProps) {
 		console.log('useLayoutEffect')
 		if (level !== 0) return
 
-		// стартові позиції
 		gsap.set(panelRef.current, { yPercent: -100, opacity: 0 })
 		gsap.set(titleBarRef.current, { yPercent: 0 })
 		gsap.set(badgeRef.current, {
