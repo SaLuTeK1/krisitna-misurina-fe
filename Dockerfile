@@ -5,8 +5,8 @@ WORKDIR /app
 # щоб краще кешувалось
 COPY package*.json ./
 
-# якщо ти в CI — краще npm ci, але можна лишити npm install, якщо локально ставив через npm
-RUN npm ci --omit=dev || npm install --omit=dev
+# Встановлюємо ВСІ залежності (включаючи dev), бо вони потрібні для build
+RUN npm ci || npm install
 
 # копіюємо код
 COPY . .
