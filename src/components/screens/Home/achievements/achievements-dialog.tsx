@@ -24,7 +24,7 @@ const AchievementsDialog = ({ children, achievement }: IProps) => {
 
 			<DialogContent
 				className='
-      w-[min(100vw-2rem,1200px)]
+     w-max
       max-h-[90vh] overflow-auto
       grid grid-cols-1 md:grid-cols-[678px_520px]
       gap-6 md:gap-[50px]

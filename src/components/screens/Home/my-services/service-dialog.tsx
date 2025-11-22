@@ -33,7 +33,7 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 			<DialogTrigger asChild>{children}</DialogTrigger>
 
 			<DialogContent
-				className='max-w-[92vw] md:max-w-auto
+				className='max-w-[92vw] md:w-max
       max-h-[90vh] overflow-auto
       gap-6 md:gap-[50px]
       p-4 md:p-[50px]
