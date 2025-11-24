@@ -1,13 +1,15 @@
+import { ILanguages, ILanguagesArray } from '@/shared/interfaces/blog.interface'
+
 export interface IService {
-	title: string
+	title: ILanguages
 	image: string
 	price: string
-	description?: string
-	smallDescription?: string
+	description?: ILanguages
+	smallDescription?: ILanguages
 	duration: string
 	supportAfter?: string
 	type: ServiceType
-	includes: string[]
+	includes: ILanguagesArray
 }
 
 // Define canonical keys for service types and derive the ServiceType type from them.

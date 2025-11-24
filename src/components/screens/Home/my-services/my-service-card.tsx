@@ -1,6 +1,7 @@
 'use client'
 
 import gsap from 'gsap'
+import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import React, {
 	useEffect,
@@ -14,7 +15,8 @@ import { LEVEL_STYLES } from '@/components/screens/Home/my-services/my-services'
 import ServiceDialog from '@/components/screens/Home/my-services/service-dialog'
 import { Button } from '@/components/ui/button'
 
-import { cn } from '@/lib/utils'
+import type { Locale } from '@/i18n'
+import { cn, getLocalizedText } from '@/lib/utils'
 import { IService } from '@/shared/interfaces/service.interface'
 
 interface IProps {
@@ -23,6 +25,8 @@ interface IProps {
 }
 
 export default function MyServiceCard({ service, level }: IProps) {
+	const locale = useLocale() as Locale
+
 	const [dialogOpen, setDialogOpen] = useState(false)
 	const [isHovered, setIsHovered] = useState(false)
 
@@ -141,7 +145,7 @@ export default function MyServiceCard({ service, level }: IProps) {
 			>
 				<Image
 					src={service.image}
-					alt={service.title}
+					alt={service.title.en}
 					fill
 					className='object-cover'
 					sizes='(max-width: 406px) 100vw, 406px'
@@ -166,12 +170,15 @@ export default function MyServiceCard({ service, level }: IProps) {
 				>
 					<div className='bg-white backdrop-blur p-5 md:p-6'>
 						<h3 className='font-second text-[20px] md:text-[22px] font-bold'>
-							{service.title}
+							{getLocalizedText(service.title, locale)}
 						</h3>
 
 						{service.smallDescription && (
 							<p className='font-second my-5 text-[14px] md:text-[18px] font-medium text-zinc-700'>
-								{service.smallDescription}
+								{getLocalizedText(
+									service.smallDescription,
+									locale
+								)}
 							</p>
 						)}
 
@@ -197,7 +204,7 @@ export default function MyServiceCard({ service, level }: IProps) {
 				>
 					<div className='w-full py-3.5 md:py-[26px] bg-black/20 backdrop-blur-[23px] text-white'>
 						<h3 className='md:text-[22px] text-[13px] text-center md:italic md:font-bold font-second'>
-							{service.title}
+							{getLocalizedText(service.title, locale)}
 						</h3>
 					</div>
 				</div>

@@ -13,7 +13,10 @@ import {
 } from '@/components/ui/carousel'
 
 import { cn, levelByDistance } from '@/lib/utils'
-import { serviceTypeEnums } from '@/shared/interfaces/service.interface'
+import {
+	IService,
+	serviceTypeEnums
+} from '@/shared/interfaces/service.interface'
 
 // приклад — підкрути під свій дизайн
 export const LEVEL_STYLES = [
@@ -39,148 +42,7 @@ export const LEVEL_STYLES = [
 	}
 ] as const
 
-const MyServices = () => {
-	const services = [
-		{
-			title: 'The Style Compass',
-			image: '/images/carousel/carousel-1.png',
-			description:
-				'Clear understanding of your personal style, silhouettes that flatter your figure, visual outfit examples, confident shopping guidance, and a strong foundation for your capsule wardrobe.',
-			price: '99.24',
-			duration: '7 Days',
-			supportAfter: '2 Weeks',
-			smallDescription:
-				'You’ll gain a clear understanding of your personal style, discover silhouettes that flatter your figure, get visual outfit examples, shop with confidence...',
-			type: serviceTypeEnums.both,
-			includes: [
-				'Questionnaire – You share your lifestyle, rhythm, and preferences.',
-				'Consultation – We discuss your goals, style, and wardrobe.',
-				'Appearance analysis – Body proportions, colors, and silhouettes.',
-				'Style direction – Recommendations and an aesthetic tailored to you.',
-				'PDF Guide – A personalized file with analysis, silhouettes, models, and visual examples.',
-				'Follow-up discussion – I answer all your questions and refine details.'
-			]
-		},
-		{
-			title: 'The Style Compass2',
-			image: '/images/carousel/carousel-1.png',
-			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24',
-			duration: '20 Days',
-			supportAfter: '2 Weeks',
-			type: serviceTypeEnums.both,
-			includes: [
-				'lol',
-				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
-			]
-		},
-		{
-			title: 'The Style Compass3',
-			image: '/images/carousel/carousel-1.png',
-			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24',
-			duration: '20 Days',
-			supportAfter: '2 Weeks',
-			type: serviceTypeEnums.both,
-			includes: [
-				'lol',
-				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
-			]
-		},
-		{
-			title: 'The Style Compass4',
-			image: '/images/carousel/carousel-1.png',
-			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24',
-			duration: '20 Days',
-			supportAfter: '2 Weeks',
-			type: serviceTypeEnums.both,
-			includes: [
-				'lol',
-				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
-			]
-		},
-		{
-			title: 'The Style Compass5',
-			image: '/images/carousel/carousel-1.png',
-			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24',
-			duration: '20 Days',
-			supportAfter: '2 Weeks',
-			type: serviceTypeEnums.both,
-			includes: [
-				'lol',
-				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
-			]
-		},
-		{
-			title: 'The Style Compass1',
-			image: '/images/carousel/carousel-1.png',
-			description:
-				'Clear understanding of your personal style, silhouettes that flatter your figure, visual outfit examples, confident shopping guidance, and a strong foundation for your capsule wardrobe.',
-			price: '99.24',
-			duration: '20 Days',
-			supportAfter: '2 Weeks',
-			type: serviceTypeEnums.both,
-			includes: [
-				'lol',
-				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
-			]
-		},
-		{
-			title: 'The Style Compass2',
-			image: '/images/carousel/carousel-1.png',
-			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24',
-			duration: '20 Days',
-			supportAfter: '2 Weeks',
-			type: serviceTypeEnums.both,
-			includes: [
-				'lol',
-				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
-			]
-		},
-		{
-			title: 'The Style Compass3',
-			image: '/images/carousel/carousel-1.png',
-			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24',
-			duration: '20 Days',
-			supportAfter: '2 Weeks',
-			type: serviceTypeEnums.both,
-			includes: [
-				'lol',
-				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
-			]
-		},
-		{
-			title: 'The Style Compass4',
-			image: '/images/carousel/carousel-1.png',
-			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24',
-			duration: '20 Days',
-			supportAfter: '2 Weeks',
-			type: serviceTypeEnums.both,
-			includes: [
-				'lol',
-				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
-			]
-		},
-		{
-			title: 'The Style Compass5',
-			image: '/images/carousel/carousel-1.png',
-			description: 'sdfsdfsdfsd sdjfksd sdj fsd fs df  dsfs',
-			price: '99.24',
-			duration: '20 Days',
-			supportAfter: '2 Weeks',
-			type: serviceTypeEnums.both,
-			includes: [
-				'lol',
-				'Questionnaire – You share your lifestyle, rhythm, and preferences.'
-			]
-		}
-	]
-
+const MyServices = ({ services }: { services: IService[] }) => {
 	const [api, setApi] = React.useState<CarouselApi>()
 	const [current, setCurrent] = React.useState(0)
 

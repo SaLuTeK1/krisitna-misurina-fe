@@ -8,12 +8,19 @@ import Introduction from '@/components/screens/Home/introduction'
 import MyProcess from '@/components/screens/Home/my-process/my-process'
 import MyServices from '@/components/screens/Home/my-services/my-services'
 
+import { baseUrl } from '@/configs/urls'
+import { IService } from '@/shared/interfaces/service.interface'
+
 export default async function HomePage() {
+	const services: IService[] = await fetch(baseUrl + '/services').then(res =>
+		res.json()
+	)
+
 	return (
 		<div className='min-h-screen'>
 			<Introduction />
 			<Achievements />
-			<MyServices />
+			<MyServices services={services} />
 			<MyProcess />
 			<ConsultationHero />
 			<Comments />

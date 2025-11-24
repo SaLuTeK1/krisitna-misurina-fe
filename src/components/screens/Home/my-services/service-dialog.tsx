@@ -1,3 +1,4 @@
+import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import React, { PropsWithChildren } from 'react'
 
@@ -9,6 +10,8 @@ import {
 	DialogTrigger
 } from '@/components/ui/dialog'
 
+import type { Locale } from '@/i18n'
+import { getLocalizedArray, getLocalizedText } from '@/lib/utils'
 import { IService } from '@/shared/interfaces/service.interface'
 
 interface IProps extends PropsWithChildren {
@@ -27,6 +30,8 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 		duration,
 		supportAfter
 	} = service
+
+	const locale = useLocale() as Locale
 
 	return (
 		<Dialog onOpenChange={onOpenChange}>
@@ -48,7 +53,7 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
           break-words hyphens-auto text-balance
         '
 					>
-						{title}
+						{getLocalizedText(title, locale)}
 					</DialogTitle>
 
 					<span className='hidden md:flex text-[18px] md:text-[22px] font-bold font-second leading-[150%] text-primary-grey'>
@@ -66,7 +71,7 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 					<div className='relative aspect-[468/657] rounded-[20px] overflow-hidden image-border order-first md:order-none'>
 						<Image
 							src={image}
-							alt={title}
+							alt={title.en}
 							fill
 							className='object-cover'
 						/>
@@ -91,7 +96,7 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 								You will gain
 							</span>
 							<p className='font-second font-medium text-[16px] md:text-[18px] text-[#555] leading-[150%] break-words hyphens-auto'>
-								{description}
+								{getLocalizedText(description, locale)}
 							</p>
 						</div>
 						<div>
@@ -99,14 +104,16 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 								Service Includes
 							</span>
 							<ul className='pl-4 md:pl-2'>
-								{includes.map(include => (
-									<li
-										key={include}
-										className='font-second font-medium text-[16px] md:text-[18px] text-[#555] leading-[150%] list-disc ml-4 md:ml-5 break-words'
-									>
-										{include}
-									</li>
-								))}
+								{getLocalizedArray(includes, locale).map(
+									include => (
+										<li
+											key={include}
+											className='font-second font-medium text-[16px] md:text-[18px] text-[#555] leading-[150%] list-disc ml-4 md:ml-5 break-words'
+										>
+											{include}
+										</li>
+									)
+								)}
 							</ul>
 						</div>
 					</div>
