@@ -1,7 +1,10 @@
+import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
 
+import type { Locale } from '@/i18n'
+import { getLocalizedText } from '@/lib/utils'
 import { IBlog } from '@/shared/interfaces/blog.interface'
 
 interface IProps {
@@ -10,13 +13,14 @@ interface IProps {
 
 const BlogCard = ({ blog }: IProps) => {
 	const { id, snippet, title, imageUrl } = blog
+	const locale = useLocale() as Locale
 
 	return (
 		<div className='flex h-full flex-col gap-[22px] md:gap-8'>
 			<div className='relative aspect-[263/464] md:aspect-[436/428] w-full rounded-main overflow-hidden  shadow-base'>
 				<Image
 					src={imageUrl}
-					alt={title}
+					alt={title.en}
 					fill
 					objectFit={'cover'}
 					className='image-border rounded-main'
@@ -25,11 +29,11 @@ const BlogCard = ({ blog }: IProps) => {
 
 			<article className='flex grow flex-col gap-5 md:gap-4'>
 				<h5 className='font-second text-[16px] md:text-[22px] md:font-bold leading-[1.5] line-clamp-2 min-h-auto md:min-h-[66px]'>
-					{title}
+					{getLocalizedText(title, locale)}
 				</h5>
 
 				<p className='font-second text-[13px] md:text-[20px] md:font-medium text-primary-grey leading-[1.5] line-clamp-4 md:line-clamp-3 min-h-auto md:min-h-[90px]'>
-					{snippet}
+					{getLocalizedText(snippet, locale)}
 				</p>
 
 				<Link

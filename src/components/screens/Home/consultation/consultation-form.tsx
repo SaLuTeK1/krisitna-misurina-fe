@@ -8,18 +8,20 @@ import { Button } from '@/components/ui/button'
 import FloatingLabelInput from '@/components/ui/floating-label-input'
 import FloatingLabelTextarea from '@/components/ui/floating-label-textarea'
 
+import { baseUrl } from '@/configs/urls'
 import { cn } from '@/lib/utils'
 
 const consultationSchema = z.object({
-	name: z.string().min(1, 'Full name is required'),
+	fullName: z.string().min(1, 'Full name is required'),
 	email: z.string().min(1, 'Email is required').email('Enter a valid email'),
-	contact: z.string().min(1, 'Contact info is required'),
-	message: z.string().optional()
+	contactInfo: z.string().min(1, 'Contact info is required'),
+	message: z.string().optional(),
+	serviceId: z.string().optional()
 })
 
 type FormValues = z.infer<typeof consultationSchema>
 
-const ConsultationForm: React.FC = () => {
+const ConsultationForm = ({ serviceId }: { serviceId?: string }) => {
 	const {
 		register,
 		handleSubmit,
@@ -27,7 +29,7 @@ const ConsultationForm: React.FC = () => {
 		reset,
 		setError
 	} = useForm<FormValues>({
-		defaultValues: { name: '', email: '', contact: '', message: '' }
+		defaultValues: { fullName: '', email: '', contactInfo: '', message: '' }
 	})
 
 	const onSubmit = async (data: FormValues) => {
@@ -35,8 +37,9 @@ const ConsultationForm: React.FC = () => {
 			// validate with zod
 			const parsed = consultationSchema.parse(data)
 
-			// TODO: replace with real submission logic
-			console.log('Consultation form submitted:', parsed)
+			const payload = { ...parsed, serviceId }
+
+			console.log('Consultation form submitted:', payload)
 			reset()
 		} catch (err) {
 			// handle zod validation errors and map to react-hook-form
@@ -67,8 +70,8 @@ const ConsultationForm: React.FC = () => {
 					label='Full Name*'
 					id='name'
 					className={inputBase}
-					{...register('name')}
-					error={errors.name?.message}
+					{...register('fullName')}
+					error={errors.fullName?.message}
 				/>
 			</div>
 
@@ -89,8 +92,8 @@ const ConsultationForm: React.FC = () => {
 						label='Telegram/WhatsApp Info*'
 						id='contact'
 						className={inputBase}
-						{...register('contact')}
-						error={errors.contact?.message}
+						{...register('contactInfo')}
+						error={errors.contactInfo?.message}
 					/>
 				</div>
 			</div>

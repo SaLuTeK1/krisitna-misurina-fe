@@ -1,5 +1,5 @@
 export interface IBlog {
-	id: number
+	id: string
 	title: ILanguages
 	snippet: ILanguages
 	imageUrl: string
@@ -10,6 +10,8 @@ export interface IBlog {
 
 export interface ISection {
 	id: string
+	blogId: string
+	order?: number
 	name: ILanguages
 	text: ILanguages
 	images: string[]

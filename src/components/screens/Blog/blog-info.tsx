@@ -1,6 +1,9 @@
+import { useLocale } from 'next-intl'
 import Link from 'next/link'
 import React from 'react'
 
+import type { Locale } from '@/i18n'
+import { getLocalizedText } from '@/lib/utils'
 import { IBlog } from '@/shared/interfaces/blog.interface'
 
 interface Props {
@@ -8,7 +11,9 @@ interface Props {
 }
 
 const BlogInfo = ({ blog }: Props) => {
+	const locale = useLocale() as Locale
 	const { sections, createdAt, readingTime } = blog
+
 	return (
 		<div className={' pt-[50px] border-black border-b'}>
 			<section
@@ -73,7 +78,7 @@ const BlogInfo = ({ blog }: Props) => {
 									href={`#${section.id}`}
 									className={'font-second font-medium'}
 								>
-									{section.name}
+									{getLocalizedText(section.name, locale)}
 								</Link>
 							</li>
 						))}

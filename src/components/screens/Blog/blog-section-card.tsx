@@ -1,7 +1,9 @@
+import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import React from 'react'
 
-import { cn } from '@/lib/utils'
+import type { Locale } from '@/i18n'
+import { cn, getLocalizedText } from '@/lib/utils'
 import { ISection } from '@/shared/interfaces/blog.interface'
 
 interface Props {
@@ -10,6 +12,7 @@ interface Props {
 }
 
 const BlogSectionCard = ({ section, isLast }: Props) => {
+	const locale = useLocale() as Locale
 	const { id, name, text, images } = section
 
 	return (
@@ -25,7 +28,7 @@ const BlogSectionCard = ({ section, isLast }: Props) => {
 					'font-second text-[18px] md:text-[22px] italic font-semibold leading-[150%] tracking-wider text-black'
 				}
 			>
-				{name}
+				{getLocalizedText(name, locale)}
 			</span>
 			{images && images.length > 0 && (
 				<div className={'flex items-center gap-2'}>
@@ -48,7 +51,9 @@ const BlogSectionCard = ({ section, isLast }: Props) => {
 				className={
 					'font-second md:italic text-[16px] md:text-[22px] leading-[150%] tracking-wider text-black'
 				}
-				dangerouslySetInnerHTML={{ __html: text }}
+				dangerouslySetInnerHTML={{
+					__html: getLocalizedText(text, locale)
+				}}
 			/>
 		</article>
 	)

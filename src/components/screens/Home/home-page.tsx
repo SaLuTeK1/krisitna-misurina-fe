@@ -9,10 +9,15 @@ import MyProcess from '@/components/screens/Home/my-process/my-process'
 import MyServices from '@/components/screens/Home/my-services/my-services'
 
 import { baseUrl } from '@/configs/urls'
+import { IBlog } from '@/shared/interfaces/blog.interface'
 import { IService } from '@/shared/interfaces/service.interface'
 
 export default async function HomePage() {
 	const services: IService[] = await fetch(baseUrl + '/services').then(res =>
+		res.json()
+	)
+
+	const blogs: IBlog[] = await fetch(baseUrl + '/blogs').then(res =>
 		res.json()
 	)
 
@@ -25,7 +30,7 @@ export default async function HomePage() {
 			<ConsultationHero />
 			<Comments />
 			<DailyQuote />
-			<Blog />
+			<Blog blogs={blogs} />
 			<Consultation />
 		</div>
 	)

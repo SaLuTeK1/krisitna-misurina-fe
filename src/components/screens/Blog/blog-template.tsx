@@ -1,9 +1,12 @@
+import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import React from 'react'
 
 import { BlogInfo } from '@/components/screens/Blog/blog-info'
 import { BlogSections } from '@/components/screens/Blog/blog-sections'
 
+import type { Locale } from '@/i18n'
+import { getLocalizedText } from '@/lib/utils'
 import { IBlog } from '@/shared/interfaces/blog.interface'
 
 interface Props {
@@ -11,13 +14,15 @@ interface Props {
 }
 
 const BlogTemplate = ({ blog }: Props) => {
+	const locale = useLocale() as Locale
 	const { snippet, title, imageUrl, sections } = blog
+
 	return (
 		<div className='pt-[118px]'>
 			<div className='relative h-[582px] w-full grid place-content-center'>
 				<Image
 					src={imageUrl}
-					alt={title}
+					alt={title.en}
 					fill
 					className='object-cover'
 					priority
@@ -26,7 +31,7 @@ const BlogTemplate = ({ blog }: Props) => {
 				<div className='absolute inset-0 bg-gradient-to-b from-transparent via-black/30 to-black' />
 
 				<h1 className='z-10 text-center font-font3 text-[35px] md:text-[75px] font-medium md:font-semibold uppercase text-white'>
-					{title}
+					{getLocalizedText(title, locale)}
 				</h1>
 			</div>
 
@@ -49,10 +54,12 @@ const BlogTemplate = ({ blog }: Props) => {
 								'mt-5 font-second md:italic text-[16px] md:text-[22px] leading-[150%] tracking-wider text-black'
 							}
 						>
-							{snippet}
+							{getLocalizedText(snippet, locale)}
 						</p>
 					</div>
-					{sections && <BlogSections sections={sections} />}
+					{sections && sections.length > 0 && (
+						<BlogSections sections={sections} />
+					)}
 				</div>
 				<BlogInfo blog={blog} />
 			</div>
