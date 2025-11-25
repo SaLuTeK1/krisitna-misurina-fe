@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import FloatingLabelInput from '@/components/ui/floating-label-input'
 import FloatingLabelTextarea from '@/components/ui/floating-label-textarea'
 
-import { baseUrl } from '@/configs/urls'
+import { useCreateConsultation } from '@/hooks/useConsultation'
 import { cn } from '@/lib/utils'
 
 const consultationSchema = z.object({
@@ -22,30 +22,32 @@ const consultationSchema = z.object({
 type FormValues = z.infer<typeof consultationSchema>
 
 const ConsultationForm = ({ serviceId }: { serviceId?: string }) => {
-	const {
-		register,
-		handleSubmit,
-		formState: { errors, isSubmitting },
-		reset,
-		setError
-	} = useForm<FormValues>({
-		defaultValues: { fullName: '', email: '', contactInfo: '', message: '' }
-	})
+        const {
+                register,
+                handleSubmit,
+                formState: { errors, isSubmitting },
+                reset,
+                setError
+        } = useForm<FormValues>({
+                defaultValues: { fullName: '', email: '', contactInfo: '', message: '' }
+        })
+
+        const { mutateAsync, isPending, isSuccess } = useCreateConsultation()
 
 	const onSubmit = async (data: FormValues) => {
 		try {
 			// validate with zod
-			const parsed = consultationSchema.parse(data)
+                        const parsed = consultationSchema.parse(data)
 
-			const payload = { ...parsed, serviceId }
+                        const payload = { ...parsed, serviceId }
 
-			console.log('Consultation form submitted:', payload)
-			reset()
-		} catch (err) {
-			// handle zod validation errors and map to react-hook-form
-			if (err && (err as z.ZodError).issues) {
-				const zodErr = err as z.ZodError
-				zodErr.issues.forEach((issue: z.ZodIssue) => {
+                        await mutateAsync(payload)
+                        reset()
+                } catch (err) {
+                        // handle zod validation errors and map to react-hook-form
+                        if (err && (err as z.ZodError).issues) {
+                                const zodErr = err as z.ZodError
+                                zodErr.issues.forEach((issue: z.ZodIssue) => {
 					const path = issue.path?.[0] as keyof FormValues | undefined
 					if (path) {
 						setError(path, {
@@ -112,17 +114,23 @@ const ConsultationForm = ({ serviceId }: { serviceId?: string }) => {
 				/>
 			</div>
 
-			<div>
-				<Button
-					type='submit'
-					disabled={isSubmitting}
-					className='w-full'
-				>
-					Create your own style
-				</Button>
-			</div>
-		</form>
-	)
+                        <div>
+                                <Button
+                                        type='submit'
+                                        disabled={isSubmitting || isPending}
+                                        className='w-full'
+                                >
+                                        Create your own style
+                                </Button>
+                        </div>
+
+                        {isSuccess && (
+                                <p className='text-center text-green-500 text-sm'>
+                                        Consultation request sent successfully.
+                                </p>
+                        )}
+                </form>
+        )
 }
 
 export default ConsultationForm

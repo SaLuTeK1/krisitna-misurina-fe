@@ -1,3 +1,5 @@
+'use client'
+
 import Achievements from '@/components/screens/Home/achievements/achievements'
 import Blog from '@/components/screens/Home/blog/blog'
 import Comments from '@/components/screens/Home/comments/comments'
@@ -8,30 +10,32 @@ import Introduction from '@/components/screens/Home/introduction'
 import MyProcess from '@/components/screens/Home/my-process/my-process'
 import MyServices from '@/components/screens/Home/my-services/my-services'
 
-import { baseUrl } from '@/configs/urls'
-import { IBlog } from '@/shared/interfaces/blog.interface'
-import { IService } from '@/shared/interfaces/service.interface'
+import { useBlogs } from '@/hooks/useBlogs'
+import { useServices } from '@/hooks/useServices'
 
-export default async function HomePage() {
-	const services: IService[] = await fetch(baseUrl + '/services').then(res =>
-		res.json()
-	)
+export default function HomePage() {
+        const { data: services, isLoading: isServicesLoading, isError: isServicesError } = useServices()
+        const { data: blogs, isLoading: isBlogsLoading, isError: isBlogsError } = useBlogs()
 
-	const blogs: IBlog[] = await fetch(baseUrl + '/blogs').then(res =>
-		res.json()
-	)
+        if (isServicesLoading || isBlogsLoading) {
+                return <div>Loading...</div>
+        }
 
-	return (
-		<div className='min-h-screen'>
-			<Introduction />
-			<Achievements />
-			<MyServices services={services} />
-			<MyProcess />
-			<ConsultationHero />
-			<Comments />
-			<DailyQuote />
-			<Blog blogs={blogs} />
-			<Consultation />
-		</div>
-	)
+        if (isServicesError || isBlogsError) {
+                return <div>Error loading data.</div>
+        }
+
+        return (
+                <div className='min-h-screen'>
+                        <Introduction />
+                        <Achievements />
+                        <MyServices services={services ?? []} />
+                        <MyProcess />
+                        <ConsultationHero />
+                        <Comments />
+                        <DailyQuote />
+                        <Blog blogs={blogs ?? []} />
+                        <Consultation />
+                </div>
+        )
 }

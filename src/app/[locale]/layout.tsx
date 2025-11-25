@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 
 import Footer from '@/components/layout/footer/footer'
 import Header from '@/components/layout/header'
+import ReactQueryProvider from '@/components/providers/react-query-provider'
 
 import { locales } from '@/i18n'
 
@@ -29,13 +30,15 @@ export default async function LocaleLayout({
 
 	setRequestLocale(locale)
 
-	const messages = await getMessages()
+        const messages = await getMessages()
 
-	return (
-		<NextIntlClientProvider locale={locale} messages={messages}>
-			<Header />
-			<main className={''}>{children}</main>
-			<Footer />
-		</NextIntlClientProvider>
-	)
+        return (
+                <NextIntlClientProvider locale={locale} messages={messages}>
+                        <ReactQueryProvider>
+                                <Header />
+                                <main className={''}>{children}</main>
+                                <Footer />
+                        </ReactQueryProvider>
+                </NextIntlClientProvider>
+        )
 }

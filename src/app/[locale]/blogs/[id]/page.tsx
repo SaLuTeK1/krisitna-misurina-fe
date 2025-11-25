@@ -1,36 +1,40 @@
-import React from 'react'
+'use client'
 
 import BlogTemplate from '@/components/screens/Blog/blog-template'
 import BlogCarousel from '@/components/screens/Home/blog/blog-carousel'
 
-import { baseUrl } from '@/configs/urls'
-import { IBlog } from '@/shared/interfaces/blog.interface'
-
-type Params = Promise<{ id: string }>
+import { useBlog, useBlogs } from '@/hooks/useBlogs'
 
 interface IParams {
-	params: Params
+        params: { id: string }
 }
 
-const BlogPage = async ({ params }: IParams) => {
-	const { id } = await params
+const BlogPage = ({ params }: IParams) => {
+        const id = params?.id
 
-	const blogs: IBlog[] = await fetch(baseUrl + '/blogs').then(res =>
-		res.json()
-	)
+        const { data: blogs, isLoading: isBlogsLoading, isError: isBlogsError } = useBlogs()
+        const {
+                data: blog,
+                isLoading: isBlogLoading,
+                isError: isBlogError
+        } = useBlog(id)
 
-	const blog: IBlog = await fetch(baseUrl + `/blogs/${id}`).then(res =>
-		res.json()
-	)
+        if (isBlogsLoading || isBlogLoading) {
+                return <div>Loading...</div>
+        }
 
-	return (
-		<>
-			<BlogTemplate blog={blog} />
-			<div className={'md:w-wrap md:mx-auto mt-[100px]'}>
-				<BlogCarousel blogs={blogs} />
-			</div>
-		</>
-	)
+        if (isBlogsError || isBlogError || !blog) {
+                return <div>Error loading blog.</div>
+        }
+
+        return (
+                <>
+                        <BlogTemplate blog={blog} />
+                        <div className={'md:w-wrap md:mx-auto mt-[100px]'}>
+                                <BlogCarousel blogs={blogs ?? []} />
+                        </div>
+                </>
+        )
 }
 
 export default BlogPage
