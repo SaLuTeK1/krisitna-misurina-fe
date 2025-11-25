@@ -1,33 +1,23 @@
-import React from 'react'
-
 import BlogTemplate from '@/components/screens/Blog/blog-template'
 import BlogCarousel from '@/components/screens/Home/blog/blog-carousel'
 
-import { baseUrl } from '@/configs/urls'
-import { IBlog } from '@/shared/interfaces/blog.interface'
-
-type Params = Promise<{ id: string }>
+import { fetchBlogById, fetchBlogs } from '@/api/blogs'
 
 interface IParams {
-	params: Params
+	params: { id: string }
 }
 
 const BlogPage = async ({ params }: IParams) => {
-	const { id } = await params
+	const id = params?.id
 
-	const blogs: IBlog[] = await fetch(baseUrl + '/blogs').then(res =>
-		res.json()
-	)
-
-	const blog: IBlog = await fetch(baseUrl + `/blogs/${id}`).then(res =>
-		res.json()
-	)
+	const blogs = await fetchBlogs()
+	const blog = await fetchBlogById(id!)
 
 	return (
 		<>
 			<BlogTemplate blog={blog} />
 			<div className={'md:w-wrap md:mx-auto mt-[100px]'}>
-				<BlogCarousel blogs={blogs} />
+				<BlogCarousel blogs={blogs ?? []} />
 			</div>
 		</>
 	)

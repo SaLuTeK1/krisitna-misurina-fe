@@ -82,7 +82,9 @@ const Footer = () => {
 						}
 					>
 						{socials.map((social, index) => (
-							<div
+							<Link
+								target={'_blank'}
+								href={social.href}
 								key={social.value + index}
 								className={'flex items-center gap-2.5'}
 							>
@@ -94,7 +96,7 @@ const Footer = () => {
 								>
 									{social.value}
 								</span>
-							</div>
+							</Link>
 						))}
 					</div>
 				</div>

@@ -8,29 +8,25 @@ import Introduction from '@/components/screens/Home/introduction'
 import MyProcess from '@/components/screens/Home/my-process/my-process'
 import MyServices from '@/components/screens/Home/my-services/my-services'
 
-import { baseUrl } from '@/configs/urls'
-import { IBlog } from '@/shared/interfaces/blog.interface'
-import { IService } from '@/shared/interfaces/service.interface'
+import { fetchBlogs } from '@/api/blogs'
+import { fetchDailyQuote } from '@/api/quote'
+import { fetchServices } from '@/api/services'
 
 export default async function HomePage() {
-	const services: IService[] = await fetch(baseUrl + '/services').then(res =>
-		res.json()
-	)
-
-	const blogs: IBlog[] = await fetch(baseUrl + '/blogs').then(res =>
-		res.json()
-	)
+	const blogs = await fetchBlogs()
+	const services = await fetchServices()
+	const quote = await fetchDailyQuote()
 
 	return (
 		<div className='min-h-screen'>
 			<Introduction />
 			<Achievements />
-			<MyServices services={services} />
+			{services && <MyServices services={services ?? []} />}
 			<MyProcess />
 			<ConsultationHero />
 			<Comments />
-			<DailyQuote />
-			<Blog blogs={blogs} />
+			{quote && <DailyQuote quote={quote} />}
+			{blogs && <Blog blogs={blogs} />}
 			<Consultation />
 		</div>
 	)

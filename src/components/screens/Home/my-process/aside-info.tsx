@@ -4,6 +4,10 @@ import React from 'react'
 
 import { Button } from '@/components/ui/button'
 
+const EMAIL = 'collabs@kristina-misura.com'
+const INSTAGRAM = 'khrystynamisura'
+const TELEGRAM = '@khristuna'
+
 export const socials = [
 	{
 		icon: (
@@ -20,8 +24,8 @@ export const socials = [
 				/>
 			</svg>
 		),
-		value: 'khrystynamisura',
-		onClick: () => {}
+		value: INSTAGRAM,
+		href: `https://instagram.com/${INSTAGRAM}`
 	},
 	{
 		icon: (
@@ -40,8 +44,8 @@ export const socials = [
 				/>
 			</svg>
 		),
-		value: 'collabs@kristina-misura.com',
-		onClick: () => {}
+		value: EMAIL,
+		href: `mailto:${EMAIL}`
 	},
 	{
 		icon: (
@@ -60,8 +64,8 @@ export const socials = [
 				/>
 			</svg>
 		),
-		value: '@khristuna',
-		onClick: () => {}
+		value: TELEGRAM,
+		href: `https://t.me/khristuna`
 	}
 ]
 
@@ -95,7 +99,9 @@ const AsideInfo = () => {
 
 			<div className={'flex flex-col gap-4'}>
 				{socials.map((social, index) => (
-					<div
+					<Link
+						target={'_blank'}
+						href={social.href}
 						key={social.value + index}
 						className={
 							'flex items-center gap-2.5 text-primary-grey'
@@ -105,7 +111,7 @@ const AsideInfo = () => {
 						<span className={'text-[18px] font-medium font-second'}>
 							{social.value}
 						</span>
-					</div>
+					</Link>
 				))}
 			</div>
 		</aside>

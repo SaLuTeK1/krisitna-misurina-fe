@@ -123,7 +123,7 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 					<span className='font-second text-[22px] md:text-[35px] text-dark-green leading-[130%]'>
 						Get a Consultation
 					</span>
-					<ConsultationForm />
+					<ConsultationForm serviceId={service.id} />
 				</div>
 			</DialogContent>
 		</Dialog>
