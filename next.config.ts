@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
 				hostname: 'localhost',
 				port: '8081',
 				pathname: '/uploads/**' // наші файли типу /uploads/services/... /uploads/blogs/...
+			},
+			{
+				protocol: 'https',
+				hostname: 'api.misurahina.com',
+				pathname: '/uploads/**'
 			}
 		]
 		// або, якщо хочеш простіше:

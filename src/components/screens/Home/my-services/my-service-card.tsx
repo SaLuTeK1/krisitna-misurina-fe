@@ -45,7 +45,6 @@ export default function MyServiceCard({ service, level }: IProps) {
 	)
 
 	useLayoutEffect(() => {
-		console.log('useLayoutEffect')
 		if (level !== 0) return
 
 		gsap.set(panelRef.current, { yPercent: -100, opacity: 0 })
@@ -83,7 +82,6 @@ export default function MyServiceCard({ service, level }: IProps) {
 	}, [level])
 
 	useEffect(() => {
-		console.log('useEffect-2')
 		if (level !== 0) return
 		const btn =
 			panelRef.current?.querySelector<HTMLButtonElement>('[data-cta]')
@@ -116,18 +114,14 @@ export default function MyServiceCard({ service, level }: IProps) {
 	}, [level])
 
 	useEffect(() => {
-		console.log('useEffect-3')
 		if (level !== 0) return
 		if (dialogOpen) {
-			console.log('open-reverse')
 			tl.reverse()
 		}
 
 		if (isHovered) {
-			console.log('play')
 			tl.play()
 		} else {
-			console.log('reverse')
 			tl.reverse()
 		}
 	}, [dialogOpen, isHovered, level, tl])

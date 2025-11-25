@@ -1,6 +1,7 @@
 import { ILanguages, ILanguagesArray } from '@/shared/interfaces/blog.interface'
 
 export interface IService {
+	id: string
 	title: ILanguages
 	image: string
 	price: string

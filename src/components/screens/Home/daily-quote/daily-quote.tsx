@@ -1,8 +1,17 @@
+'use client'
+
 import { Quote } from 'lucide-react'
+import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import React from 'react'
 
-const DailyQuote = () => {
+import { Locale } from '@/i18n'
+import { getLocalizedText } from '@/lib/utils'
+import { IQuote } from '@/shared/interfaces/quote.interface'
+
+const DailyQuote = ({ quote }: { quote: IQuote }) => {
+	const locale = useLocale() as Locale
+
 	return (
 		<div
 			className={
@@ -32,10 +41,7 @@ const DailyQuote = () => {
 					'text-white mb-[50px] text-[14px] md:leading-[130%] leading-[150%] md:text-[35px] italic font-second'
 				}
 			>
-				&#34;My approach to style is not about trends, but about the
-				person. It is a language without words. I create a wardrobe that
-				works for your life, emphasizes individuality and makes everyday
-				life easier and more beautiful.&#34;
+				&#34;{getLocalizedText(quote?.text, locale)}&#34;
 			</blockquote>
 			<div className={'flex items-center gap-1 md:gap-6 md:mb-[83px]'}>
 				<div
