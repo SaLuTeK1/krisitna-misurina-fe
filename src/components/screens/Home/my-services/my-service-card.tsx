@@ -144,7 +144,7 @@ export default function MyServiceCard({ service, level }: IProps) {
 					fill
 					className='object-cover'
 					sizes='(max-width: 406px) 100vw, 406px'
-					priority
+					unoptimized
 				/>
 
 				{level !== 0 && (

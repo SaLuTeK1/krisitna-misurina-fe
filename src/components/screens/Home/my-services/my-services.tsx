@@ -64,7 +64,7 @@ const MyServices = ({ services }: { services: IService[] }) => {
 		>
 			<p
 				className={
-					'z-10 absolute mx-auto font-font3 text-[36px] md:text-[70px] font-medium md:font-semibold text-center w-full mt-[50px] text-white'
+					'z-10 absolute uppercase mx-auto font-font3 text-[36px] md:text-[70px] font-medium md:font-semibold text-center w-full mt-[50px] text-white'
 				}
 			>
 				{t('text')}

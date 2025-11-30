@@ -21,11 +21,11 @@ const leftCarouselImages = [
 ]
 
 const rightCarouselImages = [
-	{ src: '/images/hook/3.png', alt: 'Blog editorial outfit' },
-	{ src: '/images/hook/1.png', alt: 'Modern coat silhouette' },
-	{ src: '/images/hook/2.png', alt: 'Minimalist everyday set' },
-	{ src: '/images/hook/4.png', alt: 'Modern coat silhouette' },
-	{ src: '/images/hook/2.png', alt: 'Neutral capsule wardrobe' }
+	{ src: '/images/hook/3.png', alt: 'Blog editorial outfit r' },
+	{ src: '/images/hook/1.png', alt: 'Modern coat silhouette r' },
+	{ src: '/images/hook/2.png', alt: 'Minimalist everyday set r' },
+	{ src: '/images/hook/4.png', alt: 'Modern coat silhouette r' },
+	{ src: '/images/hook/2.png', alt: 'Neutral capsule wardrobe r' }
 ]
 
 const CarouselColumn = ({
@@ -153,16 +153,20 @@ const ConsultationHero = () => {
 								{t('subtitle')}
 							</p>
 						</div>
-						<div className='flex flex-wrap items-center justify-center gap-3'>
-							<Button asChild className='w-full md:w-auto'>
+						<div className='flex flex-col md:flex-row gap-3'>
+							<Button
+								asChild
+								className='flex-1 px-0 md:min-w-[228px]'
+							>
 								<Link href='#consultation'>
 									{btn('consultation')}
 								</Link>
 							</Button>
+
 							<Button
 								asChild
 								variant='outline'
-								className='px-9 w-full md:w-auto'
+								className='flex-1 px-0 md:min-w-[228px]'
 							>
 								<a
 									href='https://t.me/khristuna'
