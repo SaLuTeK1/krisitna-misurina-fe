@@ -1,4 +1,4 @@
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import React, { PropsWithChildren } from 'react'
 
@@ -32,12 +32,14 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 	} = service
 
 	const locale = useLocale() as Locale
+	const t = useTranslations('Services')
 
 	return (
 		<Dialog onOpenChange={onOpenChange}>
 			<DialogTrigger asChild>{children}</DialogTrigger>
 
 			<DialogContent
+				onOpenAutoFocus={e => e.preventDefault()}
 				className='max-w-[92vw] md:w-max
       max-h-[90vh] overflow-auto
       gap-6 md:gap-[50px]
@@ -73,6 +75,8 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 							src={image}
 							alt={title.en}
 							fill
+							sizes={'100%'}
+							priority
 							className='object-cover'
 						/>
 					</div>
@@ -85,7 +89,7 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 								Duration: {duration}
 							</span>
 							<span className='px-4 md:px-5 py-2.5 text-[16px] md:text-[20px] leading-[150%] border text-primary-green shadow-base border-primary-green rounded-[10px] bg-[#3F8400]/10'>
-								{type}
+								{type === 'both' ? 'Online / Offline' : type}
 							</span>
 							<span className='px-4 md:px-5 py-2.5 text-[16px] md:text-[20px] leading-[150%] border text-primary-green shadow-base border-primary-green rounded-[10px] bg-[#3F8400]/10'>
 								Support after: {supportAfter}
@@ -93,15 +97,21 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 						</div>
 						<div>
 							<span className='block py-4 md:py-[25px] font-second text-[22px] md:text-[35px] leading-[130%]'>
-								You will gain
+								{t('gain')}
 							</span>
-							<p className='font-second font-medium text-[16px] md:text-[18px] text-[#555] leading-[150%] break-words hyphens-auto'>
-								{getLocalizedText(description, locale)}
-							</p>
+							<div
+								dangerouslySetInnerHTML={{
+									__html: getLocalizedText(
+										description,
+										locale
+									)
+								}}
+								className='font-second font-medium text-[16px] md:text-[18px] text-[#555] leading-[150%] break-words hyphens-auto'
+							/>
 						</div>
 						<div>
 							<span className='block py-4 md:py-[25px] font-second text-[22px] md:text-[35px] leading-[130%]'>
-								Service Includes
+								{t('includes')}
 							</span>
 							<ul className='pl-4 md:pl-2'>
 								{getLocalizedArray(includes, locale).map(
@@ -121,7 +131,7 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 
 				<div className='flex flex-col gap-4 md:gap-[25px]'>
 					<span className='font-second text-[22px] md:text-[35px] text-dark-green leading-[130%]'>
-						Get a Consultation
+						{t('formTitle')}
 					</span>
 					<ConsultationForm serviceId={service.id} />
 				</div>

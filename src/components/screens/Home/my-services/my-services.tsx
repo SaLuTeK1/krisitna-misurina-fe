@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import React from 'react'
 
@@ -13,10 +14,7 @@ import {
 } from '@/components/ui/carousel'
 
 import { cn, levelByDistance } from '@/lib/utils'
-import {
-	IService,
-	serviceTypeEnums
-} from '@/shared/interfaces/service.interface'
+import { IService } from '@/shared/interfaces/service.interface'
 
 // приклад — підкрути під свій дизайн
 export const LEVEL_STYLES = [
@@ -45,6 +43,7 @@ export const LEVEL_STYLES = [
 const MyServices = ({ services }: { services: IService[] }) => {
 	const [api, setApi] = React.useState<CarouselApi>()
 	const [current, setCurrent] = React.useState(0)
+	const t = useTranslations('Services')
 
 	React.useEffect(() => {
 		if (!api) {
@@ -60,7 +59,7 @@ const MyServices = ({ services }: { services: IService[] }) => {
 
 	return (
 		<div
-			className={'relative mt-[50px] md:mt-[100px] h-screen'}
+			className={'relative mt-[50px] md:mt-[100px] h-screen select-none'}
 			id={'services'}
 		>
 			<p
@@ -68,7 +67,7 @@ const MyServices = ({ services }: { services: IService[] }) => {
 					'z-10 absolute mx-auto font-font3 text-[36px] md:text-[70px] font-medium md:font-semibold text-center w-full mt-[50px] text-white'
 				}
 			>
-				SERVICES
+				{t('text')}
 			</p>
 
 			<div className='relative z-10 w-wrap h-screen mx-auto flex items-center justify-center'>
@@ -119,7 +118,8 @@ const MyServices = ({ services }: { services: IService[] }) => {
 				src={'/images/carousel/bg.png'}
 				alt={'section-background'}
 				fill
-				objectFit={'cover'}
+				sizes={'100vw'}
+				style={{ objectFit: 'cover' }}
 			/>
 		</div>
 	)

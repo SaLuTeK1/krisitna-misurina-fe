@@ -53,7 +53,8 @@ const DailyQuote = ({ quote }: { quote: IQuote }) => {
 						src={'/images/kristina-avatar.png'}
 						alt={'Khrystyna'}
 						fill
-						objectFit={'cover'}
+						sizes={'70px'}
+						style={{ objectFit: 'cover' }}
 					/>
 				</div>
 				<span
@@ -68,7 +69,7 @@ const DailyQuote = ({ quote }: { quote: IQuote }) => {
 				src={'/images/daily-quote.png'}
 				alt={'Daily quote image'}
 				fill
-				objectFit={'cover'}
+				style={{ objectFit: 'cover' }}
 				className={'z-[-1]'}
 			/>
 		</div>

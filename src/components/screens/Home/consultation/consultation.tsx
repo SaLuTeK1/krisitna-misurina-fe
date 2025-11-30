@@ -1,8 +1,12 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
 import React from 'react'
 
 import ConsultationForm from '@/components/screens/Home/consultation/consultation-form'
 
 const Consultation = () => {
+	const t = useTranslations('Consultation')
 	return (
 		<div
 			className={
@@ -16,15 +20,14 @@ const Consultation = () => {
 						'font-font3 font-semibold uppercase text-center md:text-start text-[36px] md:text-[70px] text-dark-green leading-[150%]'
 					}
 				>
-					Consultation
+					{t('title')}
 				</h3>
 				<p
 					className={
 						'italic text-[13px] text-center md:text-start md:text-[22px] font-second text-primary-grey md:w-1/2'
 					}
 				>
-					During the call, we’ll discuss your lifestyle, goals, and
-					wardrobe — everything that helps shape your style direction.
+					{t('subtitle')}
 				</p>
 			</div>
 			<ConsultationForm />

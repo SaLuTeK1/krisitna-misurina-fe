@@ -1,7 +1,7 @@
 'use client'
 
 import gsap from 'gsap'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import React, {
 	useEffect,
@@ -26,6 +26,7 @@ interface IProps {
 
 export default function MyServiceCard({ service, level }: IProps) {
 	const locale = useLocale() as Locale
+	const btn = useTranslations('Buttons')
 
 	const [dialogOpen, setDialogOpen] = useState(false)
 	const [isHovered, setIsHovered] = useState(false)
@@ -185,7 +186,7 @@ export default function MyServiceCard({ service, level }: IProps) {
 								className='w-full hover:bg-primary-green hover:text-primary-foreground hover:ring-0'
 								data-cta
 							>
-								Learn Details
+								{btn('learnMore')}
 							</Button>
 						</ServiceDialog>
 					</div>
@@ -209,7 +210,7 @@ export default function MyServiceCard({ service, level }: IProps) {
 						ref={badgeRef}
 						className='absolute right-3 top-3 z-20 rounded-[10px] px-3.5 py-1 text-[14px] font-bold leading-[27px] text-white shadow'
 					>
-						{service.price}
+						€{service.price}
 					</div>
 				)}
 			</div>

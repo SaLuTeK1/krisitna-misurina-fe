@@ -2,6 +2,7 @@
 
 import useEmblaCarousel from 'embla-carousel-react'
 import { ArrowRight } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Link from 'next/link'
 import React, { useEffect } from 'react'
@@ -12,22 +13,19 @@ import { useOppositeCarouselScroll } from './hooks/use-opposite-carousel-scroll'
 import { cn } from '@/lib/utils'
 
 const leftCarouselImages = [
-	{
-		src: '/images/carousel/carousel-1.png',
-		alt: 'Autumn look in a red coat'
-	},
-	{ src: '/images/aside-process.png', alt: 'Neutral capsule wardrobe' },
-	{ src: '/images/blog/blog-1.png', alt: 'Street style inspiration' },
-	{ src: '/images/blog/blog-1.png', alt: 'Street style inspiration2' },
-	{ src: '/images/blog/blog-1.png', alt: 'Street style inspiration4' }
+	{ src: '/images/hook/4.png', alt: 'Autumn look in a red coat' },
+	{ src: '/images/hook/2.png', alt: 'Neutral capsule wardrobe' },
+	{ src: '/images/hook/3.png', alt: 'Blog editorial outfit' },
+	{ src: '/images/hook/4.png', alt: 'Modern coat silhouette' },
+	{ src: '/images/hook/1.png', alt: 'Street style inspiration4' }
 ]
 
 const rightCarouselImages = [
-	{ src: '/images/blog/blog-1.png', alt: 'Blog editorial outfit' },
-	{ src: '/images/carousel/carousel-1.png', alt: 'Modern coat silhouette' },
-	{ src: '/images/aside-process.png', alt: 'Minimalist everyday set' },
-	{ src: '/images/aside-process.png', alt: 'Minimalist everyday se1t' },
-	{ src: '/images/aside-process.png', alt: 'Minimalist everyday set2' }
+	{ src: '/images/hook/3.png', alt: 'Blog editorial outfit' },
+	{ src: '/images/hook/1.png', alt: 'Modern coat silhouette' },
+	{ src: '/images/hook/2.png', alt: 'Minimalist everyday set' },
+	{ src: '/images/hook/4.png', alt: 'Modern coat silhouette' },
+	{ src: '/images/hook/2.png', alt: 'Neutral capsule wardrobe' }
 ]
 
 const CarouselColumn = ({
@@ -48,6 +46,7 @@ const CarouselColumn = ({
 						src={image.src}
 						alt={image.alt}
 						fill
+						sizes={'100vw'}
 						className='object-cover'
 						priority={false}
 					/>
@@ -117,6 +116,8 @@ const MobileCarousel = ({
 const ConsultationHero = () => {
 	const { containerRef, leftCarouselRef, rightCarouselRef } =
 		useOppositeCarouselScroll()
+	const t = useTranslations('Hook')
+	const btn = useTranslations('Buttons')
 
 	// combine images for mobile view (deduplicating simple way)
 	const mobileImages = [...leftCarouselImages, ...rightCarouselImages]
@@ -146,17 +147,16 @@ const ConsultationHero = () => {
 					<div className='flex flex-1 flex-col items-center gap-6 text-center font-font3 text-white'>
 						<div className='flex flex-col gap-6'>
 							<h2 className='text-[36px] uppercase md:font-semibold leading-[150%] '>
-								Discover your style and forget about doubts!
+								{t('title')}
 							</h2>
 							<p className='font-second text-[13px] md:text-base leading-[150%] md:font-medium text-white md:text-[20px]'>
-								Forget about wardrobe chaos — start with a free
-								consultation.
+								{t('subtitle')}
 							</p>
 						</div>
 						<div className='flex flex-wrap items-center justify-center gap-3'>
 							<Button asChild className='w-full md:w-auto'>
 								<Link href='#consultation'>
-									Get A Consultation
+									{btn('consultation')}
 								</Link>
 							</Button>
 							<Button
@@ -170,7 +170,7 @@ const ConsultationHero = () => {
 									rel='noreferrer noopener'
 									className='flex items-center gap-2 font-medium'
 								>
-									Go to Telegram
+									{btn('telegram')}
 									<ArrowRight className='size-4' />
 								</a>
 							</Button>
