@@ -57,6 +57,8 @@ const MyServices = ({ services }: { services: IService[] }) => {
 		})
 	}, [api])
 
+	const servicesMore = [...services, ...services]
+
 	return (
 		<div
 			className={'relative mt-[50px] md:mt-[100px] h-screen select-none'}
@@ -80,37 +82,38 @@ const MyServices = ({ services }: { services: IService[] }) => {
 					className='w-full  md:mt-[60px]'
 				>
 					<CarouselContent className={'h-[593px]'}>
-						{services.map((service, index) => {
-							const level = levelByDistance(
-								index,
-								current,
-								services.length
-							) as 0 | 1 | 2 | 3
-							const hidden = level === 3
+						{servicesMore &&
+							servicesMore.map((service, index) => {
+								const level = levelByDistance(
+									index,
+									current,
+									servicesMore.length
+								) as 0 | 1 | 2 | 3
+								const hidden = level === 3
 
-							return (
-								<CarouselItem
-									key={index}
-									className={cn(
-										'basis-[15%] pl-4 flex items-center justify-center transition-all duration-500',
-										LEVEL_STYLES[level].item
-									)}
-									aria-hidden={hidden}
-								>
-									<MyServiceCard
-										service={service}
-										level={level}
-									/>
-								</CarouselItem>
-							)
-						})}
+								return (
+									<CarouselItem
+										key={index}
+										className={cn(
+											'basis-[15%] pl-4 flex items-center justify-center transition-all duration-500',
+											LEVEL_STYLES[level].item
+										)}
+										aria-hidden={hidden}
+									>
+										<MyServiceCard
+											service={service}
+											level={level}
+										/>
+									</CarouselItem>
+								)
+							})}
 					</CarouselContent>
 				</Carousel>
 
 				<SlideIndicators
 					api={api}
 					current={current}
-					length={services.length}
+					length={servicesMore.length}
 				/>
 			</div>
 
