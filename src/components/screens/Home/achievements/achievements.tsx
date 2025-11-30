@@ -110,7 +110,7 @@ const Achievements = () => {
 		>
 			<ComponentArticle title={t('title')} />
 			<div
-				className='grid grid-cols-1 md:grid-cols-3 md:grid-rows-4 gap-5 md:max-w-[1348px] md:mx-auto md:max-h-[806px] md:h-[calc(100vh-150px)]
+				className='grid grid-cols-1 md:grid-cols-3 md:grid-rows-4 gap-5 md:max-w-[1348px] md:mx-auto md:max-h-[806px] md:min-h-[694px] md:h-[calc(100vh-150px)]
       '
 			>
 				{/* 1 */}

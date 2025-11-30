@@ -44,7 +44,7 @@ const AchievementCard = ({
 			>
 				{/* MEDIA */}
 				{variant === 'top' && (
-					<div className='relative w-full aspect-[393/150] rounded-main overflow-hidden mb-3 image-border'>
+					<div className='relative w-full min-h-[120px] aspect-[393/150] rounded-main overflow-hidden mb-3 image-border'>
 						<Image
 							src={image}
 							alt='image'
@@ -69,7 +69,7 @@ const AchievementCard = ({
 				)}
 
 				{variant === 'bottom' && (
-					<div className='relative w-full aspect-[393/150] rounded-main overflow-hidden mb-3 image-border'>
+					<div className='relative min-h-[120px] w-full aspect-[393/150] rounded-main overflow-hidden mb-3 image-border'>
 						<Image
 							src={image}
 							alt='image'

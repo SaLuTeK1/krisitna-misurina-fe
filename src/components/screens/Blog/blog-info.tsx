@@ -67,7 +67,7 @@ const BlogInfo = ({ blog }: Props) => {
 				<ul className={'pl-2 mt-6 flex flex-col gap-5'}>
 					{sections &&
 						sections.length > 0 &&
-						sections.map((section, i) => (
+						sections.map(section => (
 							<li
 								key={section.id}
 								className={

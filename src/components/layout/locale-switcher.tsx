@@ -50,7 +50,7 @@ export default function LocaleSwitcher() {
 					onClick={() => handleSwitch(code)}
 					disabled={isPending || code === locale}
 					className={cn(
-						'text-[18px] font-second font-medium uppercase transition-colors',
+						'text-[18px] cursor-pointer font-second font-medium uppercase transition-colors',
 						code === locale
 							? isBlack
 								? 'text-black'

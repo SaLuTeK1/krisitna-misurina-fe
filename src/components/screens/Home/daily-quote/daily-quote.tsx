@@ -38,7 +38,7 @@ const DailyQuote = ({ quote }: { quote: IQuote }) => {
 			</div>
 			<blockquote
 				className={
-					'text-white mb-[50px] text-[14px] md:leading-[130%] leading-[150%] md:text-[35px] italic font-second'
+					'text-white mb-[50px] text-[14px] md:leading-[130%] leading-[150%] md:text-[30px] italic font-second'
 				}
 			>
 				&#34;{getLocalizedText(quote?.text, locale)}&#34;
