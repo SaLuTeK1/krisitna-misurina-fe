@@ -6,7 +6,7 @@ import React from 'react'
 const Introduction = () => {
 	const t = useTranslations('Introduction')
 
-	const lineIndexes = [0, 1, 2]
+	// const lineIndexes = [0, 1, 2]
 
 	return (
 		<div className={'relative h-screen '} id='introduction'>

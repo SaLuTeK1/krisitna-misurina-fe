@@ -2,7 +2,6 @@
 import { DM_Sans, Lora, Playfair_Display } from 'next/font/google'
 
 import './globals.css'
-import type { Locale } from '@/i18n'
 
 const dmSans = DM_Sans({
 	subsets: ['latin'],
@@ -27,13 +26,12 @@ const playfair = Playfair_Display({
 
 type Props = {
 	children: React.ReactNode
-	params: { locale: Locale }
 }
 
-export default function RootLayout({ children, params: { locale } }: Props) {
+export default function RootLayout({ children }: Props) {
 	return (
 		<html
-			lang={locale}
+			lang='en'
 			className={`${dmSans.variable} ${lora.variable} ${playfair.variable} scroll-smooth`}
 		>
 			<body className='min-h-screen bg-[#f7f7f7]'>{children}</body>
