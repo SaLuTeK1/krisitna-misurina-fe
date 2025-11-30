@@ -1,28 +1,33 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import React from 'react'
 
-import { socials } from '@/components/screens/Home/my-process/aside-info'
+import { socials } from '@/configs/socials'
 
 const Footer = () => {
+	const t = useTranslations('Footer')
+
 	const navItems = [
 		{
-			label: 'Achievements',
+			label: t('Achievements'),
 			href: '#achievements'
 		},
 		{
-			label: 'Services',
+			label: t('Services'),
 			href: '#services'
 		},
 		{
-			label: 'Comments',
+			label: t('Comments'),
 			href: '#comments'
 		},
 		{
-			label: 'Process',
+			label: t('Process'),
 			href: '#process'
 		},
 		{
-			label: 'Blog',
+			label: t('Blog'),
 			href: '#blog'
 		}
 	]

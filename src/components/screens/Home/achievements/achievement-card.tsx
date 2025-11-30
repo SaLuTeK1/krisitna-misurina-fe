@@ -50,7 +50,7 @@ const AchievementCard = ({
 							alt='image'
 							fill
 							className='object-cover'
-							// sizes='72px'
+							sizes='100vw'
 							priority
 						/>
 					</div>
@@ -63,7 +63,7 @@ const AchievementCard = ({
 							alt='image'
 							fill
 							className='object-cover'
-							// sizes='120px'
+							sizes='100vw'
 						/>
 					</div>
 				)}
@@ -75,7 +75,7 @@ const AchievementCard = ({
 							alt='image'
 							fill
 							className='object-cover'
-							// sizes='(max-width: 1100px) 100vw, 1100px'
+							sizes='(max-width: 1100px) 100vw, 1100px'
 						/>
 						{/* легка рамка в стилі “сертифікату” */}
 						<div className='absolute inset-0 ring-1 ring-black/5' />

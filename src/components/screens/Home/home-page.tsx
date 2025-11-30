@@ -26,7 +26,7 @@ export default async function HomePage() {
 			<ConsultationHero />
 			<Comments />
 			{quote && <DailyQuote quote={quote} />}
-			{blogs && <Blog blogs={blogs} />}
+			{blogs && blogs.length > 0 && <Blog blogs={blogs} />}
 			<Consultation />
 		</div>
 	)
