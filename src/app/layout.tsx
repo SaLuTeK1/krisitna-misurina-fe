@@ -27,10 +27,11 @@ const playfair = Playfair_Display({
 
 type Props = {
 	children: React.ReactNode
-	params: { locale: Locale }
+	params: Promise<{ locale: Locale }>
 }
 
-export default function RootLayout({ children, params: { locale } }: Props) {
+export default async function RootLayout({ children, params }: Props) {
+	const { locale } = await params
 	return (
 		<html
 			lang={locale}
