@@ -14,6 +14,7 @@
   --font-font3: var(--font3);
   --font-font8: var(--font8);
   --shadow-base: var(--shadow-base);
+  --shadow-base-hover: var(--shadow-base-hover);
   --shadow-square: 0 0 16px 0 rgba(63, 132, 0, 0.15);
   --shadow-square-hover: 0 0 16px 0 rgba(61, 126, 1, 0.55);
   --spacing-wrap: var(--wrap) ;
@@ -79,6 +80,7 @@
   --primary-green: #3a5910;
   --secondary-green: #5a6f47;
   --shadow-base: 0 18px 17px 0 rgba(63, 132, 0, 0.15);
+  --shadow-base-hover: 0 18px 17px 0 rgba(63, 132, 0, 0.35);
   --dark-green: #303b26;
   --wrap: 93.61vw;
   --primary-grey: #808080;

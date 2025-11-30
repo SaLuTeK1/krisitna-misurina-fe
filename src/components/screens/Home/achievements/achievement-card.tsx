@@ -34,7 +34,7 @@ const AchievementCard = ({
 		<AchievementsDialog achievement={popInfo}>
 			<Card
 				className={cn(
-					'h-full w-full bg-white border cursor-pointer',
+					'h-full w-full hover:shadow-base-hover bg-white border cursor-pointer',
 					'flex p-[20px]',
 					variant === 'top' && 'flex-col gap-5 ',
 					variant === 'left' && 'flex-col md:flex-row gap-5 ',
