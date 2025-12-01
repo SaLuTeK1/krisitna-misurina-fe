@@ -38,6 +38,7 @@ const BlogCard = ({ blog }: IProps) => {
 
 				<Link
 					href={`/blogs/${id}`}
+					target={`_blank`}
 					className='mt-auto underline-offset-2 hover:underline text-[13px] md:text-[18px] md:font-medium font-second text-primary-grey'
 				>
 					Learn More...

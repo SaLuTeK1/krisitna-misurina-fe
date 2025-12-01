@@ -41,8 +41,8 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 			<DialogContent
 				onOpenAutoFocus={e => e.preventDefault()}
 				className='max-w-[92vw] md:w-max
-      max-h-[90vh] overflow-auto
-      gap-6 md:gap-[50px]
+      max-h-[80vh] md:max-h-[90vh] overflow-auto
+      gap-6 md:gap-[50px] 2xl:max-h-[80vh]
       p-4 md:p-[50px]
     '
 			>
@@ -66,7 +66,7 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 				{/* контент: на мобілці одна колонка, зображення зверху */}
 				<div
 					className='
-        grid grid-cols-1 md:grid-cols-[32.5vw_48.63vw]
+        grid grid-cols-1 md:grid-cols-[32.5vw_48.63vw] 2xl:grid-cols-[25.5vw_41.63vw]
         gap-6 md:gap-[50px]
       '
 				>
@@ -76,7 +76,6 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 							alt={title.en}
 							fill
 							sizes={'100%'}
-							priority
 							className='object-cover'
 						/>
 					</div>
@@ -85,13 +84,13 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 						{' '}
 						{/* запобігає виходу контенту */}
 						<div className='flex flex-wrap md:flex-nowrap items-center gap-3 md:gap-5'>
-							<span className='px-4 md:px-5 py-2.5 text-[16px] md:text-[20px] leading-[150%] border text-primary-green shadow-base border-primary-green rounded-[10px] bg-[#3F8400]/10'>
+							<span className='px-4 md:px-5 py-2.5 text-[16px] md:text-[17px] hover:shadow-base-hover transition leading-[150%] border text-primary-green shadow-base border-primary-green rounded-[10px] bg-[#3F8400]/10'>
 								Duration: {duration}
 							</span>
-							<span className='px-4 md:px-5 py-2.5 text-[16px] md:text-[20px] leading-[150%] border text-primary-green shadow-base border-primary-green rounded-[10px] bg-[#3F8400]/10'>
+							<span className='px-4 md:px-5 py-2.5 text-[16px] md:text-[17px] hover:shadow-base-hover transition leading-[150%] border text-primary-green shadow-base border-primary-green rounded-[10px] bg-[#3F8400]/10'>
 								{type === 'both' ? 'Online / Offline' : type}
 							</span>
-							<span className='px-4 md:px-5 py-2.5 text-[16px] md:text-[20px] leading-[150%] border text-primary-green shadow-base border-primary-green rounded-[10px] bg-[#3F8400]/10'>
+							<span className='px-4 md:px-5 py-2.5 text-[16px] md:text-[17px] hover:shadow-base-hover transition leading-[150%] border text-primary-green shadow-base border-primary-green rounded-[10px] bg-[#3F8400]/10'>
 								Support after: {supportAfter}
 							</span>
 						</div>

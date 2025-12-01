@@ -67,7 +67,7 @@ const Achievements = () => {
 			variant: 'left' as const,
 			title: t('elle.title1'),
 			description: t('elle.showUp'),
-			image: '/images/achievements/NFW.png',
+			image: '/images/achievements/elle.png',
 			popInfo: {
 				title: t('elle.title2'),
 				description: t('elle.description'),

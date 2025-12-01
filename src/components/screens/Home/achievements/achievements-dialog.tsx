@@ -25,8 +25,8 @@ const AchievementsDialog = ({ children, achievement }: IProps) => {
 			<DialogContent
 				className='
      w-max
-      max-h-[90vh] overflow-auto
-      grid grid-cols-1 md:grid-cols-[678px_520px]
+      max-h-[80vh] md:max-h-[90vh] overflow-auto
+      grid grid-cols-1 md:grid-cols-[678px_420px]
       gap-6 md:gap-[50px]
       p-4 md:p-[50px] pt-[60px]
     '
@@ -35,14 +35,14 @@ const AchievementsDialog = ({ children, achievement }: IProps) => {
 					<DialogTitle
 						className='
           font-second
-          text-[18px] md:text-[35px] font-normal
-          leading-snug text-balance
+          text-[18px] md:text-[32px] font-normal
+          leading-snug
         '
 					>
 						{title}
 					</DialogTitle>
 
-					<p className='font-second text-[14px] md:text-[20px] md:font-medium leading-relaxed break-words hyphens-auto'>
+					<p className='font-second text-[14px] md:text-[18px] md:font-medium leading-relaxed break-words hyphens-auto'>
 						{description}
 					</p>
 
@@ -53,11 +53,12 @@ const AchievementsDialog = ({ children, achievement }: IProps) => {
 					</Button>
 				</article>
 
-				<div className='relative aspect-[520/714] rounded-main overflow-hidden image-border order-first md:order-none'>
+				<div className='relative aspect-[520/714] md:aspect-auto rounded-main overflow-hidden image-border order-first md:order-none'>
 					<Image
 						src={image}
 						alt={title}
 						fill
+						sizes={'100%'}
 						className='object-cover'
 					/>
 				</div>

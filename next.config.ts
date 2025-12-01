@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
 				protocol: 'https',
 				hostname: 'api.misurahina.com',
 				pathname: '/uploads/**'
+			},
+			{
+				protocol: 'https',
+				hostname: 'misura-uploads-prod.s3.ca-central-1.amazonaws.com'
 			}
 		]
 		// або, якщо хочеш простіше:
