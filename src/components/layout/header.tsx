@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 import BurgerMenu from './burger-menu'
@@ -21,14 +22,15 @@ export default function Header() {
 					'px-4 md:w-wrap md:px-0 md:mx-auto flex items-center justify-between '
 				}
 			>
-				<span
+				<Link
+					href={'/'}
 					className={cn(
-						'text-[18px] md:text-[22px] font-semibold font-second uppercase md:italic tracking-widest',
+						'text-[18px] md:text-[22px] font-semibold font-font3',
 						isBlack ? 'text-black' : 'text-white'
 					)}
 				>
 					KHRYSTYNA MISURAHINA
-				</span>
+				</Link>
 
 				{/* Desktop: keep LocaleSwitcher visible */}
 				<div className='hidden md:block'>

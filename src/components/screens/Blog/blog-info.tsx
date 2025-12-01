@@ -3,7 +3,7 @@ import Link from 'next/link'
 import React from 'react'
 
 import type { Locale } from '@/i18n'
-import { getLocalizedText } from '@/lib/utils'
+import { formatDateTime, getLocalizedText } from '@/lib/utils'
 import { IBlog } from '@/shared/interfaces/blog.interface'
 
 interface Props {
@@ -34,7 +34,7 @@ const BlogInfo = ({ blog }: Props) => {
 							'md:italic font-second text-[16px] md:text-[20px] font-medium leading-[150%] tracking-wider'
 						}
 					>
-						{createdAt}
+						{formatDateTime(createdAt)}
 					</span>
 				</div>
 				<div className={'flex flex-col gap-2.5'}>

@@ -64,3 +64,18 @@ export function getLocalizedArray(
 
 	return value.en || value.ua || value.ru || []
 }
+
+export const formatDateTime = (value: string) => {
+	const date = new Date(value)
+
+	if (Number.isNaN(date.getTime())) {
+		return value
+	}
+
+	return new Intl.DateTimeFormat('en-US', {
+		day: '2-digit',
+		hour: '2-digit',
+		month: 'long',
+		year: 'numeric'
+	}).format(new Date(date))
+}

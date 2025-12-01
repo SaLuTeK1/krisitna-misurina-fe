@@ -4,7 +4,7 @@ export interface IBlog {
 	snippet: ILanguages
 	imageUrl: string
 	sections?: ISection[]
-	createdAt?: string
+	createdAt: string
 	readingTime?: string
 }
 
