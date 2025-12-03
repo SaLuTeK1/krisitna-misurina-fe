@@ -26,41 +26,47 @@ const AchievementsDialog = ({ children, achievement }: IProps) => {
 				className='
      w-max
       max-h-[80vh] md:max-h-[90vh] overflow-auto
-      grid grid-cols-1 md:grid-cols-[678px_420px]
-      gap-6 md:gap-[50px]
+
+      
       p-4 md:p-[50px] pt-[60px]
     '
 			>
-				<article className='flex flex-col gap-5 md:gap-[50px] break-words hyphens-auto'>
-					<DialogTitle
-						className='
+				<div
+					className={
+						'grid grid-cols-1 md:grid-cols-[678px_420px] gap-6 md:gap-[50px]'
+					}
+				>
+					<article className='flex flex-col gap-5 md:gap-[50px] break-words hyphens-auto'>
+						<DialogTitle
+							className='
           font-second
           text-[18px] md:text-[32px] font-normal
           leading-snug
         '
-					>
-						{title}
-					</DialogTitle>
+						>
+							{title}
+						</DialogTitle>
 
-					<p className='font-second text-[14px] md:text-[18px] md:font-medium leading-relaxed break-words hyphens-auto'>
-						{description}
-					</p>
+						<p className='font-second text-[14px] md:text-[18px] md:font-medium leading-relaxed break-words hyphens-auto'>
+							{description}
+						</p>
 
-					<Button asChild className='shadow-base'>
-						<Link href={url} target='_blank'>
-							Check out Full Article
-						</Link>
-					</Button>
-				</article>
+						<Button asChild className='shadow-base'>
+							<Link href={url} target='_blank'>
+								Check out Full Article
+							</Link>
+						</Button>
+					</article>
 
-				<div className='relative aspect-[520/714] md:aspect-auto rounded-main overflow-hidden image-border order-first md:order-none'>
-					<Image
-						src={image}
-						alt={title}
-						fill
-						sizes={'100%'}
-						className='object-cover'
-					/>
+					<div className='relative aspect-[520/714] md:aspect-auto rounded-main overflow-hidden image-border order-first md:order-none'>
+						<Image
+							src={image}
+							alt={title}
+							fill
+							sizes={'100%'}
+							className='object-cover'
+						/>
+					</div>
 				</div>
 			</DialogContent>
 		</Dialog>

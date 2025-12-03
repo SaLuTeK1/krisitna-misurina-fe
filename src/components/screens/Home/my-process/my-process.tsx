@@ -7,7 +7,9 @@ import AsideInfo from '@/components/screens/Home/my-process/aside-info'
 import ProcessesAccordion from '@/components/screens/Home/my-process/processes-accordion'
 import ComponentArticle from '@/components/shared/component-article'
 
-const MyProcess = () => {
+import { IService } from '@/shared/interfaces/service.interface'
+
+const MyProcess = ({ services }: { services: IService[] }) => {
 	const t = useTranslations('Processes')
 	return (
 		<div className={'mt-[50px] md:mt-[100px] px-4 md:px-0'} id={'process'}>
@@ -18,7 +20,7 @@ const MyProcess = () => {
 				}
 			>
 				<AsideInfo />
-				<ProcessesAccordion />
+				<ProcessesAccordion services={services} />
 			</div>
 		</div>
 	)

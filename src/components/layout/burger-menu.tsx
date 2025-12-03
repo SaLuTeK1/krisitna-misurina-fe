@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 
+import { introStyles } from '@/components/layout/header'
+
 import LocaleSwitcher from './locale-switcher'
 import { cn } from '@/lib/utils'
 
@@ -33,9 +35,9 @@ export default function BurgerMenu() {
 	// Хелпер для класів
 	const itemClass = (href: string) =>
 		cn(
-			'w-full max-w-[320px] text-center py-3 rounded-[10px] font-semibold font-second transition-colors',
+			'w-full max-w-[320px] text-center py-0 rounded-[10px] font-semibold font-second transition-colors',
 			'text-white/90',
-			active === href && 'bg-white text-secondary-green'
+			active === href && 'bg-white text-secondary-green py-3'
 		)
 
 	return (
@@ -61,12 +63,11 @@ export default function BurgerMenu() {
 
 			{open && (
 				<div
-					className='
-            fixed inset-0 h-max z-50 overflow-auto
-            backdrop-blur-[12.5px]
-            bg-[linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),linear-gradient(rgba(255,255,255,0.1),rgba(255,255,255,0.1))]
-            transition-opacity duration-300 mx-4 rounded-main mt-[90px]
-          '
+					className={cn(
+						'fixed inset-0 h-max z-[999] overflow-auto',
+						'transition-opacity duration-300 mx-4 rounded-main mt-[90px]',
+						introStyles
+					)}
 				>
 					<div className='min-h-[50vh] p-5 flex flex-col z-50'>
 						<nav className='flex-1 flex flex-col items-center justify-start gap-6'>

@@ -50,7 +50,7 @@ const DailyQuote = ({ quote }: { quote: IQuote }) => {
 					}
 				>
 					<Image
-						src={'/images/kristina-avatar.png'}
+						src={quote.image || '/images/kristina-avatar.png'}
 						alt={'Khrystyna'}
 						fill
 						sizes={'70px'}

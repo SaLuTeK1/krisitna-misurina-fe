@@ -134,7 +134,7 @@ export default function MyServiceCard({ service, level }: IProps) {
 				className={cn(
 					'relative overflow-hidden  transition-all duration-500 ease-in-out will-change-transform ',
 					LEVEL_STYLES[level].card,
-					'rounded-main',
+					'rounded-[10px] md:rounded-main',
 					'flex items-end'
 				)}
 			>
@@ -161,10 +161,13 @@ export default function MyServiceCard({ service, level }: IProps) {
 				{/* панель знизу */}
 				<div
 					ref={panelRef}
-					className={cn(' bottom-0 z-10', level !== 0 && 'hidden')}
+					className={cn(
+						' bottom-0 z-10 w-full',
+						level !== 0 && 'hidden'
+					)}
 				>
 					<div className='bg-white backdrop-blur p-5 md:p-6'>
-						<h3 className='font-second text-[20px] md:text-[22px] font-bold'>
+						<h3 className='font-second text-[18px] md:text-[22px] font-bold mb-6 md:mb-0'>
 							{getLocalizedText(service.title, locale)}
 						</h3>
 
@@ -210,7 +213,9 @@ export default function MyServiceCard({ service, level }: IProps) {
 						ref={badgeRef}
 						className='absolute right-3 top-3 z-20 rounded-[10px] px-3.5 py-1 text-[14px] font-bold leading-[27px] text-white shadow'
 					>
-						€{service.price}
+						{service.price.toLowerCase() === 'free'
+							? 'Free'
+							: `€${service.price}`}
 					</div>
 				)}
 			</div>

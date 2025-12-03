@@ -10,7 +10,9 @@ import {
 	Carousel,
 	type CarouselApi,
 	CarouselContent,
-	CarouselItem
+	CarouselItem,
+	CarouselNext,
+	CarouselPrevious
 } from '@/components/ui/carousel'
 
 import { cn, levelByDistance } from '@/lib/utils'
@@ -25,7 +27,7 @@ export const LEVEL_STYLES = [
 	},
 	{
 		// 1 — сусіди
-		card: 'aspect-[256/296] md:aspect-[407/400] h-[296px] md:h-[380px] scale-95 ',
+		card: 'aspect-[206/296] md:aspect-[407/400] h-[296px] md:h-[380px] scale-95 ',
 		item: 'z-20'
 	},
 	{
@@ -61,7 +63,9 @@ const MyServices = ({ services }: { services: IService[] }) => {
 
 	return (
 		<div
-			className={'relative mt-[50px] md:mt-[100px] h-screen select-none'}
+			className={
+				'relative mt-[50px] md:mt-[100px] md:h-screen select-none'
+			}
 			id={'services'}
 		>
 			<p
@@ -72,7 +76,7 @@ const MyServices = ({ services }: { services: IService[] }) => {
 				{t('text')}
 			</p>
 
-			<div className='relative z-10 w-wrap h-screen mx-auto flex items-center justify-center'>
+			<div className='relative z-10 w-wrap md:h-screen mx-auto flex items-center justify-center'>
 				<Carousel
 					opts={{
 						loop: true,
@@ -95,7 +99,7 @@ const MyServices = ({ services }: { services: IService[] }) => {
 									<CarouselItem
 										key={index}
 										className={cn(
-											'basis-[15%] pl-4 flex items-center justify-center transition-all duration-500',
+											'basis-[25%] md:basis-[15%] pl-4 flex items-center justify-center transition-all duration-500',
 											LEVEL_STYLES[level].item
 										)}
 										aria-hidden={hidden}
@@ -108,13 +112,29 @@ const MyServices = ({ services }: { services: IService[] }) => {
 								)
 							})}
 					</CarouselContent>
-				</Carousel>
 
-				<SlideIndicators
-					api={api}
-					current={current}
-					length={servicesMore.length}
-				/>
+					{/* Bottom controls: left arrow, indicators, right arrow */}
+					<div className='absolute left-0 right-0 bottom-6 flex justify-center z-40 pointer-events-none'>
+						<div className='relative pointer-events-auto flex items-center gap-6'>
+							{/* left arrow */}
+							<CarouselPrevious
+								variant='secondary'
+								className='pointer-events-auto static -translate-0'
+							/>
+							{/* indicators */}
+							<SlideIndicators
+								api={api}
+								current={current}
+								length={servicesMore.length}
+							/>
+							{/* right arrow */}
+							<CarouselNext
+								variant='secondary'
+								className='pointer-events-auto static -translate-0'
+							/>
+						</div>
+					</div>
+				</Carousel>
 			</div>
 
 			<Image
