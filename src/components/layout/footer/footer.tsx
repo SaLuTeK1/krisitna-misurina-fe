@@ -40,7 +40,7 @@ const Footer = () => {
 		>
 			<nav
 				className={
-					'py-[50px] w-wrap mx-auto flex md:items-center flex-col md:flex-row gap-6 md:gap-[95px]'
+					'pt-[50px] w-wrap mx-auto flex md:items-center flex-col md:flex-row gap-6 md:gap-[95px]'
 				}
 			>
 				<span
@@ -50,25 +50,8 @@ const Footer = () => {
 				>
 					KHRYSTYNA MISURAHINA
 				</span>
-				<div
-					className={
-						'flex md:items-center flex-col md:flex-row gap-6 md:gap-[50px]'
-					}
-				>
-					{navItems.map((item, i) => (
-						<Link
-							key={i}
-							href={item.href}
-							className={
-								'text-black text-[16px] md:text-[18px] md:font-medium hover:underline underline-offset-4'
-							}
-						>
-							{item.label}
-						</Link>
-					))}
-				</div>
 			</nav>
-			<aside className={'border-t border-primary-grey'}>
+			<aside className={''}>
 				<div
 					className={
 						'gap-6 md:gap-[50px] py-[50px] px-4 md:px-0 md:py-7 md:w-wrap md:mx-auto flex flex-col md:flex-row md:items-center justify-between'
@@ -76,7 +59,7 @@ const Footer = () => {
 				>
 					<span
 						className={
-							'text-primary-grey font-second text-[16px] md:text-[18px] font-medium'
+							'text-primary-grey font-second text-[16px] md:text-[18px] font-medium order-1 md:order-none'
 						}
 					>
 						© 2025 All rights Reserved

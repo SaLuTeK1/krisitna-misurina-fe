@@ -1,13 +1,17 @@
 'use client'
 
+import { ArrowRight } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import React from 'react'
+import React, { useState } from 'react'
 
 import AchievementCard from '@/components/screens/Home/achievements/achievement-card'
 import ComponentArticle from '@/components/shared/component-article'
+import { Button } from '@/components/ui/button'
 
 const Achievements = () => {
 	const t = useTranslations('Achievements')
+
+	const [expanded, setExpanded] = useState(false)
 
 	const items = [
 		{
@@ -109,10 +113,27 @@ const Achievements = () => {
 			id={'achievements'}
 		>
 			<ComponentArticle title={t('title')} />
-			<div
-				className='grid grid-cols-1 md:grid-cols-3 md:grid-rows-4 gap-5 md:max-w-[1348px] md:mx-auto md:max-h-[806px] md:min-h-[694px] md:h-[calc(100vh-150px)]
-      '
-			>
+			{/* Mobile: show only 2 items (or all when expanded) */}
+			<div className='flex flex-col gap-5 md:hidden'>
+				{(expanded ? items : items.slice(0, 2)).map(it => (
+					<div key={it.id}>
+						<AchievementCard {...it} />
+					</div>
+				))}
+
+				<Button
+					onClick={() => setExpanded(s => !s)}
+					className='w-full flex items-center gap-3 mt-4 px-5 py-3 text-[14px]'
+				>
+					{expanded
+						? t('seeLess') || 'See Less Achievements'
+						: t('seeMore') || 'See More Achievements'}
+					<ArrowRight size={32} />
+				</Button>
+			</div>
+
+			{/* Desktop: grid layout (hidden on mobile) */}
+			<div className='hidden md:grid grid-cols-1 md:grid-cols-3 md:grid-rows-4 gap-5 md:max-w-[1348px] md:mx-auto md:max-h-[806px] md:min-h-[694px] md:h-[calc(100vh-150px)]'>
 				{/* 1 */}
 				<div className='md:col-start-1 md:col-end-3 md:row-start-1 md:row-end-2'>
 					<AchievementCard {...items[0]} />

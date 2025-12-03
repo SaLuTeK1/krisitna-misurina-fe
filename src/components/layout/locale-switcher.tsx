@@ -42,7 +42,7 @@ export default function LocaleSwitcher() {
 	const isBlack = pathname.includes('blogs')
 
 	return (
-		<div className='flex items-center gap-6'>
+		<div className='flex items-center gap-6 justify-between md:justify-start w-full md:w-auto'>
 			{locales.map(code => (
 				<button
 					key={code}
@@ -50,11 +50,11 @@ export default function LocaleSwitcher() {
 					onClick={() => handleSwitch(code)}
 					disabled={isPending || code === locale}
 					className={cn(
-						'text-[18px] cursor-pointer font-second font-medium uppercase transition-colors',
+						'text-[18px] cursor-pointer font-second font-medium px-8 py-2 rounded-[10px] md:p-0 uppercase transition-colors',
 						code === locale
 							? isBlack
 								? 'text-black'
-								: 'text-white'
+								: 'text-primary-green bg-white md:bg-white/0 md:text-white'
 							: 'text-[#c3c3c3]'
 					)}
 				>

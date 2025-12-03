@@ -7,6 +7,7 @@ import {
 	CarouselItem
 } from '@/components/ui/carousel'
 
+import { cn } from '@/lib/utils'
 import { IBlog } from '@/shared/interfaces/blog.interface'
 
 interface IProps {
@@ -16,7 +17,9 @@ interface IProps {
 const BlogCarousel = ({ blogs }: IProps) => {
 	return (
 		<Carousel opts={{ loop: true }} className='w-full '>
-			<CarouselContent className='-ml-1'>
+			<CarouselContent
+				className={cn('-ml-1', blogs.length < 3 && 'pl-4')}
+			>
 				{blogs.map((blog, index) => (
 					<CarouselItem
 						key={index}

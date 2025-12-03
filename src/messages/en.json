@@ -12,6 +12,8 @@
   },
   "Achievements": {
     "title": "Achievements",
+    "seeLess": "See Less",
+    "seeMore": "See More",
     "hb1": {
       "title1": "Featured by Harper’s Bazaar",
       "title2": "Olive green takes centre stage — Khrytsyna Misurahina translates the trend into modern elegance…",
@@ -64,7 +66,9 @@
   "Buttons": {
     "consultation": "Get a consultation",
     "learnMore": "Learn more",
-    "telegram": "Go to Telegram"
+    "telegram": "Go to Telegram",
+    "prev": "Prev",
+    "next": "Next"
   },
   "Processes": {
     "title": "My process",

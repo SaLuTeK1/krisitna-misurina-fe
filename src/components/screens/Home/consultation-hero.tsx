@@ -153,10 +153,10 @@ const ConsultationHero = () => {
 								{t('subtitle')}
 							</p>
 						</div>
-						<div className='flex flex-col md:flex-row gap-3'>
+						<div className='flex flex-col md:flex-row gap-5 w-full	'>
 							<Button
 								asChild
-								className='flex-1 px-0 md:min-w-[228px]'
+								className='flex-1 px-0 min-w-full md:min-w-[228px]'
 							>
 								<Link href='#consultation'>
 									{btn('consultation')}
@@ -166,7 +166,7 @@ const ConsultationHero = () => {
 							<Button
 								asChild
 								variant='outline'
-								className='flex-1 px-0 md:min-w-[228px]'
+								className='flex-1 px-0 min-w-full md:min-w-[228px]'
 							>
 								<a
 									href='https://t.me/khristuna'

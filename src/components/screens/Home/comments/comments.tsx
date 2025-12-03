@@ -1,7 +1,11 @@
-import React from 'react'
+'use client'
+
+import { useTranslations } from 'next-intl'
+import React, { useEffect, useRef, useState } from 'react'
 
 import CommentCard from '@/components/screens/Home/comments/comment-card'
 import ComponentArticle from '@/components/shared/component-article'
+import { Button } from '@/components/ui/button'
 
 const commentsData = [
 	{
@@ -60,19 +64,128 @@ const Comments = () => {
 		<div className='mt-[50px] md:mt-[100px]' id={'comments'}>
 			<ComponentArticle title='Comments' />
 
-			{/* masonry-like дві колонки */}
-			<div className='columns-1 md:columns-2 gap-[25px] w-wrap mx-auto'>
-				{commentsData.map(({ id, name, role, comment }) => (
-					<CommentCard
-						comment={comment}
-						name={name}
-						role={role}
-						key={id}
-					/>
-				))}
-			</div>
+			{/* Mobile horizontal scroller (2 per view) */}
+			<MobileComments comments={commentsData} />
+
+			{/* Desktop horizontal scroller (simple overflow-x) */}
+			<DesktopComments comments={commentsData} />
 		</div>
 	)
 }
 
 export default Comments
+
+function MobileComments({ comments }: { comments: typeof commentsData }) {
+	const btn = useTranslations('Buttons')
+	const containerRef = useRef<HTMLDivElement | null>(null)
+	const [canPrev, setCanPrev] = useState(false)
+	const [canNext, setCanNext] = useState(true)
+
+	// chunk comments into columns of 2
+	const columns = [] as (typeof commentsData)[]
+	for (let i = 0; i < comments.length; i += 2) {
+		columns.push(comments.slice(i, i + 2))
+	}
+
+	useEffect(() => {
+		const el = containerRef.current
+		if (!el) return
+
+		const update = () => {
+			setCanPrev(el.scrollLeft > 0)
+			setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 1)
+		}
+
+		update()
+		el.addEventListener('scroll', update, { passive: true })
+		const ro = new ResizeObserver(update)
+		ro.observe(el)
+
+		return () => {
+			el.removeEventListener('scroll', update)
+			ro.disconnect()
+		}
+	}, [comments])
+
+	const scrollNext = () => {
+		const el = containerRef.current
+		if (!el) return
+		el.scrollBy({ left: el.clientWidth, behavior: 'smooth' })
+	}
+
+	const scrollPrev = () => {
+		const el = containerRef.current
+		if (!el) return
+		el.scrollBy({ left: -el.clientWidth, behavior: 'smooth' })
+	}
+
+	return (
+		<div className='md:hidden w-wrap mx-auto mt-6'>
+			<div className='overflow-hidden '>
+				{/* horizontal scroller: each child is a column with 2 stacked comments */}
+				<div
+					ref={containerRef}
+					className='flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar '
+				>
+					{columns.map((col, idx) => (
+						<div
+							key={idx}
+							className='flex-shrink-0 w-full snap-start'
+						>
+							<div className='flex flex-col gap-5'>
+								{col.map(c => (
+									<div key={c.id}>
+										<CommentCard
+											comment={c.comment}
+											name={c.name}
+											role={c.role}
+										/>
+									</div>
+								))}
+							</div>
+						</div>
+					))}
+				</div>
+			</div>
+
+			<div className='flex items-center justify-center gap-4 mt-4'>
+				<Button
+					size='default'
+					variant='outline'
+					onClick={scrollPrev}
+					disabled={!canPrev}
+					className={'px-[60px]'}
+				>
+					{btn('prev')}
+				</Button>
+				<Button
+					size='default'
+					variant='default'
+					onClick={scrollNext}
+					disabled={!canNext}
+					className={'px-[60px]'}
+				>
+					{btn('next')}
+				</Button>
+			</div>
+		</div>
+	)
+}
+
+function DesktopComments({ comments }: { comments: typeof commentsData }) {
+	return (
+		<div className='hidden md:block w-wrap mx-auto mt-6'>
+			<div className='flex gap-6 overflow-x-auto -mx-4 px-4 no-scrollbar'>
+				{comments.map(c => (
+					<div key={c.id} className='flex-shrink-0 w-[360px]'>
+						<CommentCard
+							comment={c.comment}
+							name={c.name}
+							role={c.role}
+						/>
+					</div>
+				))}
+			</div>
+		</div>
+	)
+}

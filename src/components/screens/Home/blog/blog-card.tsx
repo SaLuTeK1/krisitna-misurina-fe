@@ -16,8 +16,12 @@ const BlogCard = ({ blog }: IProps) => {
 	const locale = useLocale() as Locale
 
 	return (
-		<div className='flex h-full flex-col gap-[22px] md:gap-8'>
-			<div className='relative aspect-[263/464] md:aspect-[436/428] w-full rounded-main overflow-hidden  shadow-base'>
+		<Link
+			href={`/blogs/${id}`}
+			target={`_blank`}
+			className='flex h-full flex-col gap-[22px] md:gap-8'
+		>
+			<div className='relative aspect-[263/300] md:aspect-[436/428] w-full rounded-main overflow-hidden  shadow-base'>
 				<Image
 					src={imageUrl}
 					alt={title.en}
@@ -36,15 +40,11 @@ const BlogCard = ({ blog }: IProps) => {
 					{getLocalizedText(snippet, locale)}
 				</p>
 
-				<Link
-					href={`/blogs/${id}`}
-					target={`_blank`}
-					className='mt-auto underline-offset-2 hover:underline text-[13px] md:text-[18px] md:font-medium font-second text-primary-grey'
-				>
+				<span className='mt-auto underline-offset-2 hover:underline text-[13px] md:text-[18px] md:font-medium font-second text-primary-grey'>
 					Learn More...
-				</Link>
+				</span>
 			</article>
-		</div>
+		</Link>
 	)
 }
 

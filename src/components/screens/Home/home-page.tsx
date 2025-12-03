@@ -21,8 +21,8 @@ export default async function HomePage() {
 		<div className='min-h-screen'>
 			<Introduction />
 			<Achievements />
-			{services && <MyServices services={services ?? []} />}
-			<MyProcess />
+			{services && <MyServices services={services} />}
+			{services && <MyProcess services={services} />}
 			<ConsultationHero />
 			<Comments />
 			{quote && <DailyQuote quote={quote} />}

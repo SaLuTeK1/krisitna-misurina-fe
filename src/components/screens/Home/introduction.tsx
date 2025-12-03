@@ -1,6 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
+import Image from 'next/image'
 import React from 'react'
 
 const Introduction = () => {
@@ -11,7 +12,7 @@ const Introduction = () => {
 	return (
 		<div className={'relative h-screen '} id='introduction'>
 			<video
-				className='absolute inset-0 h-full w-full object-cover z-[-1]'
+				className='absolute hidden md:block inset-0 h-full w-full object-cover z-[-1]'
 				autoPlay
 				muted
 				loop
@@ -23,6 +24,13 @@ const Introduction = () => {
 				<source src='/videos/home.webm' type='video/webm' />
 				<source src='/videos/home.mp4' type='video/mp4' />
 			</video>
+			<Image
+				src={'/images/intro-image.webp'}
+				alt={'home'}
+				fill
+				className='object-cover md:hidden z-[-1]'
+				priority
+			/>
 			<div
 				className={
 					'px-4 md:px-0 md:w-wrap h-full md:mx-auto flex flex-col items-end justify-end pb-[66px] gap-[144px]'
