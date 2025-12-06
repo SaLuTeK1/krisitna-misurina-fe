@@ -65,7 +65,7 @@ const Comments = () => {
 
 	return (
 		<div className='mt-[50px] md:mt-[75px]' id={'comments'}>
-			<ComponentArticle title='Comments' />
+			<ComponentArticle title={t('title')} />
 
 			{/* Mobile horizontal scroller (2 per view: each slide contains 2 stacked comments) */}
 			<MobileComments comments={commentsData} />
