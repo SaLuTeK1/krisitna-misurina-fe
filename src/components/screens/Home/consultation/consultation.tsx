@@ -10,7 +10,7 @@ const Consultation = () => {
 	return (
 		<div
 			className={
-				'mt-[50px] md:mt-[100px] px-4 md:w-wrap md:px-0 md:mx-auto'
+				'mt-[50px] md:mt-[75px] px-4 md:w-wrap md:px-0 md:mx-auto'
 			}
 			id={'consultation'}
 		>

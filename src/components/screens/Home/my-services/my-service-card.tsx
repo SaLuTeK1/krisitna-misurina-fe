@@ -167,12 +167,12 @@ export default function MyServiceCard({ service, level }: IProps) {
 					)}
 				>
 					<div className='bg-white backdrop-blur p-5 md:p-6'>
-						<h3 className='font-second text-[18px] md:text-[22px] font-bold mb-6 md:mb-0'>
+						<h3 className='font-second text-[18px] text-center md:text-[22px] font-bold mb-6 md:mb-0'>
 							{getLocalizedText(service.title, locale)}
 						</h3>
 
 						{service.smallDescription && (
-							<p className='hidden md:block font-second my-5 text-[14px] md:text-[18px] font-medium text-zinc-700'>
+							<p className='hidden md:block text-center font-second my-5 text-[14px] md:text-[18px] font-medium text-zinc-700'>
 								{getLocalizedText(
 									service.smallDescription,
 									locale

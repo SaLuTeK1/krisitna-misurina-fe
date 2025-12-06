@@ -2,6 +2,7 @@
 
 import gsap from 'gsap'
 import { Menu, X } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import React, { useEffect, useRef, useState } from 'react'
@@ -15,6 +16,7 @@ export const introStyles =
 export default function Header() {
 	const pathname = usePathname()
 	const [isBurgerOpen, setIsBurgerOpen] = useState<boolean>(false)
+	const t = useTranslations('Footer')
 	const isBlack = pathname.includes('blogs')
 
 	// header ref and scroll trackers
@@ -30,7 +32,7 @@ export default function Header() {
 		return () => {
 			document.documentElement.style.overflow = ''
 		}
-	}, [open, isBurgerOpen])
+	}, [isBurgerOpen])
 
 	// Ініціалізація активного пункту та реакція на hashchange
 	useEffect(() => {
@@ -211,22 +213,29 @@ export default function Header() {
 				</div>
 			</header>
 			{isBurgerOpen && (
+				// 👇 Зовнішній бекдроп на весь екран (прозорий)
 				<div
-					className={cn(
-						'fixed inset-0 h-max z-[999] overflow-auto',
-						'transition-opacity duration-300 mx-4 rounded-main mt-[90px]',
-						introStyles
-					)}
+					className='fixed inset-0 z-[999]'
+					onClick={() => setIsBurgerOpen(false)} // клік по бекдропу = закрити
 				>
-					<div className='min-h-[50vh] p-5 flex flex-col z-50'>
+					{/* 👇 Внутрішній затемнений блок меню */}
+					<div
+						className={cn(
+							'mx-4 rounded-main mt-[90px] overflow-auto',
+							'transition-opacity duration-300',
+							'min-h-[50vh] p-5 flex flex-col z-50',
+							introStyles // твій градієнт + blur
+						)}
+						onClick={e => e.stopPropagation()} // не пускаємо клік наверх
+					>
 						<nav className='flex-1 flex flex-col items-center justify-start gap-6'>
 							{[
-								['#introduction', 'Home'],
-								['#achievements', 'Achievements'],
-								['#services', 'Services'],
-								['#blog', 'Blog'],
-								['#process', 'Process'],
-								['#consultation', 'Get Consultation']
+								['#introduction', `${t('Home')}`],
+								['#achievements', `${t('Achievements')}`],
+								['#services', `${t('Services')}`],
+								['#blog', `${t('Blog')}`],
+								['#process', `${t('Process')}`],
+								['#consultation', `${t('Consultation')}`]
 							].map(([href, label]) => (
 								<Link
 									key={href}

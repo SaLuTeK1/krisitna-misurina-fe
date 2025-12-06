@@ -109,7 +109,7 @@ const Achievements = () => {
 
 	return (
 		<div
-			className={'mt-[50px] md:mt-[100px] px-4 md:px-0'}
+			className={'mt-[50px] md:mt-[75px] px-4 md:px-0'}
 			id={'achievements'}
 		>
 			<ComponentArticle title={t('title')} />

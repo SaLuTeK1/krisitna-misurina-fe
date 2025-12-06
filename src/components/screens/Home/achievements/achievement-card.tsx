@@ -49,21 +49,38 @@ const AchievementCard = ({
 							src={image}
 							alt='image'
 							fill
-							className='object-cover'
+							className='object-cover '
 							sizes='100vw'
 							priority
 						/>
+						{/*<Image*/}
+						{/*	src={popInfo?.image}*/}
+						{/*	alt='image'*/}
+						{/*	fill*/}
+						{/*	className='object-cover block md:hidden'*/}
+						{/*	sizes='100vw'*/}
+						{/*	priority*/}
+						{/*/>*/}
 					</div>
 				)}
 
 				{variant === 'left' && (
-					<div className='relative aspect-[393/150] md:shrink-0 md:aspect-[95/139] rounded-main overflow-hidden'>
+					<div className='relative aspect-[393/150] md:shrink-0 md:aspect-[95/139] rounded-main overflow-hidden '>
 						<Image
 							src={image}
 							alt='image'
 							fill
-							className='object-cover'
+							className='object-cover hidden md:block'
 							sizes='100vw'
+						/>
+						<Image
+							src={popInfo?.image}
+							alt='image'
+							fill
+							className='object-cover block md:hidden rounded-main image-border'
+							style={{ objectPosition: 'center 15%' }}
+							sizes='100vw'
+							priority
 						/>
 					</div>
 				)}

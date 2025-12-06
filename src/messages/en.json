@@ -81,15 +81,29 @@
   },
   "Consultation": {
     "title": "Consultation",
+    "title2": "You have successfully sent your",
+    "title3": "Consultation Request",
+    "btn": "Continue to Home Page",
     "subtitle": "During the call, we’ll discuss your lifestyle, goals, and wardrobe — everything that helps shape your style direction.",
     "button": "Create your Own Style",
     "req": "Consultation request sent successfully."
   },
   "Footer": {
     "Achievements": "Achievements",
+    "Home": "Home",
     "Services":"Services",
     "Comments": "Comments",
     "Process":"Process",
-    "Blog": "Blog"
+    "Blog": "Blog",
+    "Consultation":"Consultation"
+  },
+  "Comments": {
+    "comment1": "Thank you so much! You built my fall-winter wardrobe and helped me understand what suits me best. I love the looks we created and how easy it is to work with you ❤\uFE0F",
+    "comment2": "Thank you for your work, especially for your delicacy, professionalism, and good taste — not only in style matters but overall! I felt very comfortable working with you and plan to continue ❤\uFE0F❤\uFE0F❤\uFE0F\n",
+    "comment3": "Kristi, promise you’ll still take me as a client when you become famous \uD83D\uDE05 I’m truly delighted with my work outfits—they feel stylish and confident, and I keep getting so many wonderful compliments!",
+    "comment4": "The outfits you created are stunning \uD83D\uDE0D I love that we sorted my wardrobe and built a capsule. The Mush app makes everything so convenient — my whole wardrobe is visible, and shopping finally feels simple. You’re awesome \uD83E\uDEF6\uD83C\uDFFC",
+    "comment5": "Kristi, thank you so much! I used to get by with just five black pieces I wore daily, but your selection changed everything. I finally have colour again, even if I still resist a bit \uD83D\uDE05❤\uFE0F",
+    "comment6": "Thank you for the consultation \uD83D\uDC9B You created a stylish, practical wardrobe within my budget, added thoughtful accents, and showed how to use what I already own. I truly loved your tips on body shape, hair, and makeup \uD83D\uDE4C",
+    "comment7": "Thank you so much. Creating a capsule wardrobe was the best decision. You understood exactly what I needed, and now I’m excited to wear everything \uD83E\uDD70 Thank you for showing me not to fear larger sizes ❤\uFE0F"
   }
 }

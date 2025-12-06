@@ -15,7 +15,7 @@ const DailyQuote = ({ quote }: { quote: IQuote }) => {
 	return (
 		<div
 			className={
-				'relative py-5 md:py-8 flex flex-col mt-[50px] md:mt-[100px] px-4 md:px-[19.03%]'
+				'relative py-5 md:py-8 flex flex-col mt-[50px] md:mt-[75px] px-4 md:px-[19.03%]'
 			}
 		>
 			<div
