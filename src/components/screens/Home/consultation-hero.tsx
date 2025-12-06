@@ -125,7 +125,7 @@ const ConsultationHero = () => {
 	return (
 		<section
 			ref={containerRef}
-			className='relative mt-14 px-4 md:mt-24 md:px-0 md:h-[557px] md:mx-auto md:w-wrap'
+			className='relative mt-14 px-4 md:mt-[75px] md:px-0 md:h-[557px] md:mx-auto md:w-wrap'
 		>
 			<div className='relative h-full pb-10 md:pb-0 overflow-hidden rounded-[32px] border border-white/20 bg-gradient-to-r from-[#5f704d] via-[#6b8156] to-[#5c7049]'>
 				<Image

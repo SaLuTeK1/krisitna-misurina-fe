@@ -64,7 +64,7 @@ const MyServices = ({ services }: { services: IService[] }) => {
 	return (
 		<div
 			className={
-				'relative mt-[50px] md:mt-[100px] md:h-screen select-none'
+				'relative mt-[50px] md:mt-[75px] md:h-screen select-none'
 			}
 			id={'services'}
 		>
@@ -83,7 +83,7 @@ const MyServices = ({ services }: { services: IService[] }) => {
 						align: 'center'
 					}}
 					setApi={setApi}
-					className='w-full  md:mt-[60px]'
+					className='w-full h-full flex items-center'
 				>
 					<CarouselContent className={'h-[593px]'}>
 						{servicesMore &&

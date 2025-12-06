@@ -7,7 +7,7 @@ import { IBlog } from '@/shared/interfaces/blog.interface'
 
 const Blog = ({ blogs }: { blogs: IBlog[] }) => {
 	return (
-		<div className={'mt-[50px] md:mt-[100px]'} id={'blog'}>
+		<div className={'mt-[50px] md:mt-[75px]'} id={'blog'}>
 			<ComponentArticle title='Blog' />
 			<div className={'md:w-wrap md:mx-auto'}>
 				<BlogCarousel blogs={blogs} />
