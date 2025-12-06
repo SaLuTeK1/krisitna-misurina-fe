@@ -12,8 +12,7 @@ const nextConfig: NextConfig = {
 			},
 			{
 				protocol: 'https',
-				hostname: 'api.misurahina.com',
-				pathname: '/uploads/**'
+				hostname: 'api.misurahina.com'
 			},
 			{
 				protocol: 'https',

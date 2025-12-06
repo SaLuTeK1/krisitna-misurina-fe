@@ -59,7 +59,7 @@ const MyServices = ({ services }: { services: IService[] }) => {
 		})
 	}, [api])
 
-	const servicesMore = [...services, ...services]
+	const servicesMore = [...services, ...services, ...services, ...services]
 
 	return (
 		<div

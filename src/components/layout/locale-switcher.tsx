@@ -24,7 +24,9 @@ export default function LocaleSwitcher() {
 	const handleSwitch = (targetLocale: Locale) => {
 		if (targetLocale === locale) return
 
-		document.cookie = `locale=${targetLocale};path=/;max-age=${MAX_AGE}`
+		document.cookie = `locale=;path=/;max-age=0`
+
+		document.cookie = `NEXT_LOCALE=${targetLocale};path=/;max-age=${MAX_AGE}`
 
 		const normalizedPath = pathname || '/'
 		const pathWithoutLocale =

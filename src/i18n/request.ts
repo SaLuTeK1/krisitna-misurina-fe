@@ -7,12 +7,12 @@ const isSupported = (l?: string): l is (typeof SUPPORTED)[number] =>
 
 export default getRequestConfig(async ({ locale }) => {
 	const jar = await cookies()
-	const cookieLocale = jar.get('locale')?.value
+	const cookieLocale = jar.get('NEXT_LOCALE')?.value
 
 	const finalLocale =
 		(isSupported(cookieLocale) && cookieLocale) ||
 		(isSupported(locale) && locale) ||
-		'uk'
+		'en'
 
 	const messages = (await import(`../messages/${finalLocale}.json`)).default
 

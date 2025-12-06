@@ -22,8 +22,9 @@ const AsideInfo = () => {
 				<Image
 					src={'/images/aside-process.png'}
 					alt={'Woman photo'}
-					className={'rounded-main'}
+					className={'object-cover'}
 					fill
+					objectFit={'cover'}
 					sizes={'100vw'}
 				/>
 			</div>
