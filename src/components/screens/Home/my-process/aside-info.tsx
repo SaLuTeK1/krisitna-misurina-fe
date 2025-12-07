@@ -24,7 +24,6 @@ const AsideInfo = () => {
 					alt={'Woman photo'}
 					className={'object-cover'}
 					fill
-					objectFit={'cover'}
 					sizes={'100vw'}
 				/>
 			</div>
