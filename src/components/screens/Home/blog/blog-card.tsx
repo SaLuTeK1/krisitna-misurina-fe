@@ -26,7 +26,7 @@ const BlogCard = ({ blog }: IProps) => {
 					src={imageUrl}
 					alt={title.en}
 					fill
-					objectFit={'cover'}
+					style={{ objectFit: 'cover' }}
 					className='image-border rounded-main'
 				/>
 			</div>

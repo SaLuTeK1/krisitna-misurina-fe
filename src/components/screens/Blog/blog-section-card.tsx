@@ -40,7 +40,7 @@ const BlogSectionCard = ({ section, isLast }: Props) => {
 							<Image
 								src={imageUrl}
 								alt={`Section Image ${index + 1}`}
-								objectFit={'cover'}
+								style={{ objectFit: 'cover' }}
 								fill
 							/>
 						</div>
