@@ -65,13 +65,13 @@ const Introduction = () => {
 
 			{/* Мобільне зображення */}
 			<Image
-				src='/images/intro-image.webp'
+				src='/images/home-phone-poster.png'
 				alt='home'
 				fill
 				className='object-cover md:hidden z-[-1]'
 				priority
-				// placeholder="blur"
-				// blurDataURL="/images/intro-image-blur.webp"
+				placeholder='blur'
+				blurDataURL='/images/phone-blur.jpg'
 			/>
 
 			<div className='px-4 md:px-0 md:w-wrap h-full md:mx-auto flex flex-col items-end justify-end pb-[66px] gap-[144px]'>

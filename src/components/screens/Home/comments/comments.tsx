@@ -116,7 +116,7 @@ function MobileComments({ comments }: { comments: Comment[] }) {
 	return (
 		<div className='md:hidden w-wrap mx-auto mt-6'>
 			<div className='overflow-hidden'>
-				<div ref={emblaRef} className='overflow-hidden px-3'>
+				<div ref={emblaRef} className='overflow-hidden px-3 pb-5'>
 					<div className='flex gap-5'>
 						{slides.map((col: Comment[], idx: number) => (
 							<div key={idx} className='flex-shrink-0 w-full'>
