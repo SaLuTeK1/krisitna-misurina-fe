@@ -1,33 +1,118 @@
-import Achievements from '@/components/screens/Home/achievements/achievements'
-import Blog from '@/components/screens/Home/blog/blog'
-import Comments from '@/components/screens/Home/comments/comments'
-import ConsultationHero from '@/components/screens/Home/consultation-hero'
-import Consultation from '@/components/screens/Home/consultation/consultation'
-import DailyQuote from '@/components/screens/Home/daily-quote/daily-quote'
+'use client'
+
+import dynamic from 'next/dynamic'
+
 import Introduction from '@/components/screens/Home/introduction'
-import MyProcess from '@/components/screens/Home/my-process/my-process'
-import MyServices from '@/components/screens/Home/my-services/my-services'
+import LazyMount from '@/components/shared/lazy-mount'
 
-import { fetchBlogs } from '@/api/blogs'
-import { fetchDailyQuote } from '@/api/quote'
-import { fetchServices } from '@/api/services'
+import { IBlog } from '@/shared/interfaces/blog.interface'
+import { IQuote } from '@/shared/interfaces/quote.interface'
+import { IService } from '@/shared/interfaces/service.interface'
 
-export default async function HomePage() {
-	const blogs = await fetchBlogs()
-	const services = await fetchServices()
-	const quote = await fetchDailyQuote()
+// Динамічимо важкі секції
+const Achievements = dynamic(
+	() => import('@/components/screens/Home/achievements/achievements'),
+	{
+		loading: () => <div className='h-[60vh]' />
+	}
+)
 
+const MyServices = dynamic(
+	() => import('@/components/screens/Home/my-services/my-services'),
+	{
+		loading: () => <div className='h-[70vh]' />
+	}
+)
+
+const MyProcess = dynamic(
+	() => import('@/components/screens/Home/my-process/my-process'),
+	{
+		loading: () => <div className='h-[70vh]' />
+	}
+)
+
+const ConsultationHero = dynamic(
+	() => import('@/components/screens/Home/consultation-hero'),
+	{
+		loading: () => <div className='h-[40vh]' />
+	}
+)
+
+const Comments = dynamic(
+	() => import('@/components/screens/Home/comments/comments'),
+	{
+		loading: () => <div className='h-[60vh]' />
+	}
+)
+
+const DailyQuote = dynamic(
+	() => import('@/components/screens/Home/daily-quote/daily-quote'),
+	{
+		loading: () => <div className='h-[30vh]' />
+	}
+)
+
+const Blog = dynamic(() => import('@/components/screens/Home/blog/blog'), {
+	loading: () => <div className='h-[70vh]' />
+})
+
+const Consultation = dynamic(
+	() => import('@/components/screens/Home/consultation/consultation'),
+	{
+		loading: () => <div className='h-[50vh]' />
+	}
+)
+
+interface IProps {
+	blogs: IBlog[]
+	services: IService[]
+	quote: IQuote
+}
+
+export default function HomeClient({ blogs, services, quote }: IProps) {
 	return (
 		<div className='min-h-screen'>
 			<Introduction />
-			<Achievements />
-			{services && <MyServices services={services} />}
-			{services && <MyProcess services={services} />}
-			<ConsultationHero />
-			<Comments />
-			{quote && <DailyQuote quote={quote} />}
-			{blogs && blogs.length > 0 && <Blog blogs={blogs} />}
-			<Consultation />
+
+			<LazyMount fallback={<div className='h-[60vh]' />}>
+				<Achievements />
+			</LazyMount>
+
+			{!!services && (
+				<LazyMount fallback={<div className='h-[70vh]' />}>
+					<MyServices services={services} />
+				</LazyMount>
+			)}
+
+			{!!services && (
+				<LazyMount fallback={<div className='h-[70vh]' />}>
+					<MyProcess services={services} />
+				</LazyMount>
+			)}
+
+			<LazyMount fallback={<div className='h-[40vh]' />}>
+				<ConsultationHero />
+			</LazyMount>
+
+			<LazyMount fallback={<div className='h-[60vh]' />}>
+				<Comments />
+			</LazyMount>
+
+			{!!quote && (
+				<LazyMount fallback={<div className='h-[30vh]' />}>
+					<DailyQuote quote={quote} />
+				</LazyMount>
+			)}
+
+			{!!blogs?.length && (
+				<LazyMount fallback={<div className='h-[70vh]' />}>
+					<Blog blogs={blogs} />
+				</LazyMount>
+			)}
+
+			<LazyMount fallback={<div className='h-[50vh]' />}>
+				<Consultation />
+			</LazyMount>
 		</div>
 	)
 }

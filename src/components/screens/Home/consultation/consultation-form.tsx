@@ -91,7 +91,7 @@ const ConsultationForm = ({ serviceId }: { serviceId?: string }) => {
 				<div>
 					<FloatingLabelInput
 						label='Full Name*'
-						id='name'
+						id={'name' + serviceId}
 						className={inputBase}
 						{...register('fullName')}
 						error={errors.fullName?.message}
@@ -102,7 +102,7 @@ const ConsultationForm = ({ serviceId }: { serviceId?: string }) => {
 					<div>
 						<FloatingLabelInput
 							label='Email*'
-							id='email'
+							id={'email' + serviceId}
 							type='email'
 							className={inputBase}
 							{...register('email')}
@@ -113,7 +113,7 @@ const ConsultationForm = ({ serviceId }: { serviceId?: string }) => {
 					<div>
 						<FloatingLabelInput
 							label='Telegram/WhatsApp Info*'
-							id='contact'
+							id={'contact' + serviceId}
 							className={inputBase}
 							{...register('contactInfo')}
 							error={errors.contactInfo?.message}
@@ -124,7 +124,7 @@ const ConsultationForm = ({ serviceId }: { serviceId?: string }) => {
 				<div>
 					<FloatingLabelTextarea
 						label='Message'
-						id='message'
+						id={'message' + serviceId}
 						rows={4}
 						className={cn(
 							'w-full bg-transparent text-base md:text-sm',

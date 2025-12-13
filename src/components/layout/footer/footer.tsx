@@ -19,7 +19,7 @@ const Footer = () => {
 			>
 				<span
 					className={
-						'text-[18px] md:text-[22px] font-bold md:font-semibold font-font3 uppercase md:italic tracking-widest text-black'
+						'text-[16px] md:text-[22px] font-bold md:font-semibold font-font3 uppercase md:italic tracking-widest text-black'
 					}
 				>
 					KHRYSTYNA MISURAHINA
@@ -33,7 +33,7 @@ const Footer = () => {
 				>
 					<span
 						className={
-							'text-primary-grey font-second text-[14px] md:text-[18px] font-medium order-1 md:order-none'
+							'text-primary-grey font-second text-[12px] md:text-[18px] font-medium order-1 md:order-none'
 						}
 					>
 						© 2025 All rights Reserved
