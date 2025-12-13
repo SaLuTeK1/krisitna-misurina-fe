@@ -76,7 +76,7 @@ const MyServices = ({ services }: { services: IService[] }) => {
 				{t('text')}
 			</p>
 
-			<div className='relative z-10 w-wrap md:min-h-[820px] md:h-screen mx-auto flex items-center justify-center pt-[75px]'>
+			<div className='relative z-10 w-wrap md:min-h-[820px] md:h-screen mx-auto flex items-center justify-center pt-6 md:pt-[75px]'>
 				<Carousel
 					opts={{
 						loop: true,

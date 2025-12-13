@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/dialog'
 
 import type { Locale } from '@/i18n'
-import { getLocalizedArray, getLocalizedText } from '@/lib/utils'
+import { getLocalizedText } from '@/lib/utils'
 import { IService } from '@/shared/interfaces/service.interface'
 
 interface IProps extends PropsWithChildren {
@@ -112,18 +112,12 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 							<span className='block py-4 md:py-[25px] font-second text-[22px] md:text-[35px] leading-[130%]'>
 								{t('includes')}
 							</span>
-							<ul className='pl-4 md:pl-2'>
-								{getLocalizedArray(includes, locale).map(
-									include => (
-										<li
-											key={include}
-											className='font-second font-medium text-[16px] md:text-[18px] text-[#555] leading-[150%] list-disc ml-4 md:ml-5 break-words'
-										>
-											{include}
-										</li>
-									)
-								)}
-							</ul>
+							<div
+								className='font-second font-medium text-[16px] md:text-[18px] text-[#555] leading-[150%] break-words'
+								dangerouslySetInnerHTML={{
+									__html: getLocalizedText(includes, locale)
+								}}
+							/>
 						</div>
 					</div>
 				</div>

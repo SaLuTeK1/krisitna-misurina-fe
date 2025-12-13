@@ -201,7 +201,7 @@ export default function MyServiceCard({ service, level }: IProps) {
 					className='absolute inset-0 ml-[1px] flex items-center justify-center'
 				>
 					<div className='w-full py-3.5 md:py-[26px] bg-black/20 backdrop-blur-[23px] text-white'>
-						<h3 className='md:text-[22px] text-[13px] text-center md:italic md:font-bold font-second'>
+						<h3 className='md:text-[22px] text-[13px] text-center md:font-bold font-second'>
 							{getLocalizedText(service.title, locale)}
 						</h3>
 					</div>

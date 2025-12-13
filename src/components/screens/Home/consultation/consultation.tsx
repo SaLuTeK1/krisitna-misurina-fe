@@ -14,10 +14,10 @@ const Consultation = () => {
 			}
 			id={'consultation'}
 		>
-			<div className={'flex flex-col gap-5 md:gap-6 mb-[50px]'}>
+			<div className={'flex flex-col gap-5 md:gap-5 mb-[50px]'}>
 				<h3
 					className={
-						'font-font3 font-semibold uppercase text-center md:text-start text-[36px] md:text-[70px] text-dark-green leading-[150%]'
+						'font-font3 font-semibold uppercase text-center md:text-start text-[36px] text-dark-green leading-[150%]'
 					}
 				>
 					{t('title')}

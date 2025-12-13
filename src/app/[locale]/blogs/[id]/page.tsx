@@ -3,12 +3,14 @@ import BlogCarousel from '@/components/screens/Home/blog/blog-carousel'
 
 import { fetchBlogById, fetchBlogs } from '@/api/blogs'
 
+type Params = Promise<{ id: string }>
+
 interface IParams {
-	params: { id: string }
+	params: Params
 }
 
 const BlogPage = async ({ params }: IParams) => {
-	const id = params?.id
+	const { id } = await params
 
 	const blogs = await fetchBlogs()
 	const blog = await fetchBlogById(id!)
