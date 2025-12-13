@@ -40,11 +40,9 @@ export const isLowEndDevice = (): boolean => {
 	}
 
 	// Check hardware concurrency
-	if (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4) {
-		return true
-	}
-
-	return false
+	return !!(
+		navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4
+	)
 }
 
 export const getOptimalVideoQuality = (): 'low' | 'medium' | 'high' => {
