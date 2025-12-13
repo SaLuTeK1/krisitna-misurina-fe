@@ -146,7 +146,7 @@ const ConsultationHero = () => {
 
 					<div className='flex flex-1 flex-col items-center gap-6 text-center font-font3 text-white'>
 						<div className='flex flex-col gap-6'>
-							<h2 className='text-[36px] uppercase md:font-semibold leading-[150%] '>
+							<h2 className='text-[32px] md:text-[36px] uppercase md:font-semibold leading-[150%] '>
 								{t('title')}
 							</h2>
 							<p className='font-second text-[13px] md:text-base leading-[150%] md:font-medium text-white md:text-[20px]'>

@@ -36,13 +36,14 @@ const DailyQuote = ({ quote }: { quote: IQuote }) => {
 					Daily Quote
 				</span>
 			</div>
-			<blockquote
+			<div
 				className={
 					'text-white mb-[50px] text-[14px] md:leading-[130%] leading-[150%] md:text-[30px] italic font-second'
 				}
-			>
-				&#34;{getLocalizedText(quote?.text, locale)}&#34;
-			</blockquote>
+				dangerouslySetInnerHTML={{
+					__html: getLocalizedText(quote?.text, locale)
+				}}
+			/>
 			<div className={'flex items-center gap-1 md:gap-6 md:mb-[83px]'}>
 				<div
 					className={
@@ -66,7 +67,7 @@ const DailyQuote = ({ quote }: { quote: IQuote }) => {
 				</span>
 			</div>
 			<Image
-				src={'/images/daily-quote.png'}
+				src={quote.avatar || '/images/daily-quote.png'}
 				alt={'Daily quote image'}
 				fill
 				style={{ objectFit: 'cover' }}

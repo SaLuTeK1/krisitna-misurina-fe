@@ -5,5 +5,6 @@ export interface IQuote {
 	isActive: boolean
 	createdAt: string
 	image?: string
+	avatar?: string
 	text: ILanguages
 }

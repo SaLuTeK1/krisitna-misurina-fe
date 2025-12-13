@@ -26,12 +26,6 @@ const Comments = () => {
 			comment: t('comment1')
 		},
 		{
-			id: '2',
-			name: 'Natalia K.',
-			role: 'Psychiatrist',
-			comment: t('comment2')
-		},
-		{
 			id: '3',
 			name: 'Sveta',
 			role: 'IT Sales',
@@ -60,6 +54,12 @@ const Comments = () => {
 			name: 'Jenya P.',
 			role: 'Mother of Two',
 			comment: t('comment7')
+		},
+		{
+			id: '2',
+			name: 'Natalia K.',
+			role: 'Psychiatrist',
+			comment: t('comment2')
 		}
 	]
 
