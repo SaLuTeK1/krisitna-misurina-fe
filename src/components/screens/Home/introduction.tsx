@@ -2,69 +2,69 @@
 
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import React, { useEffect, useRef } from 'react'
+import React from 'react'
 
-const CDN_BASE = '' // або тимчасово '' і юзати /videos
+const CDN_BASE = ''
 
-const Introduction = () => {
+export default function Introduction() {
 	const t = useTranslations('Introduction')
+
 	const [canLoad, setCanLoad] = React.useState(false)
-	const videoRef = useRef<HTMLVideoElement | null>(null)
+	const videoRef = React.useRef<HTMLVideoElement | null>(null)
+	const startedRef = React.useRef(false)
 
-	useEffect(() => {
+	// 1) Один observer, який лише дозволяє load
+	React.useEffect(() => {
 		const el = videoRef.current
 		if (!el) return
 
-		const observer = new IntersectionObserver(
-			entries => {
-				entries.forEach(entry => {
-					if (entry.isIntersecting) {
-						// починаємо вантажити відео тільки коли блок у viewport
-						el.load()
-						// пробуємо одразу запустити (автоплей може не пройти в деяких випадках, тому ловимо помилку мовчки)
-						el.play().catch(() => {})
-						observer.disconnect()
-					}
-				})
-			},
-			{ threshold: 0.3 }
-		)
-
-		observer.observe(el)
-
-		return () => observer.disconnect()
-	}, [])
-
-	useEffect(() => {
-		const el = videoRef.current
-		if (!el) return
-
-		const observer = new IntersectionObserver(
+		const io = new IntersectionObserver(
 			([entry]) => {
 				if (entry.isIntersecting) {
 					setCanLoad(true)
-					observer.disconnect()
+					io.disconnect()
 				}
 			},
-			{ threshold: 0.3 }
+			{ threshold: 0.3, rootMargin: '200px 0px' } // трохи заздалегідь
 		)
 
-		observer.observe(el)
-		return () => observer.disconnect()
+		io.observe(el)
+		return () => io.disconnect()
 	}, [])
 
-	useEffect(() => {
+	// 2) Коли sources вже в DOM — підготуємо і стартанемо один раз
+	React.useEffect(() => {
 		const el = videoRef.current
-		if (!el || !canLoad) return
-		el.load()
-		el.play().catch(() => {})
+		if (!el || !canLoad || startedRef.current) return
+
+		startedRef.current = true
+
+		const tryPlay = async () => {
+			try {
+				// якщо відео вже має кадр — можна одразу play
+				if (el.readyState >= 2) {
+					await el.play()
+					return
+				}
+				// інакше чекаємо перший кадр/готовність
+				const onLoaded = async () => {
+					el.removeEventListener('loadeddata', onLoaded)
+					try {
+						await el.play()
+					} catch {}
+				}
+				el.addEventListener('loadeddata', onLoaded)
+				el.load()
+			} catch {}
+		}
+
+		void tryPlay()
 	}, [canLoad])
 
 	return (
-		<div className='relative h-screen ' id='introduction'>
-			{/* Десктопний постер через next/image — миттєвий фон */}
+		<div className='relative h-screen' id='introduction'>
 			<Image
-				src='/images/home-poster.webp' // легка, оптимізована картинка
+				src='/images/home-poster.webp'
 				alt='home'
 				fill
 				className='hidden md:block object-cover z-[-2]'
@@ -77,24 +77,24 @@ const Introduction = () => {
 				muted
 				loop
 				playsInline
-				preload='none' // не вантажимо, поки не перетнеш threshold
+				preload={canLoad ? 'metadata' : 'none'}
 				poster='/images/home-poster.webp'
 			>
 				{canLoad && (
 					<>
-						<source
-							src={`${CDN_BASE}/videos/home.webm`}
-							type='video/webm'
-						/>
+						{/* Я б ставив mp4 першим — він майже всюди “найстабільніший” */}
 						<source
 							src={`${CDN_BASE}/videos/home.mp4`}
 							type='video/mp4'
+						/>
+						<source
+							src={`${CDN_BASE}/videos/home.webm`}
+							type='video/webm'
 						/>
 					</>
 				)}
 			</video>
 
-			{/* Мобільне зображення */}
 			<Image
 				src='/images/home-phone-poster.png'
 				alt='home'
@@ -118,5 +118,3 @@ const Introduction = () => {
 		</div>
 	)
 }
-
-export default Introduction
