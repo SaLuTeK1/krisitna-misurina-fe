@@ -13,19 +13,19 @@ import { useOppositeCarouselScroll } from './hooks/use-opposite-carousel-scroll'
 import { cn } from '@/lib/utils'
 
 const leftCarouselImages = [
-	{ src: '/images/hook/4.png', alt: 'Autumn look in a red coat' },
-	{ src: '/images/hook/2.png', alt: 'Neutral capsule wardrobe' },
-	{ src: '/images/hook/3.png', alt: 'Blog editorial outfit' },
-	{ src: '/images/hook/4.png', alt: 'Modern coat silhouette' },
-	{ src: '/images/hook/1.png', alt: 'Street style inspiration4' }
+	{ src: '/images/hook/4.JPG', alt: 'Autumn look in a red coat' },
+	{ src: '/images/hook/2.JPG', alt: 'Neutral capsule wardrobe' },
+	{ src: '/images/hook/3.JPG', alt: 'Blog editorial outfit' },
+	{ src: '/images/hook/6.JPG', alt: 'Modern coat silhouette' },
+	{ src: '/images/hook/1.JPG', alt: 'Street style inspiration4' }
 ]
 
 const rightCarouselImages = [
-	{ src: '/images/hook/3.png', alt: 'Blog editorial outfit r' },
-	{ src: '/images/hook/1.png', alt: 'Modern coat silhouette r' },
-	{ src: '/images/hook/2.png', alt: 'Minimalist everyday set r' },
-	{ src: '/images/hook/4.png', alt: 'Modern coat silhouette r' },
-	{ src: '/images/hook/2.png', alt: 'Neutral capsule wardrobe r' }
+	{ src: '/images/hook/3.JPG', alt: 'Blog editorial outfit r' },
+	{ src: '/images/hook/1.JPG', alt: 'Modern coat silhouette r' },
+	{ src: '/images/hook/2.JPG', alt: 'Minimalist everyday set r' },
+	{ src: '/images/hook/4.JPG', alt: 'Modern coat silhouette r' },
+	{ src: '/images/hook/5.JPG', alt: 'Neutral capsule wardrobe r' }
 ]
 
 const CarouselColumn = ({
