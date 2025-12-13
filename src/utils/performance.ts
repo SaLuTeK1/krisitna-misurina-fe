@@ -72,15 +72,11 @@ export const shouldPreloadVideo = (): boolean => {
 	const connection = (
 		navigator as unknown as { connection?: { effectiveType?: string } }
 	).connection
-	if (
+	return !(
 		connection &&
 		(connection.effectiveType === 'slow-2g' ||
 			connection.effectiveType === '2g')
-	) {
-		return false
-	}
-
-	return true
+	)
 }
 
 export const getVideoPreloadStrategy = (): 'none' | 'metadata' | 'auto' => {
