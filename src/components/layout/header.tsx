@@ -7,6 +7,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import React, { useEffect, useRef, useState } from 'react'
 
+import { useIsMobile } from '@/hooks/useIsMobile'
+
 import LocaleSwitcher from './locale-switcher'
 import { cn } from '@/lib/utils'
 
@@ -15,6 +17,7 @@ export const introStyles =
 
 export default function Header() {
 	const pathname = usePathname()
+	const isMobile = useIsMobile()
 	const [isBurgerOpen, setIsBurgerOpen] = useState<boolean>(false)
 	const t = useTranslations('Footer')
 	const isBlack = pathname.includes('blogs')
@@ -49,6 +52,12 @@ export default function Header() {
 			'text-white/90',
 			active === href && 'bg-white text-secondary-green py-3'
 		)
+
+	const isMobileRef = useRef(false)
+
+	useEffect(() => {
+		isMobileRef.current = isMobile
+	}, [isMobile])
 
 	// Keep these classes as a string so Tailwind's scanner includes them in the build
 	// (we'll add/remove them dynamically at runtime).
@@ -100,6 +109,12 @@ export default function Header() {
 				return
 			}
 
+			if (isMobileRef.current) {
+				lastScroll.current = current
+				updateIntroBlur()
+				return
+			}
+
 			if (current > lastScroll.current && current > 50) {
 				// scrolling down -> hide
 				if (visible.current) {
@@ -131,7 +146,7 @@ export default function Header() {
 			window.removeEventListener('resize', updateIntroBlur)
 			if (el) gsap.killTweensOf(el)
 		}
-	}, [])
+	}, [isMobile])
 
 	// when route changes, ensure header is visible and update blur state
 	useEffect(() => {

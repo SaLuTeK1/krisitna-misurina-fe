@@ -8,7 +8,7 @@ const CDN_BASE = '' // або тимчасово '' і юзати /videos
 
 const Introduction = () => {
 	const t = useTranslations('Introduction')
-
+	const [canLoad, setCanLoad] = React.useState(false)
 	const videoRef = useRef<HTMLVideoElement | null>(null)
 
 	useEffect(() => {
@@ -35,6 +35,31 @@ const Introduction = () => {
 		return () => observer.disconnect()
 	}, [])
 
+	useEffect(() => {
+		const el = videoRef.current
+		if (!el) return
+
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (entry.isIntersecting) {
+					setCanLoad(true)
+					observer.disconnect()
+				}
+			},
+			{ threshold: 0.3 }
+		)
+
+		observer.observe(el)
+		return () => observer.disconnect()
+	}, [])
+
+	useEffect(() => {
+		const el = videoRef.current
+		if (!el || !canLoad) return
+		el.load()
+		el.play().catch(() => {})
+	}, [canLoad])
+
 	return (
 		<div className='relative h-screen ' id='introduction'>
 			{/* Десктопний постер через next/image — миттєвий фон */}
@@ -51,16 +76,22 @@ const Introduction = () => {
 				className='absolute hidden md:block inset-0 h-full w-full object-cover z-[-1]'
 				muted
 				loop
-				autoPlay
 				playsInline
 				preload='none' // не вантажимо, поки не перетнеш threshold
 				poster='/images/home-poster.webp'
 			>
-				<source
-					src={`${CDN_BASE}/videos/home.webm`}
-					type='video/webm'
-				/>
-				<source src={`${CDN_BASE}/videos/home.mp4`} type='video/mp4' />
+				{canLoad && (
+					<>
+						<source
+							src={`${CDN_BASE}/videos/home.webm`}
+							type='video/webm'
+						/>
+						<source
+							src={`${CDN_BASE}/videos/home.mp4`}
+							type='video/mp4'
+						/>
+					</>
+				)}
 			</video>
 
 			{/* Мобільне зображення */}

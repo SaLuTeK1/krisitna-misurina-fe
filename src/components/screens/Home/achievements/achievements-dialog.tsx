@@ -58,7 +58,7 @@ const AchievementsDialog = ({ children, achievement }: IProps) => {
 						</Button>
 					</article>
 
-					<div className='relative aspect-[520/714] md:aspect-auto rounded-main overflow-hidden image-border order-first md:order-none'>
+					<div className='relative aspect-[520/714] rounded-main overflow-hidden image-border order-first md:order-none'>
 						<Image
 							src={image}
 							alt={title}

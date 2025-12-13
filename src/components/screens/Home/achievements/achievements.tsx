@@ -28,14 +28,14 @@ const Achievements = () => {
 			}
 		},
 		{
-			id: 'hb2',
+			id: 'vogue',
 			variant: 'left' as const,
-			title: t('hb2.title1'),
-			description: t('hb2.showUp'),
-			image: '/images/achievements/bazar.png',
+			title: t('vogue.title1'),
+			description: t('vogue.showUp'),
+			image: '/images/achievements/vogue.png',
 			popInfo: {
-				title: t('hb2.title2'),
-				description: t('hb2.description'),
+				title: t('vogue.title2'),
+				description: t('vogue.description'),
 				url: 'https://www.vogue.mx/articulo/como-llevar-faldas-elegantes-para-celebrar-las-fiestas-de-navidad-2023',
 				image: '/images/achievements/popup-images/mexico.png'
 			}
@@ -54,16 +54,16 @@ const Achievements = () => {
 			}
 		},
 		{
-			id: 'vogue',
+			id: 'hb2',
 			variant: 'left' as const,
-			title: t('vogue.title1'),
-			description: t('vogue.showUp'),
-			image: '/images/achievements/vogue.png',
+			title: t('hb2.title1'),
+			description: t('hb2.showUp'),
+			image: '/images/achievements/elle.png',
 			popInfo: {
-				title: t('vogue.title2'),
-				description: t('vogue.description'),
-				url: 'https://www.harpersbazaar.com/es/moda/tendencias/g45506405/moda-otono-abrigos-rojos-invierno-como-llevar-estilistas-pasarela/',
-				image: '/images/achievements/popup-images/bazar.png'
+				title: t('hb2.title2'),
+				description: t('hb2.description'),
+				url: 'https://www.ellecanada.com/fashion/fashion-weeks/the-best-street-style-at-new-york-fashion-week-spring-summer-2024',
+				image: '/images/achievements/popup-images/vogue.png'
 			}
 		},
 		{

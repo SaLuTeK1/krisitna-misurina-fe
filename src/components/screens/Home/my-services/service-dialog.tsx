@@ -78,6 +78,14 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 							sizes={'100%'}
 							className='object-cover'
 						/>
+
+						<span
+							className={
+								'absolute block md:hidden top-2.5 right-2.5 p-2.5 rounded-[10px] font-second font-medium text-[16px] text-white bg-[rgba(58,89,16,0.7)] backdrop-blur-[12px]'
+							}
+						>
+							€{price}
+						</span>
 					</div>
 
 					<div className='min-w-0'>

@@ -4,13 +4,17 @@ import { useTranslations } from 'next-intl'
 import React from 'react'
 
 import AsideInfo from '@/components/screens/Home/my-process/aside-info'
+import MobileList from '@/components/screens/Home/my-process/mobile-list'
 import ProcessesAccordion from '@/components/screens/Home/my-process/processes-accordion'
 import ComponentArticle from '@/components/shared/component-article'
+
+import { useIsMobile } from '@/hooks/useIsMobile'
 
 import { IService } from '@/shared/interfaces/service.interface'
 
 const MyProcess = ({ services }: { services: IService[] }) => {
 	const t = useTranslations('Processes')
+	const isMobile = useIsMobile()
 	return (
 		<div className={'mt-[50px] md:mt-[75px] px-4 md:px-0'} id={'process'}>
 			<ComponentArticle description={t('subtitle')} title={t('title')} />
@@ -20,7 +24,12 @@ const MyProcess = ({ services }: { services: IService[] }) => {
 				}
 			>
 				<AsideInfo />
-				<ProcessesAccordion services={services} />
+
+				{isMobile ? (
+					<MobileList services={services} />
+				) : (
+					<ProcessesAccordion services={services} />
+				)}
 			</div>
 		</div>
 	)
