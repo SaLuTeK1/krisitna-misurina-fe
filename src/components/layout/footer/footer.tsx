@@ -19,7 +19,7 @@ const Footer = () => {
 			>
 				<span
 					className={
-						'text-[16px] md:text-[22px] font-bold md:font-semibold font-font3 uppercase md:italic tracking-widest text-black'
+						'text-[16px] md:text-[22px] font-bold md:font-semibold font-font3 uppercase tracking-widest text-black'
 					}
 				>
 					KHRYSTYNA MISURAHINA

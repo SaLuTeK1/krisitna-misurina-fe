@@ -21,7 +21,7 @@ export default function Introduction() {
 			/>
 
 			<Image
-				src='/images/home-phone-poster.png'
+				src='/images/new-home-intro.jpg'
 				alt='home'
 				fill
 				className='object-cover md:hidden z-[-1]'

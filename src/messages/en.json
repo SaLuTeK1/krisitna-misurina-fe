@@ -15,43 +15,43 @@
     "seeLess": "See Less",
     "seeMore": "See More",
     "hb1": {
-      "title1": "Featured by Harper’s Bazaar",
+      "title1": "Featured in Harper’s Bazaar",
       "title2": "Harper’s Bazaar \u2028New York Fashion Week - Trend Reference ",
       "showUp": "Olive green takes centre stage this season — Khrytsyna Misurahina redefines the trend with timeless elegance, modern sophistication, and bold creative confidence that continues to inspire globally…",
       "description": "Harper’s Bazaar España featured my New York Fashion Week look as a visual reference in an article highlighting olive green as a key color of the Fall/Winter - Spring season. While attending NYFW, my styling choice intuitively aligned with an emerging global trend, later validated by a leading fashion publication. The feature reflects my approach to styling - working with color, silhouette, and texture to translate runway trends into contemporary urban looks."
     },
     "cert": {
-      "title1": "Certified by MODEISME",
+      "title1": "MODEISME professional certification",
       "title2": "Khrytsyna Misurahina — officially recognized as a certified Personal Stylist",
       "showUp": "A milestone in professional excellence, marking growth, mastery, and dedication to shaping modern style through knowledge, and authentic self-expression that inspires confidence and individuality worldwide…",
       "description": "Khrytsyna Misurahina has successfully completed the intensive Personal Stylist program by the online learning platform MODEISME — a course designed to build both practical and theoretical expertise in image-making, wardrobe analysis, and personal style development.\u2028 This certification reflects more than a professional milestone; it symbolizes a deep commitment to continuous learning, self-development, and the art of transforming individuality into visual harmony. Through this achievement, Khrytsyna reinforces her reputation as a thoughtful and detail-oriented stylist, capable of combining aesthetic sensibility with precise analysis. Her work transcends trends, focusing instead on personality, balance, and timeless elegance — values that have become her signature. With every project, she continues to empower clients to see style not as fashion, but as self-expression elevated to art."
     },
     "wwd": {
-      "title1": "Featured by WWD",
+      "title1": "Press spotlight: WWMD",
       "title2": "WWD\nTrend Alignment with Pinterest Predicts 2025",
       "showUp": "Trend-forward insights meet Khrytsyna’s creative vision — where innovation, timeless elegance, and artistic forecasting come together to shape the future of global fashion…",
       "description": "WWD highlighted my look in the context of the annual Pinterest Predicts 2025 report, which outlines the key fashion directions shaping the upcoming season. The article emphasizes how my styling approach aligns with emerging trends forecasted for 2025. Presented during New York Fashion Week, the look reflects my work with color, silhouette, and mood - an intuitive balance between relevance and timelessness, where trends are anticipated before reaching mainstream visibility."
     },
     "italia": {
-      "title1": "Featured by Grazia Italia ",
+      "title1": "Recognized by Grazia",
       "title2": "Grazia Italia \u2028Editorial Breakdown of a NYFW Look",
       "showUp": "Blending confidence with minimalism, Grazia spotlights Hrytsyna Misurahina — a designer redefining how elegance and strength coexist in today’s fashion world…",
       "description": "Grazia Italia dedicated a full article to a detailed breakdown of my look, presented during New York Fashion Week, using it as a reference for the modern white power suit. The piece analyzes the interplay of silhouettes, proportions, and accessories, highlighting the balance between elegance, strength, and an effortless urban attitude. The feature reflects my approach to styling — creating intentional looks where minimalism functions as a statement and every detail carries stylistic purpose."
     },
     "hb2": {
-      "title1": "ELLE Italia spotlights",
+      "title1": " International fashion media coverage",
       "title2": "International Street Style Coverage\u2028NYFW SS24",
       "showUp": "As street-style cameras capture the pulse of the season during New York Fashion Week...",
       "description": "My New York Fashion Week Spring/Summer 2024 look was featured in international street style roundups, including ELLE Canada, which highlighted it among the best street style looks of the season. The same image also received further editorial circulation across Asian fashion media, underscoring the versatility and global relevance of the styling. These features illustrate how a well-considered look can resonate across different markets and editorial contexts."
     },
     "vogue": {
-      "title1": "Awarded by Vogue",
+      "title1": "Vogue México fashion story",
       "title2": "Vogue México \u2028Festive Skirt Styling, NYFW Street Style",
       "showUp": "Vogue México spotlights an elegant skirt look by Khrytsyna Misurahina — presented during New York Fashion Week, the style balances festive elegance, texture, and urban practicality...",
       "description": "Vogue México featured my look in an editorial article focused on how to style elegant skirts for the holiday season. Presented during New York Fashion Week, the look is included as one of the examples illustrating a contemporary approach to festive styling - emphasizing textures, silhouettes, and the balance between elegance and urban practicality. The feature reflects my approach to translating trends into wearable, real-life looks."
     },
     "elle": {
-      "title1": "ELLE Italia spotlights",
+      "title1": "ELLE Italia editorial highlight",
       "title2": "ELLE Italia\nNew York Fashion Week - Street Style Feature ",
       "showUp": "As street-style cameras capture the pulse of the season during New York Fashion Week...",
       "description": "ELLE Italia featured my New York Fashion Week look in a street style edit highlighting the leather jacket as a key piece of the spring season. While attending NYFW, my styling approach intuitively reflected the growing trend of reinterpreting classic wardrobe staples within a contemporary urban context. The feature emphasizes my work with proportions, textures, and mood - where street style balances practicality with refined aesthetics."
@@ -60,8 +60,8 @@
   "Services": {
     "text": "Services",
     "gain": "You will gain",
-    "includes": "Service Includes",
-    "formTitle": "Get a Consultation"
+    "includes": "SERVICE INCLUDES",
+    "formTitle": "GET A CONSULTATION"
   },
   "Buttons": {
     "consultation": "Get a consultation",
@@ -85,7 +85,7 @@
     "title3": "Consultation Request",
     "btn": "Continue to Home Page",
     "subtitle": "During the call, we’ll discuss your lifestyle, goals, and wardrobe — everything that helps shape your style direction.",
-    "button": "Create your Own Style",
+    "button": "CREATE YOUR OWN STYLE",
     "req": "Consultation request sent successfully."
   },
   "Footer": {
