@@ -12,7 +12,7 @@ export default function Introduction() {
 	return (
 		<div className='relative h-screen' id='introduction'>
 			<LazyVideo
-				src='/videos/home.12.01.mp4'
+				src='/videos/home-12-01-v2.mp4'
 				autoPlay
 				muted
 				loop
