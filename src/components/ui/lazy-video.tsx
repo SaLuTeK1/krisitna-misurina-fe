@@ -17,6 +17,18 @@ interface LazyVideoProps {
 	fallbackImage?: string
 	onLoad?: () => void
 	onError?: () => void
+
+	/** Якщо хочеш мати можливість відключити авто-старт на iOS */
+	disableAutoplayOnIOS?: boolean
+}
+
+const isIOS = () => {
+	if (typeof navigator === 'undefined') return false
+	// iPadOS може маскуватись під Mac, тому перевірка з touch теж корисна
+	const ua = navigator.userAgent || ''
+	const iOSUA = /iPad|iPhone|iPod/i.test(ua)
+	const iPadOS = ua.includes('Mac') && 'ontouchend' in document
+	return iOSUA || iPadOS
 }
 
 export const LazyVideo: React.FC<LazyVideoProps> = ({
@@ -30,7 +42,8 @@ export const LazyVideo: React.FC<LazyVideoProps> = ({
 	poster,
 	onLoad,
 	onError,
-	fallbackImage
+	fallbackImage,
+	disableAutoplayOnIOS = false
 }) => {
 	const videoRef = React.useRef<HTMLVideoElement>(null)
 	const containerRef = React.useRef<HTMLDivElement>(null)
@@ -40,9 +53,12 @@ export const LazyVideo: React.FC<LazyVideoProps> = ({
 	const [hasError, setHasError] = React.useState(false)
 	const startedRef = React.useRef(false)
 
+	const shouldAutoplay = autoPlay && !(disableAutoplayOnIOS && isIOS())
+
+	// 1) Lazy mount video when in view
 	React.useEffect(() => {
-		const container = containerRef.current
-		if (!container) return
+		const el = containerRef.current
+		if (!el) return
 
 		const io = new IntersectionObserver(
 			([entry]) => {
@@ -52,57 +68,85 @@ export const LazyVideo: React.FC<LazyVideoProps> = ({
 				}
 			},
 			{
-				// для hero я б ставив більше, щоб не було “підвантажується в останній момент”
 				rootMargin: isLowEndDevice() ? '300px 0px' : '600px 0px',
 				threshold: 0.01
 			}
 		)
 
-		io.observe(container)
+		io.observe(el)
 		return () => io.disconnect()
 	}, [])
 
+	// 2) Attach listeners + try autoplay
 	React.useEffect(() => {
 		const video = videoRef.current
 		if (!video || !isInView) return
 
-		// guard від повторного старту
-		if (video.src !== src) {
-			video.preload = preload
-			video.src = src
-			video.load()
-		}
-
-		const onLoadedData = () => {
+		const handleLoadedData = () => {
 			setIsLoaded(true)
 			onLoad?.()
 		}
 
-		const onErr = () => {
+		const handleError = () => {
 			setHasError(true)
 			onError?.()
 		}
 
-		const onCanPlay = async () => {
-			if (!autoPlay || startedRef.current) return
-			startedRef.current = true
+		const tryPlay = async () => {
+			if (!shouldAutoplay) return
+			if (startedRef.current) return
+			// якщо відео вже грає — не чіпаємо
+			if (!video.paused) {
+				startedRef.current = true
+				return
+			}
+
 			try {
-				await video.play()
+				const p = video.play()
+				// Safari може повернути undefined замість Promise (старі кейси)
+				if (p && typeof (p as Promise<void>).then === 'function') {
+					await p
+				}
+				startedRef.current = true
 			} catch {
-				// autoplay може бути заблокований — ок
+				// autoplay blocked — не критично, буде fallback через tap
 			}
 		}
 
-		video.addEventListener('loadeddata', onLoadedData)
-		video.addEventListener('error', onErr)
-		video.addEventListener('canplay', onCanPlay)
+		video.addEventListener('loadeddata', handleLoadedData)
+		video.addEventListener('error', handleError)
+
+		// різні події, бо iOS може бути вередливий
+		video.addEventListener('loadedmetadata', tryPlay)
+		video.addEventListener('canplay', tryPlay)
+
+		// якщо вже в кеші і readyState високий
+		if (video.readyState >= 2) {
+			// HAVE_CURRENT_DATA
+			setIsLoaded(true)
+			// спробуємо зіграти
+			void tryPlay()
+		}
 
 		return () => {
-			video.removeEventListener('loadeddata', onLoadedData)
-			video.removeEventListener('error', onErr)
-			video.removeEventListener('canplay', onCanPlay)
+			video.removeEventListener('loadeddata', handleLoadedData)
+			video.removeEventListener('error', handleError)
+			video.removeEventListener('loadedmetadata', tryPlay)
+			video.removeEventListener('canplay', tryPlay)
 		}
-	}, [isInView, src, preload, autoPlay, onLoad, onError])
+	}, [isInView, shouldAutoplay, onLoad, onError])
+
+	const handleUserPlay = async () => {
+		const v = videoRef.current
+		if (!v) return
+		try {
+			const p = v.play()
+			if (p && typeof (p as Promise<void>).then === 'function') await p
+			startedRef.current = true
+		} catch {
+			// нічого
+		}
+	}
 
 	if (hasError && fallbackImage) {
 		return (
@@ -118,7 +162,15 @@ export const LazyVideo: React.FC<LazyVideoProps> = ({
 	}
 
 	return (
-		<div ref={containerRef} className={`relative ${className}`}>
+		<div
+			ref={containerRef}
+			className={`relative ${className}`}
+			// fallback: на iOS інколи потрібен user gesture
+			onTouchStart={handleUserPlay}
+			onClick={handleUserPlay}
+			style={{ touchAction: 'manipulation' }}
+		>
+			{/* Poster overlay until video is loaded (optional) */}
 			{!isLoaded && poster && (
 				<Image
 					fill
@@ -129,16 +181,19 @@ export const LazyVideo: React.FC<LazyVideoProps> = ({
 				/>
 			)}
 
+			{/* Mount video only when in view */}
 			{isInView && (
 				<video
 					ref={videoRef}
+					src={src}
 					className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
 						isLoaded ? 'opacity-100' : 'opacity-0'
 					}`}
 					muted={muted}
 					loop={loop}
 					playsInline={playsInline}
-					// poster можна лишити як fallback, але у вас він і так картинкою зверху
+					autoPlay={shouldAutoplay}
+					preload={preload}
 					poster={poster}
 				/>
 			)}

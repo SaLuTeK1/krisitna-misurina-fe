@@ -49,7 +49,7 @@ const BlogSectionCard = ({ section, isLast }: Props) => {
 			)}
 			<div
 				className={
-					'font-second md:italic text-[16px] md:text-[22px] leading-[150%] tracking-wider text-black'
+					'font-second text-[16px] md:text-[22px] leading-[150%] tracking-wider text-black'
 				}
 				dangerouslySetInnerHTML={{
 					__html: getLocalizedText(text, locale)
