@@ -1,6 +1,6 @@
 import { useLocale } from 'next-intl'
 import Image from 'next/image'
-import React from 'react'
+import React, { Activity } from 'react'
 
 import { BlogInfo } from '@/components/screens/Blog/blog-info'
 import { BlogSections } from '@/components/screens/Blog/blog-sections'
@@ -15,22 +15,24 @@ interface Props {
 
 const BlogTemplate = ({ blog }: Props) => {
 	const locale = useLocale() as Locale
-	const { snippet, title, imageUrl, sections } = blog
+	const { snippet, title, coverImage, sections } = blog
 
 	return (
-		<div className='pt-[118px]'>
-			<div className='relative h-[582px] w-full grid place-content-center'>
-				<Image
-					src={imageUrl}
-					alt={title.en}
-					fill
-					className='object-cover'
-					priority
-				/>
+		<div className='pt-[75px] md:pt-[73px]'>
+			<div className='relative h-[358px] md:h-[482px] w-full grid place-content-center'>
+				<Activity mode={coverImage ? 'visible' : 'hidden'}>
+					<Image
+						src={coverImage}
+						alt={title.en}
+						fill
+						className='object-cover'
+						priority
+					/>
+				</Activity>
 
 				<div className='absolute inset-0 bg-gradient-to-b from-transparent via-black/30 to-black' />
 
-				<h1 className='z-10 text-center font-font3 text-[35px] md:text-[75px] font-medium md:font-semibold uppercase text-white'>
+				<h1 className='z-10 text-center md:w-[70%] mx-auto font-font3 text-[35px] md:text-[54px] font-medium md:font-semibold uppercase text-white'>
 					{getLocalizedText(title, locale)}
 				</h1>
 			</div>
@@ -51,7 +53,7 @@ const BlogTemplate = ({ blog }: Props) => {
 						</span>
 						<p
 							className={
-								'mt-5 font-second md:italic text-[16px] md:text-[22px] leading-[150%] tracking-wider text-black'
+								'mt-5 font-second text-[16px] md:text-[22px] leading-[150%] tracking-wider text-black'
 							}
 						>
 							{getLocalizedText(snippet, locale)}

@@ -37,22 +37,24 @@ const BlogInfo = ({ blog }: Props) => {
 						{formatDateTime(createdAt)}
 					</span>
 				</div>
-				<div className={'flex flex-col gap-2.5'}>
-					<span
-						className={
-							'md:italic font-second text-[16px] md:text-[22px] text-[#98989a] font-semibold leading-[150%] tracking-wider'
-						}
-					>
-						Reading Time
-					</span>
-					<span
-						className={
-							'md:italic font-second text-[16px] md:text-[20px] font-medium leading-[150%] tracking-wider'
-						}
-					>
-						{readingTime}
-					</span>
-				</div>
+				{readingTime && (
+					<div className={'flex flex-col gap-2.5'}>
+						<span
+							className={
+								'md:italic font-second text-[16px] md:text-[22px] text-[#98989a] font-semibold leading-[150%] tracking-wider'
+							}
+						>
+							Reading Time
+						</span>
+						<span
+							className={
+								'md:italic font-second text-[16px] md:text-[20px] font-medium leading-[150%] tracking-wider'
+							}
+						>
+							{readingTime}
+						</span>
+					</div>
+				)}
 			</section>
 			<section
 				className={'pt-[50px] px-4 md:px-[3.195vw] pb-[50px] md:pb-0'}

@@ -21,11 +21,11 @@ const leftCarouselImages = [
 ]
 
 const rightCarouselImages = [
-	{ src: '/images/hook/1.JPG', alt: 'Blog editorial outfit r' },
-	{ src: '/images/hook/2.JPG', alt: 'Modern coat silhouette r' },
 	{ src: '/images/hook/3.JPG', alt: 'Minimalist everyday set r' },
 	{ src: '/images/hook/4.JPG', alt: 'Modern coat silhouette r' },
-	{ src: '/images/hook/5.JPG', alt: 'Neutral capsule wardrobe r' }
+	{ src: '/images/hook/5.JPG', alt: 'Neutral capsule wardrobe r' },
+	{ src: '/images/hook/1.JPG', alt: 'Blog editorial outfit r' },
+	{ src: '/images/hook/2.JPG', alt: 'Modern coat silhouette r' }
 ]
 
 const CarouselColumn = ({
