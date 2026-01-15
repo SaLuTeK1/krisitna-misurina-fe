@@ -113,7 +113,7 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 										locale
 									)
 								}}
-								className='font-second font-medium text-[16px] md:text-[18px] text-[#555] leading-[150%] break-words hyphens-auto'
+								className='font-second font-medium text-[16px] md:text-[18px] text-black leading-[150%] break-words hyphens-auto'
 							/>
 						</div>
 						<div>
@@ -121,7 +121,7 @@ const ServiceDialog = ({ children, service, onOpenChange }: IProps) => {
 								{t('includes')}
 							</span>
 							<div
-								className='font-second font-medium text-[16px] md:text-[18px] text-[#555] leading-[150%] break-words'
+								className='font-second font-medium text-[16px] md:text-[18px] text-black leading-[150%] break-words'
 								dangerouslySetInnerHTML={{
 									__html: getLocalizedText(includes, locale)
 								}}

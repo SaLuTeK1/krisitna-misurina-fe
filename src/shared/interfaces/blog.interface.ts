@@ -3,6 +3,7 @@ export interface IBlog {
 	title: ILanguages
 	snippet: ILanguages
 	imageUrl: string
+	coverImage: string
 	sections?: ISection[]
 	createdAt: string
 	readingTime?: string
