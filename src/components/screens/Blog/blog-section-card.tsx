@@ -89,7 +89,7 @@ const BlogSectionCard = ({ section, isLast }: Props) => {
 										onClick={() => openLightbox(index)}
 									>
 										<Image
-											src={imageUrl}
+											src={imageUrl.url}
 											alt={`Section Image ${index + 1}`}
 											fill
 											style={{ objectFit: 'cover' }}
@@ -125,13 +125,19 @@ const BlogSectionCard = ({ section, isLast }: Props) => {
 						<div className='relative w-full h-[57vh] max-h-[800px]'>
 							{images && images[activeIndex] && (
 								<Image
-									src={images[activeIndex]}
+									src={images[activeIndex].url}
 									alt={`Lightbox Image ${activeIndex + 1}`}
 									fill
 									style={{ objectFit: 'contain' }}
 								/>
 							)}
 						</div>
+					</div>
+
+					<div className={'flex items-center justify-center mb-4'}>
+						{images && images[activeIndex] && (
+							<span>{images[activeIndex].title}</span>
+						)}
 					</div>
 
 					<DialogFooter className='flex items-center flex-row gap-4 justify-center'>
