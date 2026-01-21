@@ -15,7 +15,12 @@ export interface ISection {
 	order?: number
 	name: ILanguages
 	text: ILanguages
-	images: string[]
+	images: ISectionImage[]
+}
+
+export interface ISectionImage {
+	url: string
+	title: string
 }
 
 export interface ILanguages {
