@@ -103,7 +103,7 @@ const BlogSectionCard = ({ section, isLast }: Props) => {
 			)}
 
 			<div
-				className='
+				className=' ql-editor
     font-second text-[16px] md:text-[22px] leading-[150%] tracking-wider text-black break-words hyphens-auto
     [&_ul]:list-disc [&_ul]:pl-6
     [&_ol]:list-decimal [&_ol]:pl-6
