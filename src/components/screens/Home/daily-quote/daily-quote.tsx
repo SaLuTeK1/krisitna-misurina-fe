@@ -38,7 +38,7 @@ const DailyQuote = ({ quote }: { quote: IQuote }) => {
 			</div>
 			<div
 				className={
-					'text-white mb-[50px] text-[14px] md:leading-[130%] leading-[150%] md:text-[30px] italic font-second'
+					'ql-editor text-white mb-[50px] text-[14px] md:leading-[130%] leading-[150%] md:text-[30px] italic font-second'
 				}
 				dangerouslySetInnerHTML={{
 					__html: getLocalizedText(quote?.text, locale)

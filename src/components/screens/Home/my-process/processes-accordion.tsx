@@ -33,7 +33,7 @@ const ProcessesAccordion = ({ services }: { services: IService[] }) => {
 						>
 							<p
 								className={
-									'text-[13px] cursor-pointer hover:underline md:text-[20px] md:font-medium leading-[150%]  md:leading-8 font-second text-primary-grey'
+									'ql-editor text-[13px] cursor-pointer hover:underline md:text-[20px] md:font-medium leading-[150%]  md:leading-8 font-second text-primary-grey'
 								}
 								dangerouslySetInnerHTML={{
 									__html: getLocalizedText(

@@ -1,6 +1,7 @@
 // Add Google fonts via next/font/google and expose as CSS variables
 import { Metadata } from 'next'
 import { DM_Sans, Lora, Playfair_Display } from 'next/font/google'
+import 'quill/dist/quill.snow.css'
 
 import './globals.css'
 
