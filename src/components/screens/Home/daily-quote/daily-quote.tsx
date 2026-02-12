@@ -51,7 +51,7 @@ const DailyQuote = ({ quote }: { quote: IQuote }) => {
 					}
 				>
 					<Image
-						src={quote.image || '/images/kristina-avatar.png'}
+						src={quote.avatar || '/images/kristina-avatar.png'}
 						alt={'Khrystyna'}
 						fill
 						sizes={'70px'}
@@ -67,7 +67,7 @@ const DailyQuote = ({ quote }: { quote: IQuote }) => {
 				</span>
 			</div>
 			<Image
-				src={quote.avatar || '/images/daily-quote.png'}
+				src={quote.image || '/images/daily-quote.png'}
 				alt={'Daily quote image'}
 				fill
 				style={{ objectFit: 'cover' }}
