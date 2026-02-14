@@ -139,7 +139,7 @@ const ConsultationForm = ({ serviceId }: { serviceId?: string }) => {
 					<Button
 						type='submit'
 						disabled={isSubmitting || isPending}
-						className='w-full'
+						className='w-full !font-normal'
 					>
 						{t('button')}
 					</Button>

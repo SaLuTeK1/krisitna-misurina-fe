@@ -22,7 +22,7 @@ const ComponentArticle = ({ description, title }: IProps) => {
 			{description && (
 				<p
 					className={
-						'text-center text-primary-grey text-[13px] md:text-[22px] italic md:w-1/2'
+						'text-justify  text-primary-grey text-[13px] md:text-[22px] italic md:w-1/2'
 					}
 				>
 					{description}
