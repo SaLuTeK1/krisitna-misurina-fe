@@ -1,110 +1,113 @@
 {
-  "Home": { "title": "Hello, world!", "cta": "Get a consultation" },
-  "About": { "text": "This is the About page." },
-  "Introduction": {
-    "lines": [
-      { "label": "Worked at", "value": "Inditex (Zara, Oysho)" },
-      { "label": "Participated in", "value": "New York Fashion Week" },
-      { "label": "My work was published in", "value": "Vogue, ELLE, Cosmopolitan" }
-    ],
-    "title": "Khrystyna Misurahina",
-    "subtitle": "Personal stylist with a modern and minimalist approach to fashion"
-  },
-  "Achievements": {
-    "title": "Achievements",
-    "seeLess": "See Less",
-    "seeMore": "See More",
-    "hb1": {
-      "title1": "Featured in Harper’s Bazaar",
-      "title2": "Harper’s Bazaar \u2028New York Fashion Week - Trend Reference ",
-      "showUp": "Olive green takes centre stage this season — Khrytsyna Misurahina redefines the trend with timeless elegance, modern sophistication, and bold creative confidence that continues to inspire globally…",
-      "description": "Harper’s Bazaar España featured my New York Fashion Week look as a visual reference in an article highlighting olive green as a key color of the Fall/Winter - Spring season. While attending NYFW, my styling choice intuitively aligned with an emerging global trend, later validated by a leading fashion publication. The feature reflects my approach to styling - working with color, silhouette, and texture to translate runway trends into contemporary urban looks."
-    },
-    "cert": {
-      "title1": "MODEISME professional certification",
-      "title2": "Khrytsyna Misurahina — officially recognized as a certified Personal Stylist",
-      "showUp": "A milestone in professional excellence, marking growth, mastery, and dedication to shaping modern style through knowledge, and authentic self-expression that inspires confidence and individuality worldwide…",
-      "description": "Khrytsyna Misurahina has successfully completed the intensive Personal Stylist program by the online learning platform MODEISME — a course designed to build both practical and theoretical expertise in image-making, wardrobe analysis, and personal style development.\u2028 This certification reflects more than a professional milestone; it symbolizes a deep commitment to continuous learning, self-development, and the art of transforming individuality into visual harmony. Through this achievement, Khrytsyna reinforces her reputation as a thoughtful and detail-oriented stylist, capable of combining aesthetic sensibility with precise analysis. Her work transcends trends, focusing instead on personality, balance, and timeless elegance — values that have become her signature. With every project, she continues to empower clients to see style not as fashion, but as self-expression elevated to art."
-    },
-    "wwd": {
-      "title1": "Press spotlight: WWMD",
-      "title2": "WWD\nTrend Alignment with Pinterest Predicts 2025",
-      "showUp": "Trend-forward insights meet Khrytsyna’s creative vision — where innovation, timeless elegance, and artistic forecasting come together to shape the future of global fashion…",
-      "description": "WWD highlighted my look in the context of the annual Pinterest Predicts 2025 report, which outlines the key fashion directions shaping the upcoming season. The article emphasizes how my styling approach aligns with emerging trends forecasted for 2025. Presented during New York Fashion Week, the look reflects my work with color, silhouette, and mood - an intuitive balance between relevance and timelessness, where trends are anticipated before reaching mainstream visibility."
-    },
-    "italia": {
-      "title1": "Recognized by Grazia",
-      "title2": "Grazia Italia \u2028Editorial Breakdown of a NYFW Look",
-      "showUp": "Blending confidence with minimalism, Grazia spotlights Hrytsyna Misurahina — a designer redefining how elegance and strength coexist in today’s fashion world…",
-      "description": "Grazia Italia dedicated a full article to a detailed breakdown of my look, presented during New York Fashion Week, using it as a reference for the modern white power suit. The piece analyzes the interplay of silhouettes, proportions, and accessories, highlighting the balance between elegance, strength, and an effortless urban attitude. The feature reflects my approach to styling — creating intentional looks where minimalism functions as a statement and every detail carries stylistic purpose."
-    },
-    "hb2": {
-      "title1": " International fashion media coverage",
-      "title2": "International Street Style Coverage\u2028NYFW SS24",
-      "showUp": "As street-style cameras capture the pulse of the season during New York Fashion Week...",
-      "description": "My New York Fashion Week Spring/Summer 2024 look was featured in international street style roundups, including ELLE Canada, which highlighted it among the best street style looks of the season. The same image also received further editorial circulation across Asian fashion media, underscoring the versatility and global relevance of the styling. These features illustrate how a well-considered look can resonate across different markets and editorial contexts."
-    },
-    "vogue": {
-      "title1": "Vogue México fashion story",
-      "title2": "Vogue México \u2028Festive Skirt Styling, NYFW Street Style",
-      "showUp": "Vogue México spotlights an elegant skirt look by Khrytsyna Misurahina — presented during New York Fashion Week, the style balances festive elegance, texture, and urban practicality...",
-      "description": "Vogue México featured my look in an editorial article focused on how to style elegant skirts for the holiday season. Presented during New York Fashion Week, the look is included as one of the examples illustrating a contemporary approach to festive styling - emphasizing textures, silhouettes, and the balance between elegance and urban practicality. The feature reflects my approach to translating trends into wearable, real-life looks."
-    },
-    "elle": {
-      "title1": "ELLE Italia editorial highlight",
-      "title2": "ELLE Italia\nNew York Fashion Week - Street Style Feature ",
-      "showUp": "As street-style cameras capture the pulse of the season during New York Fashion Week...",
-      "description": "ELLE Italia featured my New York Fashion Week look in a street style edit highlighting the leather jacket as a key piece of the spring season. While attending NYFW, my styling approach intuitively reflected the growing trend of reinterpreting classic wardrobe staples within a contemporary urban context. The feature emphasizes my work with proportions, textures, and mood - where street style balances practicality with refined aesthetics."
-    }
-  },
-  "Services": {
-    "text": "Services",
-    "gain": "You will gain",
-    "includes": "SERVICE INCLUDES",
-    "formTitle": "GET A CONSULTATION"
-  },
-  "Buttons": {
-    "consultation": "Get a consultation",
-    "learnMore": "Learn more",
-    "telegram": "Go to Telegram",
-    "prev": "Prev",
-    "next": "Next"
-  },
-  "Processes": {
-    "title": "My process",
-    "subtitle": "A clear, step-by-step journey that takes you from style confusion to effortless confidence — designed to make the process simple, personal, and inspiring.",
-    "aside": "Discover the key reasons why personal styling is one of the most powerful and transformative tools for expressing individuality with confidence."
-  },
-  "Hook": {
-    "title": "Discover your style and forget about doubts!",
-    "subtitle": "Forget about wardrobe chaos — start with a free consultation"
-  },
-  "Consultation": {
-    "title": "Consultation",
-    "title2": "You have successfully sent your",
-    "title3": "Consultation Request",
-    "btn": "Continue to Home Page",
-    "subtitle": "During the call, we’ll discuss your lifestyle, goals, and wardrobe — everything that helps shape your style direction.",
-    "button": "CREATE YOUR OWN STYLE",
-    "req": "Consultation request sent successfully."
-  },
-  "Footer": {
-    "Achievements": "Achievements",
-    "Home": "Home",
-    "Services":"Services",
-    "Comments": "Comments",
-    "Process":"Process",
-    "Blog": "Blog",
-    "Consultation":"Consultation"
-  },
-  "Comments": {
-    "title": "Comments",
-    "comment1": "Thank you so much! You built my fall-winter wardrobe and really helped me understand what suits me best and feels authentic. I love the looks we created and truly appreciate how easy and enjoyable it is to work with you ❤\uFE0F",
-    "comment2": "Thank you for your work, especially for your delicacy, professionalism, and genuinely good taste — not only in style matters but overall! I felt very comfortable working with you and definitely plan to continue ❤\uFE0F❤\uFE0F❤\uFE0F",
-    "comment3": "Kristi, promise you’ll still take me as a client when you become famous \uD83D\uDE05 I’m truly delighted with my work outfits—they feel stylish and confident, and I keep getting so many wonderful compliments!",
-    "comment4": "The outfits you created are stunning \uD83D\uDE0D I love that we sorted my wardrobe and built a capsule. The Mush app makes everything so convenient — my whole wardrobe is visible, and shopping finally feels simple. You’re awesome \uD83E\uDEF6\uD83C\uDFFC",
-    "comment5": "Kristi, thank you so much! I used to get by with just five black pieces I wore daily, but your thoughtful selection completely changed everything for me. I finally have colour again, even if I still resist a bit \uD83D\uDE05❤\uFE0F",
-    "comment6": "Thank you for the consultation \uD83D\uDC9B You created a stylish, practical wardrobe within my budget, added thoughtful accents, and showed how to use what I already own. I truly loved your tips on body shape, hair, and makeup \uD83D\uDE4C",
-    "comment7": "Thank you so much. Creating a capsule wardrobe was the best decision. You understood exactly what I needed, and now I’m excited to wear everything \uD83E\uDD70 Thank you for showing me not to fear larger sizes ❤\uFE0F"
-  }
+	"Home": { "title": "Hello, world!", "cta": "Get a consultation" },
+	"About": { "text": "This is the About page." },
+	"Introduction": {
+		"lines": [
+			{ "label": "Worked at", "value": "Inditex (Zara, Oysho)" },
+			{ "label": "Participated in", "value": "New York Fashion Week" },
+			{
+				"label": "My work was published in",
+				"value": "Vogue, ELLE, Cosmopolitan"
+			}
+		],
+		"title": "Khrystyna Misurahina",
+		"subtitle": "Personal stylist with a modern and minimalist approach to fashion"
+	},
+	"Achievements": {
+		"title": "Achievements",
+		"seeLess": "See Less",
+		"seeMore": "See More",
+		"hb1": {
+			"title1": "Featured in Harper’s Bazaar",
+			"title2": "Harper’s Bazaar \u2028New York Fashion Week - Trend Reference ",
+			"showUp": "Olive green takes centre stage this season — Khrytsyna Misurahina redefines the trend with timeless elegance, modern sophistication, and bold creative confidence that continues to inspire globally…",
+			"description": "Harper’s Bazaar España featured my New York Fashion Week look as a visual reference in an article highlighting olive green as a key color of the Fall/Winter - Spring season. While attending NYFW, my styling choice intuitively aligned with an emerging global trend, later validated by a leading fashion publication. The feature reflects my approach to styling - working with color, silhouette, and texture to translate runway trends into contemporary urban looks."
+		},
+		"cert": {
+			"title1": "MODEISME professional certification",
+			"title2": "Khrytsyna Misurahina — officially recognized as a certified Personal Stylist",
+			"showUp": "A milestone in professional excellence, marking growth, mastery, and dedication to shaping modern style through knowledge, and authentic self-expression that inspires confidence and individuality worldwide…",
+			"description": "Khrytsyna Misurahina has successfully completed the intensive Personal Stylist program by the online learning platform MODEISME — a course designed to build both practical and theoretical expertise in image-making, wardrobe analysis, and personal style development.\u2028 This certification reflects more than a professional milestone; it symbolizes a deep commitment to continuous learning, self-development, and the art of transforming individuality into visual harmony. Through this achievement, Khrytsyna reinforces her reputation as a thoughtful and detail-oriented stylist, capable of combining aesthetic sensibility with precise analysis. Her work transcends trends, focusing instead on personality, balance, and timeless elegance — values that have become her signature. With every project, she continues to empower clients to see style not as fashion, but as self-expression elevated to art."
+		},
+		"wwd": {
+			"title1": "Press spotlight: WWMD",
+			"title2": "WWD\nTrend Alignment with Pinterest Predicts 2025",
+			"showUp": "Trend-forward insights meet Khrytsyna’s creative vision — where innovation, timeless elegance, and artistic forecasting come together to shape the future of global fashion…",
+			"description": "WWD highlighted my look in the context of the annual Pinterest Predicts 2025 report, which outlines the key fashion directions shaping the upcoming season. The article emphasizes how my styling approach aligns with emerging trends forecasted for 2025. Presented during New York Fashion Week, the look reflects my work with color, silhouette, and mood - an intuitive balance between relevance and timelessness, where trends are anticipated before reaching mainstream visibility."
+		},
+		"italia": {
+			"title1": "Recognized by Grazia",
+			"title2": "Grazia Italia \u2028Editorial Breakdown of a NYFW Look",
+			"showUp": "Blending confidence with minimalism, Grazia spotlights Hrytsyna Misurahina — a designer redefining how elegance and strength coexist in today’s fashion world…",
+			"description": "Grazia Italia dedicated a full article to a detailed breakdown of my look, presented during New York Fashion Week, using it as a reference for the modern white power suit. The piece analyzes the interplay of silhouettes, proportions, and accessories, highlighting the balance between elegance, strength, and an effortless urban attitude. The feature reflects my approach to styling — creating intentional looks where minimalism functions as a statement and every detail carries stylistic purpose."
+		},
+		"hb2": {
+			"title1": " International fashion media coverage",
+			"title2": "International Street Style Coverage\u2028NYFW SS24",
+			"showUp": "As street-style cameras capture the pulse of the season during New York Fashion Week...",
+			"description": "My New York Fashion Week Spring/Summer 2024 look was featured in international street style roundups, including ELLE Canada, which highlighted it among the best street style looks of the season. The same image also received further editorial circulation across Asian fashion media, underscoring the versatility and global relevance of the styling. These features illustrate how a well-considered look can resonate across different markets and editorial contexts."
+		},
+		"vogue": {
+			"title1": "Vogue México fashion story",
+			"title2": "Vogue México \u2028Festive Skirt Styling, NYFW Street Style",
+			"showUp": "Vogue México spotlights an elegant skirt look by Khrytsyna Misurahina — presented during New York Fashion Week, the style balances festive elegance, texture, and urban practicality...",
+			"description": "Vogue México featured my look in an editorial article focused on how to style elegant skirts for the holiday season. Presented during New York Fashion Week, the look is included as one of the examples illustrating a contemporary approach to festive styling - emphasizing textures, silhouettes, and the balance between elegance and urban practicality. The feature reflects my approach to translating trends into wearable, real-life looks."
+		},
+		"elle": {
+			"title1": "ELLE Italia editorial highlight",
+			"title2": "ELLE Italia\nNew York Fashion Week - Street Style Feature ",
+			"showUp": "As street-style cameras capture the pulse of the season during New York Fashion Week...",
+			"description": "ELLE Italia featured my New York Fashion Week look in a street style edit highlighting the leather jacket as a key piece of the spring season. While attending NYFW, my styling approach intuitively reflected the growing trend of reinterpreting classic wardrobe staples within a contemporary urban context. The feature emphasizes my work with proportions, textures, and mood - where street style balances practicality with refined aesthetics."
+		}
+	},
+	"Services": {
+		"text": "Services",
+		"gain": "YOU WILL GAIN",
+		"includes": "SERVICE INCLUDES",
+		"formTitle": "GET A CONSULTATION"
+	},
+	"Buttons": {
+		"consultation": "Get a consultation",
+		"learnMore": "Learn more",
+		"telegram": "Go to Telegram",
+		"prev": "Prev",
+		"next": "Next"
+	},
+	"Processes": {
+		"title": "My process",
+		"subtitle": "A clear, step-by-step journey that takes you from style confusion to effortless confidence — designed to make the process simple, personal, and inspiring.",
+		"aside": "Discover the key reasons why personal styling is one of the most powerful and transformative tools for expressing individuality with confidence."
+	},
+	"Hook": {
+		"title": "Discover your style and forget about doubts!",
+		"subtitle": "Forget about wardrobe chaos — start with a free consultation"
+	},
+	"Consultation": {
+		"title": "Consultation",
+		"title2": "You have successfully sent your",
+		"title3": "Consultation Request",
+		"btn": "Continue to Home Page",
+		"subtitle": "During the call, we’ll discuss your lifestyle, goals, and wardrobe — everything that helps shape your style direction.",
+		"button": "CREATE YOUR OWN STYLE",
+		"req": "Consultation request sent successfully."
+	},
+	"Footer": {
+		"Achievements": "Achievements",
+		"Home": "Home",
+		"Services": "Services",
+		"Comments": "Comments",
+		"Process": "Process",
+		"Blog": "Blog",
+		"Consultation": "Consultation"
+	},
+	"Comments": {
+		"title": "Comments",
+		"comment1": "Thank you so much! You built my fall-winter wardrobe and really helped me understand what suits me best and feels authentic. I love the looks we created and truly appreciate how easy and enjoyable it is to work with you ❤\uFE0F",
+		"comment2": "Thank you for your work, especially for your delicacy, professionalism, and genuinely good taste — not only in style matters but overall! I felt very comfortable working with you and definitely plan to continue ❤\uFE0F❤\uFE0F❤\uFE0F",
+		"comment3": "Kristi, promise you’ll still take me as a client when you become famous \uD83D\uDE05 I’m truly delighted with my work outfits—they feel stylish and confident, and I keep getting so many wonderful compliments!",
+		"comment4": "The outfits you created are stunning \uD83D\uDE0D I love that we sorted my wardrobe and built a capsule. The Mush app makes everything so convenient — my whole wardrobe is visible, and shopping finally feels simple. You’re awesome \uD83E\uDEF6\uD83C\uDFFC",
+		"comment5": "Kristi, thank you so much! I used to get by with just five black pieces I wore daily, but your thoughtful selection completely changed everything for me. I finally have colour again, even if I still resist a bit \uD83D\uDE05❤\uFE0F",
+		"comment6": "Thank you for the consultation \uD83D\uDC9B You created a stylish, practical wardrobe within my budget, added thoughtful accents, and showed how to use what I already own. I truly loved your tips on body shape, hair, and makeup \uD83D\uDE4C",
+		"comment7": "Thank you so much. Creating a capsule wardrobe was the best decision. You understood exactly what I needed, and now I’m excited to wear everything \uD83E\uDD70 Thank you for showing me not to fear larger sizes ❤\uFE0F"
+	}
 }

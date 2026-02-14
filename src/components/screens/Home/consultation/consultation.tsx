@@ -24,7 +24,7 @@ const Consultation = () => {
 				</h3>
 				<p
 					className={
-						'italic text-[13px] text-center md:text-start md:text-[22px] font-second text-primary-grey md:w-1/2'
+						'italic text-[13px] text-justify md:text-[22px] font-second text-primary-grey md:w-1/2'
 					}
 				>
 					{t('subtitle')}
