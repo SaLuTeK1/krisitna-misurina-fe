@@ -33,7 +33,7 @@ const AchievementsDialog = ({ children, achievement }: IProps) => {
 			>
 				<div
 					className={
-						'grid grid-cols-1 md:grid-cols-[678px_420px] gap-6 md:gap-[50px]'
+						'grid grid-cols-1 max-w-[1100px] md:grid-cols-[55%_40%] gap-6 md:gap-[50px]'
 					}
 				>
 					<article className='flex flex-col gap-5 md:gap-[50px] break-words hyphens-auto'>

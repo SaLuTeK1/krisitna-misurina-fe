@@ -71,7 +71,10 @@ const AchievementCard = ({
 							src={image}
 							alt='image'
 							fill
-							className='object-cover hidden md:block'
+							className={cn(
+								'object-cover hidden md:block',
+								popInfo.id === 'elle' && 'opacity-40'
+							)}
 							sizes='100vw'
 						/>
 						<Image
@@ -112,7 +115,7 @@ const AchievementCard = ({
 					<h3 className='font-second text-[18px] md:text-[22px] font-bold leading-snug text-black truncate'>
 						{title}
 					</h3>
-					<p className='font-second text-[14px] md:text-[18px] tracking-normal font-medium leading-[27px] text-primary-grey line-clamp-4'>
+					<p className='font-second text-[14px] md:text-[18px] tracking-normal font-medium leading-[20px] text-primary-grey line-clamp-3 lg:line-clamp-4'>
 						{description}
 					</p>
 				</div>

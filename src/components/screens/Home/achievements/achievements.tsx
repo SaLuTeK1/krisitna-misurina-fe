@@ -21,6 +21,7 @@ const Achievements = () => {
 			description: t('hb1.showUp'),
 			image: '/images/achievements/bazar.png',
 			popInfo: {
+				id: 'hb1',
 				title: t('hb1.title2'),
 				description: t('hb1.description'),
 				url: 'https://www.harpersbazaar.com/es/moda/tendencias/a60024187/verde-oliva-color-tendencia-invierno-primavera-pasarelas-desfiles-estilistas/',
@@ -74,13 +75,13 @@ const Achievements = () => {
 			variant: 'left' as const,
 			title: t('elle.title1'),
 			description: t('elle.showUp'),
-			image: '/images/achievements/elle.png',
+			image: '/images/achievements/cosmo.jpg',
 			popInfo: {
 				id: 'elle',
 				title: t('elle.title2'),
 				description: t('elle.description'),
 				url: 'https://www.elle.com/it/moda/street-style/g42878157/giacche-pelle-primavera-2023-street-style-new-york-fashion-week/',
-				image: '/images/achievements/popup-images/elle.png'
+				image: '/images/achievements/popup-images/my-outfit.jpg'
 			}
 		},
 		{
@@ -115,7 +116,7 @@ const Achievements = () => {
 
 	return (
 		<div
-			className={'mt-[50px] md:mt-[75px] px-4 md:px-0'}
+			className={'mt-[50px] md:mt-[75px] px-4 md:px-10'}
 			id={'achievements'}
 		>
 			<ComponentArticle title={t('title')} />
