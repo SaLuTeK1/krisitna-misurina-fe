@@ -40,7 +40,7 @@ const Footer = () => {
 					</span>
 					<div
 						className={
-							'hidden md:flex md:items-center flex-col md:flex-row gap-6'
+							'flex md:items-center flex-col md:flex-row gap-6'
 						}
 					>
 						{socials.map((social, index) => (

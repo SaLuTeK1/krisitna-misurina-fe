@@ -12,7 +12,6 @@ const Consultation = () => {
 			className={
 				'mt-[50px] md:mt-[75px] px-4 md:w-wrap md:px-0 md:mx-auto'
 			}
-			id={'consultation'}
 		>
 			<div className={'flex flex-col gap-5 md:gap-5 mb-[50px]'}>
 				<h3

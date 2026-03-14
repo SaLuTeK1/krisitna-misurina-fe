@@ -110,9 +110,11 @@ export default function HomeClient({ blogs, services, quote }: IProps) {
 				</LazyMount>
 			)}
 
-			<LazyMount fallback={<div className='h-[50vh]' />}>
-				<Consultation />
-			</LazyMount>
+			<div id='consultation' className='scroll-mt-24 md:scroll-mt-28'>
+				<LazyMount fallback={<div className='h-[50vh]' />}>
+					<Consultation />
+				</LazyMount>
+			</div>
 		</div>
 	)
 }
