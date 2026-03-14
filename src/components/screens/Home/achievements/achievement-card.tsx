@@ -21,6 +21,7 @@ export interface IPopInfo {
 	description: string
 	url: string
 	image: string
+	id: string
 }
 
 const AchievementCard = ({

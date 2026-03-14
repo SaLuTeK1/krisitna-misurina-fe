@@ -8,6 +8,7 @@ import React, { useEffect, useState } from 'react'
 import { introStyles } from '@/components/layout/header'
 
 import LocaleSwitcher from './locale-switcher'
+import { locales } from '@/i18n'
 import { cn } from '@/lib/utils'
 
 export default function BurgerMenu() {
@@ -15,6 +16,13 @@ export default function BurgerMenu() {
 	const [active, setActive] = useState<string>('')
 	const pathname = usePathname()
 	const isBlack = pathname.includes('blogs')
+	const currentLocale = pathname.split('/').filter(Boolean)[0]
+	const localePrefix = locales.includes(
+		currentLocale as (typeof locales)[number]
+	)
+		? `/${currentLocale}`
+		: ''
+	const homePath = localePrefix || '/en'
 
 	// Блокуємо скрол бекграунда
 	useEffect(() => {
@@ -33,11 +41,11 @@ export default function BurgerMenu() {
 	}, [])
 
 	// Хелпер для класів
-	const itemClass = (href: string) =>
+	const itemClass = (hash: string) =>
 		cn(
 			'w-full max-w-[320px] text-center py-0 rounded-[10px] font-semibold font-second transition-colors',
 			'text-white/90',
-			active === href && 'bg-white text-secondary-green py-3'
+			active === hash && 'bg-white text-secondary-green py-3'
 		)
 
 	return (
@@ -78,15 +86,15 @@ export default function BurgerMenu() {
 								['#blog', 'Blog'],
 								['#process', 'Process'],
 								['#consultation', 'Get Consultation']
-							].map(([href, label]) => (
+							].map(([hash, label]) => (
 								<Link
-									key={href}
-									href={href}
+									key={hash}
+									href={`${homePath}${hash}`}
 									onClick={() => {
-										setActive(href)
+										setActive(hash)
 										setOpen(false)
 									}}
-									className={itemClass(href)}
+									className={itemClass(hash)}
 								>
 									{label}
 								</Link>

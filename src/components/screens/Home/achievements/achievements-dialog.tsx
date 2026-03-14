@@ -16,7 +16,7 @@ interface IProps extends PropsWithChildren {
 }
 
 const AchievementsDialog = ({ children, achievement }: IProps) => {
-	const { image, title, description, url } = achievement
+	const { image, title, description, url, id } = achievement
 
 	return (
 		<Dialog>
@@ -51,11 +51,13 @@ const AchievementsDialog = ({ children, achievement }: IProps) => {
 							{description}
 						</p>
 
-						<Button asChild className='shadow-base'>
-							<Link href={url} target='_blank'>
-								Check out Full Article
-							</Link>
-						</Button>
+						{id !== 'cert' && (
+							<Button asChild className='shadow-base'>
+								<Link href={url} target='_blank'>
+									Check out Full Article
+								</Link>
+							</Button>
+						)}
 					</article>
 
 					<div className='relative aspect-[520/714] rounded-main overflow-hidden image-border order-first md:order-none'>

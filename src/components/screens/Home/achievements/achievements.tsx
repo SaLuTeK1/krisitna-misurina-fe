@@ -34,6 +34,7 @@ const Achievements = () => {
 			description: t('vogue.showUp'),
 			image: '/images/achievements/vogue.png',
 			popInfo: {
+				id: 'vogue',
 				title: t('vogue.title2'),
 				description: t('vogue.description'),
 				url: 'https://www.vogue.mx/articulo/como-llevar-faldas-elegantes-para-celebrar-las-fiestas-de-navidad-2023',
@@ -47,6 +48,7 @@ const Achievements = () => {
 			description: t('cert.showUp'),
 			image: '/images/achievements/cert.png',
 			popInfo: {
+				id: 'cert',
 				title: t('cert.title2'),
 				description: t('cert.description'),
 				url: 'https://www.vogue.pl/a/redakcja-voguepl-poleca-zielona-granica-i-levis-x-crocs',
@@ -60,6 +62,7 @@ const Achievements = () => {
 			description: t('hb2.showUp'),
 			image: '/images/achievements/elle.png',
 			popInfo: {
+				id: 'hb2',
 				title: t('hb2.title2'),
 				description: t('hb2.description'),
 				url: 'https://www.ellecanada.com/fashion/fashion-weeks/the-best-street-style-at-new-york-fashion-week-spring-summer-2024',
@@ -73,6 +76,7 @@ const Achievements = () => {
 			description: t('elle.showUp'),
 			image: '/images/achievements/elle.png',
 			popInfo: {
+				id: 'elle',
 				title: t('elle.title2'),
 				description: t('elle.description'),
 				url: 'https://www.elle.com/it/moda/street-style/g42878157/giacche-pelle-primavera-2023-street-style-new-york-fashion-week/',
@@ -86,6 +90,7 @@ const Achievements = () => {
 			description: t('italia.showUp'),
 			image: '/images/achievements/all-white.png',
 			popInfo: {
+				id: 'italia',
 				title: t('italia.title2'),
 				description: t('italia.description'),
 				url: 'https://www.grazia.it/moda/get-the-look/completo-bianco-come-abbinare-power-suit-get-the-look-sneakers',
@@ -99,6 +104,7 @@ const Achievements = () => {
 			description: t('wwd.showUp'),
 			image: '/images/achievements/wwd.png',
 			popInfo: {
+				id: 'wwd',
 				title: t('wwd.title2'),
 				description: t('wwd.description'),
 				url: 'https://wwd.com/shop/shop-fashion/pinterest-predicts-2025-trend-report-1236736734/',

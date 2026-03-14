@@ -10,6 +10,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useIsMobile } from '@/hooks/useIsMobile'
 
 import LocaleSwitcher from './locale-switcher'
+import { locales } from '@/i18n'
 import { cn } from '@/lib/utils'
 
 export const introStyles =
@@ -28,6 +29,14 @@ export default function Header() {
 	const visible = useRef<boolean>(true)
 	const SCROLL_THRESHOLD = 10
 	const [active, setActive] = useState<string>('')
+
+	const currentLocale = pathname.split('/').filter(Boolean)[0]
+	const localePrefix = locales.includes(
+		currentLocale as (typeof locales)[number]
+	)
+		? `/${currentLocale}`
+		: ''
+	const homePath = localePrefix || '/en'
 
 	// Блокуємо скрол бекграунда
 	useEffect(() => {
@@ -238,33 +247,50 @@ export default function Header() {
 						className={cn(
 							'mx-4 rounded-main mt-[90px] overflow-auto',
 							'transition-opacity duration-300',
-							'min-h-[50vh] p-5 flex flex-col z-50',
-							introStyles // твій градієнт + blur
+							' p-5 flex flex-col z-50',
+							introStyles,
+							isBlack ? '' : 'min-h-[42vh]'
 						)}
 						onClick={e => e.stopPropagation()} // не пускаємо клік наверх
 					>
-						<nav className='flex-1 flex flex-col items-center justify-start gap-6'>
-							{[
-								['#introduction', `${t('Home')}`],
-								['#achievements', `${t('Achievements')}`],
-								['#services', `${t('Services')}`],
-								['#blog', `${t('Blog')}`],
-								['#process', `${t('Process')}`],
-								['#consultation', `${t('Consultation')}`]
-							].map(([href, label]) => (
+						{isBlack ? (
+							<nav className='flex-1 flex flex-col items-center justify-start gap-6'>
 								<Link
-									key={href}
-									href={href}
+									href={`/`}
 									onClick={() => {
-										setActive(href)
 										setIsBurgerOpen(false)
 									}}
-									className={itemClass(href)}
+									className={
+										'w-full max-w-[320px] text-center py-0 rounded-[10px] font-semibold font-second transition-colors text-white/90'
+									}
 								>
-									{label}
+									{t('Home')}
 								</Link>
-							))}
-						</nav>
+							</nav>
+						) : (
+							<nav className='flex-1 flex flex-col items-center justify-start gap-6'>
+								{[
+									// ['#introduction', `${t('Home')}`],
+									['#achievements', `${t('Achievements')}`],
+									['#services', `${t('Services')}`],
+									['#blog', `${t('Blog')}`],
+									['#process', `${t('Process')}`],
+									['#consultation', `${t('Consultation')}`]
+								].map(([href, label]) => (
+									<Link
+										key={href}
+										href={`${homePath}${href}`}
+										onClick={() => {
+											setActive(href)
+											setIsBurgerOpen(false)
+										}}
+										className={itemClass(href)}
+									>
+										{label}
+									</Link>
+								))}
+							</nav>
+						)}
 
 						<div className='mt-6 flex items-center justify-between'>
 							<LocaleSwitcher />
