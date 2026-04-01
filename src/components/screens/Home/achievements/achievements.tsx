@@ -80,7 +80,7 @@ const Achievements = () => {
 				id: 'elle',
 				title: t('elle.title2'),
 				description: t('elle.description'),
-				url: 'https://www.elle.com/it/moda/street-style/g42878157/giacche-pelle-primavera-2023-street-style-new-york-fashion-week/',
+				url: 'https://www.cosmo.com.ua/fashion/wardrobe/4-porady-dlya-stvorennya-teplykh-ofisnykh-autfitiv-na-zymu-202526/',
 				image: '/images/achievements/popup-images/my-outfit.jpg'
 			}
 		},
